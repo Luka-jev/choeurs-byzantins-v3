@@ -1,0 +1,54 @@
+---
+import { footerNavigationGroups, legalNavigation } from '../../config/navigation';
+import { siteConfig } from '../../config/site';
+import Container from '../primitives/Container.astro';
+import Brand from './Brand.astro';
+---
+
+<footer class="site-footer" data-page-region>
+  <Container>
+    <div class="site-footer__grid">
+      <div>
+        <Brand inverse />
+        <p class="site-footer__brand-copy">{siteConfig.defaultDescription}</p>
+      </div>
+      <div class="site-footer__navigation">
+        {
+          footerNavigationGroups.map((group) => (
+            <nav
+              aria-labelledby={`footer-${group.title.toLowerCase().replaceAll(/[^a-z]+/g, '-')}`}
+            >
+              <h2
+                class="site-footer__heading"
+                id={`footer-${group.title.toLowerCase().replaceAll(/[^a-z]+/g, '-')}`}
+              >
+                {group.title}
+              </h2>
+              <ul class="site-footer__links">
+                {group.items.map((item) => (
+                  <li>
+                    <a href={item.href}>{item.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))
+        }
+      </div>
+    </div>
+    <div class="site-footer__bottom">
+      <p>© {new Date().getFullYear()} {siteConfig.name}</p>
+      <nav aria-label="Informations légales">
+        <ul class="site-footer__legal">
+          {
+            legalNavigation.map((item) => (
+              <li>
+                <a href={item.href}>{item.label}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </div>
+  </Container>
+</footer>

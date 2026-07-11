@@ -1,0 +1,80 @@
+---
+import { aboutNavigation, primaryNavigation } from '../../config/navigation';
+import Container from '../primitives/Container.astro';
+import Brand from './Brand.astro';
+
+interface Props {
+  readonly currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+const [, ...directItems] = primaryNavigation;
+---
+
+<div
+  id="mobile-navigation"
+  class="mobile-panel"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Navigation principale"
+  data-mobile-panel
+  hidden
+>
+  <Container class="mobile-panel__inner">
+    <div class="mobile-panel__top">
+      <Brand inverse compact />
+      <button
+        class="mobile-menu-close"
+        type="button"
+        aria-label="Fermer le menu"
+        data-mobile-menu-close
+      >
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <path d="M5 5l14 14M19 5 5 19"></path>
+        </svg>
+      </button>
+    </div>
+
+    <nav class="mobile-navigation" aria-label="Navigation mobile">
+      <ul class="mobile-navigation__list">
+        <li class="mobile-navigation__item">
+          <details>
+            <summary>Nous connaître</summary>
+            <ul class="mobile-navigation__sublist">
+              {
+                aboutNavigation.map((item) => (
+                  <li>
+                    <a
+                      href={item.href}
+                      aria-current={currentPath === item.href ? 'page' : undefined}
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </details>
+        </li>
+        {
+          directItems.map((item) => (
+            <li class="mobile-navigation__item">
+              <a
+                class="mobile-navigation__link"
+                href={item.href}
+                aria-current={currentPath.startsWith(item.href) ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="mobile-panel__footer">
+      <span>Langue actuelle</span>
+      <strong>Français</strong>
+    </div>
+  </Container>
+</div>

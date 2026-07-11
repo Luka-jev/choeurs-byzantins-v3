@@ -1,0 +1,11 @@
+{
+  "name": "Chœurs Byzantins",
+  "short_name": "Chœurs Byzantins",
+  "description": "Un conservatoire vivant des traditions byzantines.",
+  "lang": "fr",
+  "dir": "ltr",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f7f3ea",
+  "theme_color": "#071723"
+}

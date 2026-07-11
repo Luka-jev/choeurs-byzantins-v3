@@ -1,0 +1,129 @@
+---
+import Button from '../../components/primitives/Button.astro';
+import Container from '../../components/primitives/Container.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export function getStaticPaths() {
+  if (import.meta.env.PROD) return [];
+  return [{ params: { slug: 'styleguide' } }];
+}
+---
+
+<BaseLayout
+  title="Guide de styles"
+  description="Référence locale du design system des Chœurs Byzantins."
+  pathname="/dev/styleguide/"
+  noIndex
+>
+  <header class="styleguide-hero">
+    <Container>
+      <p class="eyebrow">Développement uniquement</p>
+      <h1>Guide de styles</h1>
+      <p>Référence locale des fondations visuelles et des composants du shell.</p>
+    </Container>
+  </header>
+
+  <Container class="styleguide-sections">
+    <section aria-labelledby="colors-title">
+      <h2 id="colors-title">Couleurs</h2>
+      <ul class="swatches" role="list">
+        <li><span style="--swatch: var(--color-midnight-950)"></span>Bleu nuit 950</li>
+        <li><span style="--swatch: var(--color-blue-700)"></span>Bleu 700</li>
+        <li><span style="--swatch: var(--color-gold-700)"></span>Or 700</li>
+        <li><span style="--swatch: var(--color-gold-300)"></span>Or 300</li>
+        <li><span style="--swatch: var(--color-ivory-100)"></span>Ivoire</li>
+        <li><span style="--swatch: var(--color-parchment-200)"></span>Parchemin</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="type-title">
+      <h2 id="type-title">Typographie</h2>
+      <div class="type-samples">
+        <p class="eyebrow">Repère éditorial</p>
+        <h3>Une transmission tournée vers demain.</h3>
+        <p>Source Sans 3 porte les textes courants et l’interface du site.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="buttons-title">
+      <h2 id="buttons-title">Actions</h2>
+      <div class="button-samples">
+        <Button href="#buttons-title">Action principale</Button>
+        <Button href="#buttons-title" variant="secondary">Action secondaire</Button>
+        <Button disabled>Action indisponible</Button>
+      </div>
+    </section>
+  </Container>
+</BaseLayout>
+
+<style>
+  .styleguide-hero {
+    padding-block: var(--space-7);
+    background: var(--color-midnight-950);
+    color: var(--color-white);
+  }
+
+  .styleguide-hero .eyebrow {
+    margin-bottom: var(--space-2);
+    color: var(--color-gold-300);
+  }
+
+  .styleguide-hero h1 {
+    color: var(--color-white);
+  }
+
+  .styleguide-hero p:last-child {
+    margin-top: var(--space-3);
+    color: rgb(255 255 255 / 76%);
+    font-size: var(--step-1);
+  }
+
+  .styleguide-sections {
+    display: grid;
+    gap: var(--space-7);
+    padding-block: var(--space-7);
+  }
+
+  .styleguide-sections section {
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .styleguide-sections h2 {
+    margin-bottom: var(--space-4);
+    font-size: var(--step-2);
+  }
+
+  .swatches {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: var(--space-3);
+    list-style: none;
+  }
+
+  .swatches li {
+    display: grid;
+    gap: var(--space-1);
+    font-size: var(--step--1);
+  }
+
+  .swatches span {
+    height: 5rem;
+    border: 1px solid var(--color-border);
+    background: var(--swatch);
+  }
+
+  .type-samples {
+    max-width: var(--container-reading);
+  }
+
+  .type-samples h3 {
+    margin-block: var(--space-2);
+  }
+
+  .button-samples {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+</style>

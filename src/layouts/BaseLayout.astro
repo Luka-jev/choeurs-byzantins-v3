@@ -1,0 +1,132 @@
+---
+import '@fontsource-variable/eb-garamond/index.css';
+import '@fontsource-variable/source-sans-3/index.css';
+import '../styles/global.css';
+
+import SiteFooter from '../components/layout/SiteFooter.astro';
+import SiteHeader from '../components/layout/SiteHeader.astro';
+import SeoHead from '../components/seo/SeoHead.astro';
+import StructuredData from '../components/seo/StructuredData.astro';
+import { DEFAULT_LOCALE, type Locale } from '../config/locales';
+import { siteConfig } from '../config/site';
+import { getDocumentLanguageAttributes, translate } from '../i18n/helpers';
+import type { PublishedTranslation } from '../lib/seo';
+import { buildOrganizationStructuredData } from '../lib/structured-data';
+
+interface Props {
+  /** Titre SEO propre à la page. */
+  readonly title?: string;
+
+  /** Description SEO propre à la page. */
+  readonly description?: string;
+
+  /** Chemin canonique de la page, avec slash initial. */
+  readonly pathname?: string;
+
+  /** Locale réellement publiée pour cette page. */
+  readonly locale?: Locale;
+
+  /** Empêche l’indexation de la page. */
+  readonly noIndex?: boolean;
+
+  /** Image Open Graph, relative au site ou absolue. */
+  readonly imagePath?: string;
+
+  /** Texte alternatif de l’image Open Graph. */
+  readonly imageAlt?: string;
+
+  /** Traductions réellement publiées utilisées pour les liens hreflang. */
+  readonly publishedTranslations?: readonly PublishedTranslation[];
+
+  /** Ajoute les données structurées Organization. */
+  readonly includeOrganization?: boolean;
+
+  /** Classe CSS facultative appliquée à l’élément body. */
+  readonly bodyClass?: string;
+
+  /** Classe CSS facultative appliquée à l’élément main. */
+  readonly mainClass?: string;
+}
+
+const {
+  title,
+  description,
+  pathname = Astro.url.pathname,
+  locale = DEFAULT_LOCALE,
+  noIndex = false,
+  imagePath = '/social/default.png',
+  imageAlt = siteConfig.tagline,
+  publishedTranslations,
+  includeOrganization = true,
+  bodyClass,
+  mainClass,
+} = Astro.props;
+
+if (Astro.site === undefined) {
+  throw new Error(
+    'La propriété `site` doit être configurée dans `astro.config.mjs`.',
+  );
+}
+
+const languageAttributes = getDocumentLanguageAttributes(locale);
+const skipLinkLabel = translate(locale, 'accessibility.skipToContent');
+
+const seoProps = {
+  siteUrl: Astro.site,
+  pathname,
+  locale,
+  imagePath,
+  imageAlt,
+  noIndex,
+  ...(title === undefined ? {} : { title }),
+  ...(description === undefined ? {} : { description }),
+  ...(publishedTranslations === undefined ? {} : { publishedTranslations }),
+};
+
+const organization = includeOrganization
+  ? buildOrganizationStructuredData(Astro.site)
+  : undefined;
+---
+
+<!doctype html>
+<html
+  lang={languageAttributes.lang}
+  dir={languageAttributes.dir}
+  data-locale={locale}
+>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#071723" />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <SeoHead {...seoProps} />
+
+    {organization && <StructuredData data={organization} />}
+
+    <slot name="head" />
+    <slot name="structured-data" />
+  </head>
+
+  <body class:list={[bodyClass]}>
+    <a class="skip-link" href="#contenu" data-page-region>
+      {skipLinkLabel}
+    </a>
+
+    <SiteHeader />
+
+    <main
+      id="contenu"
+      class:list={[mainClass]}
+      tabindex="-1"
+      data-page-region
+    >
+      <slot />
+    </main>
+
+    <SiteFooter />
+  </body>
+</html>

@@ -1,0 +1,42 @@
+---
+import Button from '../components/primitives/Button.astro';
+import Container from '../components/primitives/Container.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+Astro.response.status = 404;
+---
+
+<BaseLayout
+  title="Page introuvable"
+  description="La page demandée n’existe pas ou n’est pas encore publiée."
+  pathname="/404/"
+  noIndex
+>
+  <section class="not-found" aria-labelledby="not-found-title">
+    <Container size="reading">
+      <p class="eyebrow">Erreur 404</p>
+      <h1 id="not-found-title">Page introuvable</h1>
+      <p>La page demandée n’existe pas ou n’est pas encore publiée.</p>
+      <Button href="/">Revenir à l’accueil</Button>
+    </Container>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    min-height: 60vh;
+    display: grid;
+    align-items: center;
+    padding-block: var(--space-7);
+  }
+
+  .not-found h1 {
+    margin-block: var(--space-2) var(--space-3);
+  }
+
+  .not-found p:not(.eyebrow) {
+    margin-bottom: var(--space-4);
+    color: var(--color-ink-soft);
+    font-size: var(--step-1);
+  }
+</style>

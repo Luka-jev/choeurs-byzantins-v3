@@ -1,0 +1,46 @@
+@layer base {
+  body {
+    color: var(--color-ink);
+    font-family: var(--font-interface);
+    font-size: var(--step-0);
+    font-weight: 400;
+    line-height: 1.62;
+    text-rendering: optimizelegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    color: var(--color-midnight-950);
+    font-family: var(--font-display);
+    font-weight: 560;
+    letter-spacing: -0.025em;
+    line-height: 0.98;
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: var(--step-4);
+  }
+
+  h2 {
+    font-size: var(--step-3);
+  }
+
+  h3 {
+    font-size: var(--step-2);
+  }
+
+  p,
+  li {
+    max-width: 72ch;
+  }
+
+  strong {
+    font-weight: 650;
+  }
+
+  small {
+    font-size: var(--step--1);
+  }
+}

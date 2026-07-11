@@ -1,0 +1,20 @@
+---
+interface Props {
+  readonly inverse?: boolean;
+  readonly compact?: boolean;
+}
+
+const { inverse = false, compact = false } = Astro.props;
+---
+
+<a
+  class:list={['brand', inverse && 'brand--inverse']}
+  href="/"
+  aria-label="Chœurs Byzantins, accueil"
+>
+  <span class="brand__mark" aria-hidden="true"></span>
+  <span class="brand__wordmark">
+    <span class="brand__name">Chœurs Byzantins</span>
+    {!compact && <span class="brand__tagline">Patrimoine vivant</span>}
+  </span>
+</a>

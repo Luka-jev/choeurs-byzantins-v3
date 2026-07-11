@@ -1,0 +1,52 @@
+@layer reset, tokens, base, components, utilities;
+
+@layer tokens {
+  :root {
+    color-scheme: light;
+
+    --color-ink: #1d1d1b;
+    --color-ink-soft: #4c4a45;
+    --color-midnight-950: #071723;
+    --color-midnight-900: #0d2233;
+    --color-blue-700: #294f73;
+    --color-blue-500: #527ca0;
+    --color-gold-800: #76551a;
+    --color-gold-700: #8f6b28;
+    --color-gold-500: #bd9340;
+    --color-gold-300: #ddc17f;
+    --color-ivory-100: #f7f3ea;
+    --color-parchment-200: #eee6d8;
+    --color-white: #fff;
+    --color-border: rgb(29 29 27 / 14%);
+    --color-border-dark: rgb(255 255 255 / 18%);
+    --color-focus: var(--color-blue-700);
+
+    --font-display: 'EB Garamond Variable', 'Iowan Old Style', 'Palatino Linotype', serif;
+    --font-interface: 'Source Sans 3 Variable', 'Segoe UI', sans-serif;
+
+    --step--1: clamp(0.875rem, 0.84rem + 0.12vw, 0.9375rem);
+    --step-0: clamp(1rem, 0.96rem + 0.18vw, 1.125rem);
+    --step-1: clamp(1.25rem, 1.12rem + 0.52vw, 1.625rem);
+    --step-2: clamp(1.75rem, 1.48rem + 1.08vw, 2.5rem);
+    --step-3: clamp(2.5rem, 2rem + 2vw, 4rem);
+    --step-4: clamp(3.5rem, 2.5rem + 4vw, 6.5rem);
+
+    --space-1: 0.5rem;
+    --space-2: 1rem;
+    --space-3: 1.5rem;
+    --space-4: 2rem;
+    --space-5: 3rem;
+    --space-6: 4.5rem;
+    --space-7: clamp(4.5rem, 8vw, 9rem);
+
+    --container-wide: 80rem;
+    --container-reading: 48rem;
+    --gutter: clamp(1.25rem, 4vw, 4rem);
+    --border-radius: 0.25rem;
+    --shadow-menu: 0 1.5rem 4rem rgb(7 23 35 / 20%);
+    --transition-fast: 160ms ease;
+    --transition-default: 240ms cubic-bezier(0.2, 0.75, 0.25, 1);
+    --z-header: 100;
+    --z-overlay: 200;
+  }
+}

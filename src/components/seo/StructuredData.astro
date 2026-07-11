@@ -1,0 +1,11 @@
+---
+import { serializeStructuredData } from '../../lib/structured-data';
+
+interface Props {
+  readonly data: unknown;
+}
+
+const { data } = Astro.props;
+---
+
+<script type="application/ld+json" set:html={serializeStructuredData(data)} is:inline />

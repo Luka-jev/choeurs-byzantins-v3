@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title description">
+  <title id="title">Chœurs Byzantins</title>
+  <desc id="description">Un conservatoire vivant des traditions byzantines</desc>
+  <rect width="1200" height="630" fill="#071723"/>
+  <path d="M0 525h1200" stroke="#bd9340" stroke-width="2"/>
+  <rect x="82" y="78" width="92" height="92" fill="none" stroke="#bd9340" stroke-width="3"/>
+  <path d="M128 94v60M98 124h60" stroke="#ddc17f" stroke-width="3"/>
+  <text x="82" y="295" fill="#ddc17f" font-family="Arial, sans-serif" font-size="24" font-weight="700" letter-spacing="5">PATRIMOINE VIVANT · TRANSMISSION</text>
+  <text x="78" y="398" fill="#ffffff" font-family="Georgia, serif" font-size="86" font-weight="600">Chœurs Byzantins</text>
+  <text x="82" y="472" fill="#ffffff" opacity="0.82" font-family="Arial, sans-serif" font-size="32">Un conservatoire vivant des traditions byzantines</text>
+</svg>

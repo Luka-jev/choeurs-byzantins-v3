@@ -1,0 +1,31 @@
+---
+import { aboutNavigation } from '../../config/navigation';
+import Container from '../primitives/Container.astro';
+
+interface Props {
+  readonly currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+---
+
+<div id="mega-menu-about" class="mega-menu" data-mega-panel="about" hidden>
+  <Container class="mega-menu__inner">
+    <div class="mega-menu__intro">
+      <p class="eyebrow">Nous connaître</p>
+      <h2>Une institution au service d’un patrimoine vivant.</h2>
+      <p>Les pages éditoriales seront publiées à mesure de leur validation.</p>
+    </div>
+    <ul class="mega-menu__links">
+      {
+        aboutNavigation.map((item) => (
+          <li>
+            <a href={item.href} aria-current={currentPath === item.href ? 'page' : undefined}>
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </Container>
+</div>

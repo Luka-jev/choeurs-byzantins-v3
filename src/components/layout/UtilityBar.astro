@@ -1,0 +1,36 @@
+---
+import { utilityNavigation } from '../../config/navigation';
+import Container from '../primitives/Container.astro';
+
+interface Props {
+  readonly currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+---
+
+<div class="utility-bar">
+  <Container class="utility-bar__inner">
+    <p class="utility-bar__identity">Patrimoine vivant · Transmission</p>
+    <nav class="utility-bar__nav" aria-label="Navigation secondaire">
+      <ul class="utility-bar__links">
+        {
+          utilityNavigation.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                aria-current={currentPath.startsWith(item.href) ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <span class="utility-bar__locale">
+        <span aria-hidden="true">FR</span>
+        <span class="visually-hidden">Langue actuelle : Français</span>
+      </span>
+    </nav>
+  </Container>
+</div>

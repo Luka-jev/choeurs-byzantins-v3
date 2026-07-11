@@ -1,0 +1,127 @@
+---
+import Button from '../components/primitives/Button.astro';
+import Container from '../components/primitives/Container.astro';
+import { siteConfig } from '../config/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout description={siteConfig.defaultDescription} pathname="/" bodyClass="home-page">
+  <section class="home-hero" aria-labelledby="home-title">
+    <Container class="home-hero__layout">
+      <div class="home-hero__copy">
+        <p class="eyebrow">Chœurs Byzantins</p>
+        <h1 id="home-title">Un conservatoire vivant des traditions byzantines</h1>
+        <p class="home-hero__lead">{siteConfig.defaultDescription}</p>
+        <Button href="/nous-connaitre/">Découvrir le projet</Button>
+      </div>
+
+      <aside class="home-hero__status" aria-label="Statut éditorial du site">
+        <span aria-hidden="true">Phase 01 — 02</span>
+        <p>Le nouveau site est en préparation.</p>
+        <small>Les contenus seront publiés après validation éditoriale.</small>
+      </aside>
+    </Container>
+    <div class="home-hero__geometry" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .home-hero {
+    position: relative;
+    min-height: clamp(42rem, 78svh, 58rem);
+    display: grid;
+    align-items: center;
+    overflow: hidden;
+    padding-block: var(--space-7);
+    background:
+      linear-gradient(115deg, rgb(7 23 35 / 100%) 0 58%, rgb(13 34 51 / 96%) 100%),
+      var(--color-midnight-950);
+    color: var(--color-white);
+  }
+
+  .home-hero__layout {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .home-hero__copy {
+    max-width: 62rem;
+  }
+
+  .home-hero .eyebrow {
+    margin-bottom: var(--space-3);
+    color: var(--color-gold-300);
+  }
+
+  .home-hero h1 {
+    max-width: 14ch;
+    color: var(--color-white);
+  }
+
+  .home-hero__lead {
+    max-width: 47rem;
+    margin-block: var(--space-4);
+    color: rgb(255 255 255 / 82%);
+    font-size: var(--step-1);
+  }
+
+  .home-hero__status {
+    max-width: 27rem;
+    padding: var(--space-3) 0 var(--space-3) var(--space-3);
+    border-inline-start: 1px solid var(--color-gold-500);
+  }
+
+  .home-hero__status span {
+    display: block;
+    margin-bottom: var(--space-1);
+    color: var(--color-gold-300);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .home-hero__status p {
+    color: var(--color-white);
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+  }
+
+  .home-hero__status small {
+    color: rgb(255 255 255 / 72%);
+  }
+
+  .home-hero__geometry {
+    position: absolute;
+    width: min(40rem, 65vw);
+    aspect-ratio: 1;
+    opacity: 0.26;
+    inset: auto -18vw -20vw auto;
+  }
+
+  .home-hero__geometry span {
+    position: absolute;
+    border: 1px solid var(--color-gold-300);
+    inset: 0;
+    transform: rotate(45deg);
+  }
+
+  .home-hero__geometry span:nth-child(2) {
+    inset: 18%;
+  }
+
+  .home-hero__geometry span:nth-child(3) {
+    inset: 36%;
+  }
+
+  @media (width >= 60rem) {
+    .home-hero__layout {
+      grid-template-columns: minmax(0, 1.5fr) minmax(18rem, 0.55fr);
+      align-items: end;
+    }
+  }
+</style>

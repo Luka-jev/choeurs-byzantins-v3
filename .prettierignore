@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.astro/
+coverage/
+playwright-report/
+test-results/
+pnpm-lock.yaml
+
+# Prototype V1 kept byte-for-byte as an audit reference
+index.html
+assets/
+content-source/docx/
+
+# Binary assets
+*.png
+*.webp
+*.woff2

@@ -1,0 +1,10 @@
+.git
+.astro
+node_modules
+dist
+playwright-report
+test-results
+content-source
+assets
+index.html
+*.log

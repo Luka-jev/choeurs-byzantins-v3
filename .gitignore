@@ -1,0 +1,31 @@
+# Dependencies and generated output
+node_modules/
+dist/
+.astro/
+
+# Environment files (the documented example stays versioned)
+.env
+.env.*
+!.env.example
+
+# Test output
+coverage/
+playwright-report/
+test-results/
+
+# Tooling and operating systems
+.DS_Store
+*.log
+
+# Temporary Microsoft Word lock files
+~$*.docx
+
+# Build and tooling caches
+.vite/
+*.tsbuildinfo
+
+# Editors
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json

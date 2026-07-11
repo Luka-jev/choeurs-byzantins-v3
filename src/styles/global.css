@@ -1,0 +1,43 @@
+@import url('./tokens.css');
+@import url('./reset.css');
+@import url('./typography.css');
+@import url('./shell.css');
+@import url('./utilities.css');
+@import url('./print.css');
+
+@layer base {
+  html {
+    background: var(--color-ivory-100);
+  }
+
+  body {
+    min-height: 100vh;
+    background: var(--color-ivory-100);
+  }
+
+  body.is-menu-open {
+    overflow: hidden;
+  }
+
+  main {
+    min-height: 55vh;
+  }
+
+  a {
+    color: inherit;
+    text-decoration-color: currentcolor;
+    text-decoration-thickness: 0.08em;
+    text-underline-offset: 0.18em;
+  }
+
+  :focus-visible {
+    border-radius: 0.125rem;
+    outline: 0.1875rem solid var(--color-focus);
+    outline-offset: 0.1875rem;
+  }
+
+  ::selection {
+    background: var(--color-gold-300);
+    color: var(--color-midnight-950);
+  }
+}

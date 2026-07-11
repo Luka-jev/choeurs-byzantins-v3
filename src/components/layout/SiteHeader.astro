@@ -1,0 +1,158 @@
+---
+import Container from '../primitives/Container.astro';
+import Brand from './Brand.astro';
+import DesktopNavigation from './DesktopNavigation.astro';
+import MobileNavigation from './MobileNavigation.astro';
+import UtilityBar from './UtilityBar.astro';
+
+const currentPath = Astro.url.pathname;
+---
+
+<header class="site-header" data-site-header>
+  <UtilityBar currentPath={currentPath} />
+  <div class="site-header__main">
+    <Container class="site-header__main-inner">
+      <Brand />
+      <DesktopNavigation currentPath={currentPath} />
+      <button
+        class="mobile-menu-trigger"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-navigation"
+        data-mobile-menu-trigger
+      >
+        <span>Menu</span>
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <path d="M3 7h18M3 17h18"></path>
+        </svg>
+      </button>
+    </Container>
+  </div>
+  <MobileNavigation currentPath={currentPath} />
+</header>
+
+<script>
+  const siteHeader = document.querySelector<HTMLElement>('[data-site-header]');
+
+  if (siteHeader) {
+    const desktopQuery = window.matchMedia('(min-width: 72rem)');
+    const megaTrigger = siteHeader.querySelector<HTMLButtonElement>('[data-mega-trigger="about"]');
+    const megaPanel = siteHeader.querySelector<HTMLElement>('[data-mega-panel="about"]');
+    const mobileTrigger = siteHeader.querySelector<HTMLButtonElement>('[data-mobile-menu-trigger]');
+    const mobilePanel = siteHeader.querySelector<HTMLElement>('[data-mobile-panel]');
+    const mobileClose = siteHeader.querySelector<HTMLButtonElement>('[data-mobile-menu-close]');
+    const pageRegions = document.querySelectorAll<HTMLElement>('[data-page-region]');
+    const focusableSelector = [
+      'a[href]',
+      'button:not([disabled])',
+      'summary',
+      'input:not([disabled])',
+      'select:not([disabled])',
+      'textarea:not([disabled])',
+      '[tabindex]:not([tabindex="-1"])',
+    ].join(',');
+
+    const getFocusableElements = (container: HTMLElement): HTMLElement[] =>
+      [...container.querySelectorAll<HTMLElement>(focusableSelector)].filter(
+        (element) => !element.hidden && element.getAttribute('aria-hidden') !== 'true',
+      );
+
+    const closeMegaMenu = (restoreFocus = false) => {
+      if (!megaTrigger || !megaPanel || megaPanel.hidden) return;
+      megaPanel.hidden = true;
+      megaTrigger.setAttribute('aria-expanded', 'false');
+      if (restoreFocus) megaTrigger.focus();
+    };
+
+    const openMegaMenu = () => {
+      if (!megaTrigger || !megaPanel) return;
+      megaPanel.hidden = false;
+      megaTrigger.setAttribute('aria-expanded', 'true');
+    };
+
+    megaTrigger?.addEventListener('click', () => {
+      if (megaPanel?.hidden) openMegaMenu();
+      else closeMegaMenu();
+    });
+
+    megaPanel?.addEventListener('click', (event) => {
+      if ((event.target as Element).closest('a')) closeMegaMenu();
+    });
+
+    document.addEventListener('pointerdown', (event) => {
+      if (!siteHeader.contains(event.target as Node)) closeMegaMenu();
+    });
+
+    siteHeader.addEventListener('focusout', () => {
+      window.setTimeout(() => {
+        const activeElement = document.activeElement;
+        if (activeElement && !siteHeader.contains(activeElement)) closeMegaMenu();
+      });
+    });
+
+    const setBackgroundInert = (inert: boolean) => {
+      pageRegions.forEach((region) => {
+        region.inert = inert;
+      });
+    };
+
+    const closeMobileMenu = (restoreFocus = true) => {
+      if (!mobileTrigger || !mobilePanel || mobilePanel.hidden) return;
+      mobilePanel.hidden = true;
+      mobileTrigger.setAttribute('aria-expanded', 'false');
+      document.body.classList.remove('is-menu-open');
+      setBackgroundInert(false);
+      if (restoreFocus) mobileTrigger.focus();
+    };
+
+    const openMobileMenu = () => {
+      if (!mobileTrigger || !mobilePanel) return;
+      closeMegaMenu();
+      mobilePanel.hidden = false;
+      mobileTrigger.setAttribute('aria-expanded', 'true');
+      document.body.classList.add('is-menu-open');
+      setBackgroundInert(true);
+      window.requestAnimationFrame(() => mobileClose?.focus());
+    };
+
+    mobileTrigger?.addEventListener('click', openMobileMenu);
+    mobileClose?.addEventListener('click', () => closeMobileMenu());
+    mobilePanel?.addEventListener('click', (event) => {
+      if ((event.target as Element).closest('a')) closeMobileMenu(false);
+    });
+
+    mobilePanel?.addEventListener('keydown', (event) => {
+      if (event.key !== 'Tab') return;
+      const focusable = getFocusableElements(mobilePanel);
+      const first = focusable.at(0);
+      const last = focusable.at(-1);
+      if (!first || !last) return;
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape') return;
+      if (mobilePanel && !mobilePanel.hidden) {
+        event.preventDefault();
+        closeMobileMenu();
+        return;
+      }
+      if (megaPanel && !megaPanel.hidden) {
+        event.preventDefault();
+        closeMegaMenu(true);
+      }
+    });
+
+    desktopQuery.addEventListener('change', ({ matches }) => {
+      if (matches) closeMobileMenu(false);
+      else closeMegaMenu();
+    });
+  }
+</script>

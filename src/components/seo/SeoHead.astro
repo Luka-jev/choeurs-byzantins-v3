@@ -1,0 +1,69 @@
+---
+import type { Locale } from '../../config/locales';
+import { buildSeoMetadata, type PublishedTranslation } from '../../lib/seo';
+
+interface Props {
+  readonly siteUrl: string | URL;
+  readonly pathname: string;
+  readonly title?: string;
+  readonly description?: string;
+  readonly locale: Locale;
+  readonly imagePath?: string;
+  readonly imageAlt?: string;
+  readonly noIndex?: boolean;
+  readonly publishedTranslations?: readonly PublishedTranslation[];
+}
+
+const {
+  siteUrl,
+  pathname,
+  title,
+  description,
+  locale,
+  imagePath,
+  imageAlt,
+  noIndex,
+  publishedTranslations,
+} = Astro.props;
+
+const metadata = buildSeoMetadata({
+  siteUrl,
+  pathname,
+  locale,
+  ...(title === undefined ? {} : { title }),
+  ...(description === undefined ? {} : { description }),
+  ...(imagePath === undefined ? {} : { imagePath }),
+  ...(imageAlt === undefined ? {} : { imageAlt }),
+  ...(noIndex === undefined ? {} : { noIndex }),
+  ...(publishedTranslations === undefined ? {} : { publishedTranslations }),
+});
+---
+
+<title>{metadata.title}</title>
+<meta name="description" content={metadata.description} />
+<meta name="robots" content={metadata.robots} />
+<link rel="canonical" href={metadata.canonical} />
+{
+  metadata.alternates.map((alternate) => (
+    <link rel="alternate" hreflang={alternate.hreflang} href={alternate.href} />
+  ))
+}
+
+<meta property="og:type" content={metadata.openGraph.type} />
+<meta property="og:site_name" content={metadata.openGraph.siteName} />
+<meta property="og:title" content={metadata.openGraph.title} />
+<meta property="og:description" content={metadata.openGraph.description} />
+<meta property="og:url" content={metadata.openGraph.url} />
+<meta property="og:locale" content={metadata.openGraph.locale} />
+{metadata.openGraph.image && <meta property="og:image" content={metadata.openGraph.image} />}
+{
+  metadata.openGraph.imageAlt && (
+    <meta property="og:image:alt" content={metadata.openGraph.imageAlt} />
+  )
+}
+
+<meta name="twitter:card" content={metadata.twitter.card} />
+<meta name="twitter:title" content={metadata.twitter.title} />
+<meta name="twitter:description" content={metadata.twitter.description} />
+{metadata.twitter.image && <meta name="twitter:image" content={metadata.twitter.image} />}
+{metadata.twitter.imageAlt && <meta name="twitter:image:alt" content={metadata.twitter.imageAlt} />}
