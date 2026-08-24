@@ -1,0 +1,202 @@
+---
+import '../styles/events.css';
+
+import EditorialProse from '../components/editorial/EditorialProse.astro';
+import EventsNavigation from '../components/events/EventsNavigation.astro';
+import Breadcrumbs from '../components/layout/Breadcrumbs.astro';
+import Button from '../components/primitives/Button.astro';
+import Container from '../components/primitives/Container.astro';
+import Icon from '../components/primitives/Icon.astro';
+import SectionHero from '../components/section/SectionHero.astro';
+import type { EventsLandingCard, EventsPrinciple } from '../config/event-pages';
+import type { Locale } from '../config/locales';
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  readonly title: string;
+  readonly description: string;
+  readonly eyebrow: string;
+  readonly pathname: string;
+  readonly locale: Locale;
+  readonly cards: readonly EventsLandingCard[];
+  readonly principles: readonly EventsPrinciple[];
+}
+
+const { title, description, eyebrow, pathname, locale, cards, principles } = Astro.props as Props;
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  pathname={pathname}
+  locale={locale}
+  imagePath="/images/concert-saint-denis-2026.webp"
+  imageAlt="Concert fondateur des Chœurs Byzantins à Saint-Denis"
+  bodyClass="page-events-landing"
+  mainClass="events-main"
+>
+  <div class="events-landing__breadcrumb">
+    <Breadcrumbs items={[{ label: 'Accueil', href: '/' }, { label: title }]} />
+  </div>
+
+  <SectionHero
+    eyebrow={eyebrow}
+    title={title}
+    description={description}
+    imagePath="/images/concert-saint-denis-2026.webp"
+    imageAlt="Concert fondateur des Chœurs Byzantins à Saint-Denis"
+    imageWidth={1100}
+    imageHeight={1649}
+    imagePosition="center 30%"
+  />
+
+  <section class="events-landing__introduction" aria-labelledby="events-introduction-title">
+    <Container size="content">
+      <div class="events-landing__intro-grid">
+        <div class="events-landing__index" aria-hidden="true">
+          <span>01</span>
+          <i></i>
+          <small>La rencontre</small>
+        </div>
+
+        <div>
+          <h2 id="events-introduction-title">
+            Faire du chant un événement de rencontre et de transmission
+          </h2>
+
+          <EditorialProse class="events-landing__prose">
+            <slot />
+          </EditorialProse>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <section class="events-landing__rhythm" aria-labelledby="events-rhythm-title">
+    <Container>
+      <header class="events-landing__section-heading">
+        <div>
+          <p class="eyebrow">Le rythme du projet</p>
+          <h2 id="events-rhythm-title">
+            Un cycle entre concerts en France et ouverture internationale
+          </h2>
+        </div>
+
+        <p>
+          Le modèle éditorial et artistique envisagé alterne deux années de grands concerts portés
+          par l’association et une année tournée vers un rendez-vous international du chant
+          byzantin.
+        </p>
+      </header>
+
+      <div class="events-cycle" aria-label="Cycle artistique sur trois ans">
+        <article>
+          <span>Année 01</span>
+          <strong>Grand concert</strong>
+          <p>
+            Réunir les traditions dans un lieu patrimonial et rencontrer un large public
+            francophone.
+          </p>
+        </article>
+
+        <article>
+          <span>Année 02</span>
+          <strong>Grand concert</strong>
+          <p>
+            Approfondir la collaboration entre les chorales et renouveler l’expérience artistique.
+          </p>
+        </article>
+
+        <article>
+          <span>Année 03</span>
+          <strong>Festival international</strong>
+          <p>
+            Confronter le travail aux pairs, progresser et inscrire la France dans les grands
+            rendez-vous de la tradition.
+          </p>
+        </article>
+      </div>
+    </Container>
+  </section>
+
+  <section class="events-landing__principles" aria-labelledby="events-principles-title">
+    <Container>
+      <header class="events-landing__section-heading">
+        <div>
+          <p class="eyebrow">Notre approche</p>
+          <h2 id="events-principles-title">Rencontrer, transmettre, progresser</h2>
+        </div>
+
+        <p>
+          Chaque rendez-vous doit conjuguer portée culturelle, exigence musicale et respect de la
+          dimension spirituelle du chant.
+        </p>
+      </header>
+
+      <ol class="events-landing__principles-grid">
+        {
+          principles.map((principle) => (
+            <li>
+              <span>{principle.number}</span>
+              <h3>{principle.title}</h3>
+              <p>{principle.description}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </Container>
+  </section>
+
+  <section class="events-landing__program" aria-labelledby="events-program-title">
+    <Container>
+      <header class="events-landing__section-heading">
+        <div>
+          <p class="eyebrow">Explorer</p>
+          <h2 id="events-program-title">Quatre manières de faire vivre le projet</h2>
+        </div>
+
+        <p>
+          Les concerts et les festivals disposent déjà de leur présentation officielle. Les
+          résidences, conférences et rencontres seront détaillées lorsque leur programmation aura
+          été validée.
+        </p>
+      </header>
+
+      <EventsNavigation cards={cards} />
+    </Container>
+  </section>
+
+  <section class="events-landing__founding" aria-labelledby="events-founding-title">
+    <div class="events-landing__founding-media">
+      <img
+        src="/images/basilica-hero.webp"
+        alt=""
+        width="2200"
+        height="1650"
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+    <div class="events-landing__founding-veil" aria-hidden="true"></div>
+
+    <Container class="events-landing__founding-content">
+      <p class="eyebrow">L’événement fondateur</p>
+      <h2 id="events-founding-title">Saint-Denis a révélé la force d’une œuvre collective</h2>
+      <p>
+        La rencontre organisée dans la Basilique cathédrale Saint-Denis a réuni pour la première
+        fois les différentes chorales et concrétisé la naissance de l’association.
+      </p>
+
+      <div class="events-landing__founding-actions">
+        <Button href="/evenements/concerts/" variant="primary">
+          Découvrir les concerts
+          <Icon slot="icon-end" name="arrow-right" size={18} />
+        </Button>
+
+        <Button href="/nous-connaitre/discours-fondateur/" variant="inverse">
+          Lire le discours fondateur
+        </Button>
+      </div>
+    </Container>
+  </section>
+</BaseLayout>

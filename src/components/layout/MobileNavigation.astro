@@ -1,14 +1,20 @@
 ---
-import { aboutNavigation, primaryNavigation } from '../../config/navigation';
-import Container from '../primitives/Container.astro';
+import { DEFAULT_LOCALE, localeConfig, type Locale } from '../../config/locales';
+import { primaryNavigationSections } from '../../config/navigation';
+import { siteConfig } from '../../config/site';
+import { translate } from '../../i18n/helpers';
+import Icon from '../primitives/Icon.astro';
 import Brand from './Brand.astro';
 
 interface Props {
   readonly currentPath: string;
+  readonly locale?: Locale;
 }
 
-const { currentPath } = Astro.props;
-const [, ...directItems] = primaryNavigation;
+const { currentPath, locale = DEFAULT_LOCALE } = Astro.props as Props;
+
+const isActivePath = (href: string): boolean =>
+  currentPath === href || (href !== '/' && currentPath.startsWith(href));
 ---
 
 <div
@@ -16,65 +22,221 @@ const [, ...directItems] = primaryNavigation;
   class="mobile-panel"
   role="dialog"
   aria-modal="true"
-  aria-label="Navigation principale"
+  aria-label={translate(locale, 'navigation.primary')}
+  aria-hidden="true"
   data-mobile-panel
   hidden
 >
-  <Container class="mobile-panel__inner">
-    <div class="mobile-panel__top">
+  <div class="mobile-panel__shell">
+    <header class="mobile-panel__top">
       <Brand inverse compact />
+
       <button
         class="mobile-menu-close"
         type="button"
-        aria-label="Fermer le menu"
+        aria-label={translate(locale, 'navigation.closeMenu')}
         data-mobile-menu-close
       >
-        <svg aria-hidden="true" viewBox="0 0 24 24">
-          <path d="M5 5l14 14M19 5 5 19"></path>
-        </svg>
+        <Icon name="close" size={25} />
       </button>
+    </header>
+
+    <div class="mobile-panel__heading">
+      <p>Navigation</p>
+
+      <span> Explorer l’association, ses chorales, ses événements et son école </span>
     </div>
 
-    <nav class="mobile-navigation" aria-label="Navigation mobile">
-      <ul class="mobile-navigation__list">
-        <li class="mobile-navigation__item">
-          <details>
-            <summary>Nous connaître</summary>
-            <ul class="mobile-navigation__sublist">
-              {
-                aboutNavigation.map((item) => (
-                  <li>
-                    <a
-                      href={item.href}
-                      aria-current={currentPath === item.href ? 'page' : undefined}
-                    >
-                      {item.label}
-                    </a>
-                  </li>
-                ))
-              }
-            </ul>
-          </details>
-        </li>
+    <nav class="mobile-navigation" aria-label={translate(locale, 'navigation.primary')}>
+      <ol class="mobile-navigation__list">
         {
-          directItems.map((item) => (
+          primaryNavigationSections.map((section, index) => (
             <li class="mobile-navigation__item">
-              <a
-                class="mobile-navigation__link"
-                href={item.href}
-                aria-current={currentPath.startsWith(item.href) ? 'page' : undefined}
-              >
-                {item.label}
-              </a>
+              <details name="mobile-primary-navigation" open={isActivePath(section.href)}>
+                <summary>
+                  <span class="mobile-navigation__number">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+
+                  <span class="mobile-navigation__label">{section.label}</span>
+
+                  <Icon name="chevron-down" size={18} />
+                </summary>
+
+                <div class="mobile-navigation__section">
+                  <p class="mobile-navigation__description">{section.description}</p>
+
+                  <a
+                    class="mobile-navigation__overview"
+                    href={section.href}
+                    aria-current={currentPath === section.href ? 'page' : undefined}
+                  >
+                    <span>Vue d’ensemble</span>
+                    <Icon name="arrow-right" size={17} />
+                  </a>
+
+                  <ul class="mobile-navigation__sublist">
+                    {section.children.map((item) => (
+                      <li>
+                        <a
+                          href={item.href}
+                          aria-current={isActivePath(item.href) ? 'page' : undefined}
+                        >
+                          <span class="mobile-navigation__link-label">{item.label}</span>
+
+                          <Icon name="arrow-right" size={15} />
+                        </a>
+                      </li>
+                    ))}
+
+                    {section.featuredLink && (
+                      <li class="mobile-navigation__featured">
+                        <a href={section.featuredLink.href}>
+                          <span class="mobile-navigation__link-label">
+                            {section.featuredLink.label}
+                          </span>
+
+                          <Icon name="arrow-right" size={15} />
+                        </a>
+                      </li>
+                    )}
+                  </ul>
+                </div>
+              </details>
             </li>
           ))
         }
-      </ul>
+      </ol>
     </nav>
 
-    <div class="mobile-panel__footer">
-      <span>Langue actuelle</span>
-      <strong>Français</strong>
-    </div>
-  </Container>
+    <footer class="mobile-panel__footer">
+      <div class="mobile-panel__locale">
+        <span>{translate(locale, 'language.current')}</span>
+        <strong>{localeConfig[locale].nativeLabel}</strong>
+      </div>
+
+      <a href={siteConfig.contact.emailHref}>
+        {siteConfig.contact.email}
+      </a>
+    </footer>
+  </div>
 </div>
+
+<style>
+  /*
+   * Correctifs d’espacement propres au menu mobile.
+   * Ces règles complètent celles de shell.css avec une spécificité supérieure.
+   */
+
+  .mobile-panel__shell {
+    padding-inline: max(1.4rem, env(safe-area-inset-left)) max(1.4rem, env(safe-area-inset-right));
+  }
+
+  .mobile-panel__top {
+    gap: 1.25rem;
+    padding-bottom: 1.2rem;
+  }
+
+  .mobile-panel__heading {
+    padding-block: 1.8rem 1.55rem;
+  }
+
+  .mobile-panel__heading span {
+    max-width: 29rem;
+    line-height: 1.65;
+  }
+
+  .mobile-navigation summary {
+    grid-template-columns: 2.35rem minmax(0, 1fr) auto;
+    gap: 0.85rem;
+    min-height: 5rem;
+    padding-block: 1rem;
+  }
+
+  .mobile-navigation__number {
+    padding-top: 0.22rem;
+  }
+
+  .mobile-navigation__section {
+    margin: 0 0 1.35rem 3.15rem;
+    padding: 0.25rem 0.25rem 0.55rem 1.35rem;
+    border-inline-start: 1px solid rgb(189 147 64 / 68%);
+  }
+
+  .mobile-navigation__description {
+    max-width: 28rem;
+    margin: 0 0 1.3rem;
+    padding-inline-end: 0.3rem;
+    color: rgb(255 255 255 / 64%);
+    font-size: 0.92rem;
+    line-height: 1.7;
+  }
+
+  .mobile-navigation__overview {
+    display: inline-flex;
+    gap: 0.75rem;
+    margin-bottom: 1.2rem;
+    padding-block: 0.25rem;
+  }
+
+  .mobile-navigation__sublist {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    border-inline-start: 0;
+    list-style: none;
+  }
+
+  .mobile-navigation__sublist li {
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid rgb(255 255 255 / 10%);
+  }
+
+  .mobile-navigation__sublist li:last-child {
+    border-bottom: 1px solid rgb(255 255 255 / 10%);
+  }
+
+  .mobile-navigation__sublist a {
+    min-height: 3.65rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    padding: 0.85rem 0.25rem 0.85rem 0.85rem;
+  }
+
+  .mobile-navigation__link-label {
+    min-width: 0;
+    line-height: 1.35;
+  }
+
+  .mobile-navigation__sublist a :global(.icon) {
+    flex: 0 0 auto;
+    margin-inline-end: 0.15rem;
+  }
+
+  .mobile-panel__footer {
+    padding-top: 1.5rem;
+  }
+
+  @media (max-width: 26rem) {
+    .mobile-panel__shell {
+      padding-inline: max(1.1rem, env(safe-area-inset-left)) max(1.1rem, env(safe-area-inset-right));
+    }
+
+    .mobile-navigation summary {
+      grid-template-columns: 1.95rem minmax(0, 1fr) auto;
+      gap: 0.65rem;
+    }
+
+    .mobile-navigation__section {
+      margin-inline-start: 2.6rem;
+      padding-inline-start: 1rem;
+    }
+
+    .mobile-navigation__sublist a {
+      padding-inline-start: 0.65rem;
+    }
+  }
+</style>

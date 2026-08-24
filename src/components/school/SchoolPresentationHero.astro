@@ -1,0 +1,50 @@
+---
+import type { SchoolPageProfile } from '../../config/school-pages';
+
+interface Props {
+  readonly profile: SchoolPageProfile;
+}
+
+const { profile } = Astro.props as Props;
+---
+
+<header class="school-presentation-hero">
+  <div class="school-presentation-hero__media">
+    <img
+      src={profile.imagePath}
+      alt={profile.imageAlt}
+      width={profile.imageWidth}
+      height={profile.imageHeight}
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+      style={`object-position: ${profile.imagePosition}`}
+    />
+  </div>
+
+  <div class="school-presentation-hero__veil" aria-hidden="true"></div>
+  <div class="school-presentation-hero__ornament" aria-hidden="true"></div>
+
+  <div class="school-presentation-hero__inner">
+    <div class="school-presentation-hero__copy">
+      <p class="school-presentation-hero__eyebrow">
+        {profile.eyebrow}
+      </p>
+      <h1>{profile.title}</h1>
+      <p class="school-presentation-hero__summary">
+        {profile.summary}
+      </p>
+    </div>
+
+    <dl class="school-presentation-hero__facts">
+      {
+        profile.facts.map((fact) => (
+          <div>
+            <dt>{fact.label}</dt>
+            <dd>{fact.value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</header>

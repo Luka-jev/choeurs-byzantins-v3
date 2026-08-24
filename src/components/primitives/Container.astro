@@ -1,12 +1,18 @@
 ---
+type ContainerElement = 'div' | 'section' | 'article' | 'aside' | 'nav';
+
 interface Props {
-  readonly size?: 'wide' | 'reading';
+  readonly as?: ContainerElement;
+  readonly size?: 'wide' | 'content' | 'reading' | 'full';
+  readonly id?: string;
   readonly class?: string;
 }
 
-const { size = 'wide', class: className } = Astro.props;
+const { as = 'div', size = 'wide', id, class: className } = Astro.props as Props;
+
+const Tag = as;
 ---
 
-<div class:list={['container', size === 'reading' && 'container--reading', className]}>
+<Tag id={id} class:list={['container', size !== 'wide' && `container--${size}`, className]}>
   <slot />
-</div>
+</Tag>

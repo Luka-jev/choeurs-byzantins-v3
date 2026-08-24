@@ -42,7 +42,9 @@ const metadata = buildSeoMetadata({
 <title>{metadata.title}</title>
 <meta name="description" content={metadata.description} />
 <meta name="robots" content={metadata.robots} />
+
 <link rel="canonical" href={metadata.canonical} />
+
 {
   metadata.alternates.map((alternate) => (
     <link rel="alternate" hreflang={alternate.hreflang} href={alternate.href} />
@@ -55,7 +57,16 @@ const metadata = buildSeoMetadata({
 <meta property="og:description" content={metadata.openGraph.description} />
 <meta property="og:url" content={metadata.openGraph.url} />
 <meta property="og:locale" content={metadata.openGraph.locale} />
-{metadata.openGraph.image && <meta property="og:image" content={metadata.openGraph.image} />}
+
+{
+  metadata.openGraph.image && (
+    <>
+      <meta property="og:image" content={metadata.openGraph.image} />
+      <meta property="og:image:secure_url" content={metadata.openGraph.image} />
+    </>
+  )
+}
+
 {
   metadata.openGraph.imageAlt && (
     <meta property="og:image:alt" content={metadata.openGraph.imageAlt} />
@@ -65,5 +76,7 @@ const metadata = buildSeoMetadata({
 <meta name="twitter:card" content={metadata.twitter.card} />
 <meta name="twitter:title" content={metadata.twitter.title} />
 <meta name="twitter:description" content={metadata.twitter.description} />
+
 {metadata.twitter.image && <meta name="twitter:image" content={metadata.twitter.image} />}
+
 {metadata.twitter.imageAlt && <meta name="twitter:image:alt" content={metadata.twitter.imageAlt} />}

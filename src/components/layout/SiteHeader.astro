@@ -1,47 +1,88 @@
 ---
+import { DEFAULT_LOCALE, type Locale } from '../../config/locales';
+import { translate } from '../../i18n/helpers';
 import Container from '../primitives/Container.astro';
+import Icon from '../primitives/Icon.astro';
 import Brand from './Brand.astro';
 import DesktopNavigation from './DesktopNavigation.astro';
 import MobileNavigation from './MobileNavigation.astro';
 import UtilityBar from './UtilityBar.astro';
 
+interface Props {
+  readonly locale?: Locale;
+}
+
+const { locale = DEFAULT_LOCALE } = Astro.props as Props;
 const currentPath = Astro.url.pathname;
 ---
 
 <header class="site-header" data-site-header>
-  <UtilityBar currentPath={currentPath} />
+  <UtilityBar currentPath={currentPath} locale={locale} />
+
   <div class="site-header__main">
     <Container class="site-header__main-inner">
       <Brand />
+
       <DesktopNavigation currentPath={currentPath} />
+
+      <a href="/nous-soutenir/faire-un-don/" class="button button--primary button--small header-donate-btn">
+        Faire un don
+      </a>
+
       <button
         class="mobile-menu-trigger"
         type="button"
         aria-expanded="false"
         aria-controls="mobile-navigation"
+        aria-label={translate(locale, 'navigation.openMenu')}
         data-mobile-menu-trigger
       >
-        <span>Menu</span>
-        <svg aria-hidden="true" viewBox="0 0 24 24">
-          <path d="M3 7h18M3 17h18"></path>
-        </svg>
+        <span aria-hidden="true">Menu</span>
+        <Icon name="menu" size={26} />
       </button>
     </Container>
   </div>
-  <MobileNavigation currentPath={currentPath} />
+
+  <MobileNavigation currentPath={currentPath} locale={locale} />
 </header>
+
+<style>
+  .header-donate-btn {
+    display: inline-flex;
+    margin-left: auto;
+    margin-right: 0.5rem;
+    padding: 0.25rem 0.5rem;
+    font-size: 0.75rem;
+    white-space: nowrap;
+  }
+  @media (min-width: 72rem) {
+    .header-donate-btn {
+      margin-left: 1.5rem;
+      margin-right: 0;
+      padding: 0.5rem 1.15rem;
+      font-size: 0.95rem;
+    }
+  }
+</style>
 
 <script>
   const siteHeader = document.querySelector<HTMLElement>('[data-site-header]');
 
   if (siteHeader) {
     const desktopQuery = window.matchMedia('(min-width: 72rem)');
-    const megaTrigger = siteHeader.querySelector<HTMLButtonElement>('[data-mega-trigger="about"]');
-    const megaPanel = siteHeader.querySelector<HTMLElement>('[data-mega-panel="about"]');
+
+    const megaTriggers = [...siteHeader.querySelectorAll<HTMLButtonElement>('[data-mega-trigger]')];
+
+    const megaPanels = [...siteHeader.querySelectorAll<HTMLElement>('[data-mega-panel]')];
+
     const mobileTrigger = siteHeader.querySelector<HTMLButtonElement>('[data-mobile-menu-trigger]');
+
     const mobilePanel = siteHeader.querySelector<HTMLElement>('[data-mobile-panel]');
+
     const mobileClose = siteHeader.querySelector<HTMLButtonElement>('[data-mobile-menu-close]');
+
     const pageRegions = document.querySelectorAll<HTMLElement>('[data-page-region]');
+
     const focusableSelector = [
       'a[href]',
       'button:not([disabled])',
@@ -54,78 +95,148 @@ const currentPath = Astro.url.pathname;
 
     const getFocusableElements = (container: HTMLElement): HTMLElement[] =>
       [...container.querySelectorAll<HTMLElement>(focusableSelector)].filter(
-        (element) => !element.hidden && element.getAttribute('aria-hidden') !== 'true',
+        (element) =>
+          !element.hidden &&
+          element.getAttribute('aria-hidden') !== 'true' &&
+          element.getClientRects().length > 0,
       );
 
-    const closeMegaMenu = (restoreFocus = false) => {
-      if (!megaTrigger || !megaPanel || megaPanel.hidden) return;
-      megaPanel.hidden = true;
-      megaTrigger.setAttribute('aria-expanded', 'false');
-      if (restoreFocus) megaTrigger.focus();
+    const getPanel = (sectionId: string): HTMLElement | undefined =>
+      megaPanels.find((panel) => panel.dataset.megaPanel === sectionId);
+
+    const getTrigger = (sectionId: string): HTMLButtonElement | undefined =>
+      megaTriggers.find((trigger) => trigger.dataset.megaTrigger === sectionId);
+
+    const closeMegaMenu = (sectionId: string, restoreFocus = false): void => {
+      const panel = getPanel(sectionId);
+      const trigger = getTrigger(sectionId);
+
+      if (!panel || !trigger || panel.hidden) return;
+
+      panel.hidden = true;
+      trigger.setAttribute('aria-expanded', 'false');
+
+      if (restoreFocus) trigger.focus();
     };
 
-    const openMegaMenu = () => {
-      if (!megaTrigger || !megaPanel) return;
-      megaPanel.hidden = false;
-      megaTrigger.setAttribute('aria-expanded', 'true');
+    const closeAllMegaMenus = (exceptSectionId?: string): void => {
+      for (const trigger of megaTriggers) {
+        const sectionId = trigger.dataset.megaTrigger;
+
+        if (sectionId === undefined || sectionId === exceptSectionId) {
+          continue;
+        }
+
+        closeMegaMenu(sectionId);
+      }
     };
 
-    megaTrigger?.addEventListener('click', () => {
-      if (megaPanel?.hidden) openMegaMenu();
-      else closeMegaMenu();
-    });
+    const openMegaMenu = (sectionId: string): void => {
+      const panel = getPanel(sectionId);
+      const trigger = getTrigger(sectionId);
 
-    megaPanel?.addEventListener('click', (event) => {
-      if ((event.target as Element).closest('a')) closeMegaMenu();
-    });
+      if (!panel || !trigger) return;
+
+      closeAllMegaMenus(sectionId);
+      panel.hidden = false;
+      trigger.setAttribute('aria-expanded', 'true');
+    };
+
+    for (const trigger of megaTriggers) {
+      trigger.addEventListener('click', () => {
+        const sectionId = trigger.dataset.megaTrigger;
+
+        if (sectionId === undefined) return;
+
+        const panel = getPanel(sectionId);
+
+        if (panel?.hidden) {
+          openMegaMenu(sectionId);
+        } else {
+          closeMegaMenu(sectionId);
+        }
+      });
+    }
+
+    for (const panel of megaPanels) {
+      panel.addEventListener('click', (event) => {
+        if (!(event.target as Element).closest('a')) return;
+
+        const sectionId = panel.dataset.megaPanel;
+
+        if (sectionId !== undefined) {
+          closeMegaMenu(sectionId);
+        }
+      });
+    }
 
     document.addEventListener('pointerdown', (event) => {
-      if (!siteHeader.contains(event.target as Node)) closeMegaMenu();
+      if (!siteHeader.contains(event.target as Node)) {
+        closeAllMegaMenus();
+      }
     });
 
     siteHeader.addEventListener('focusout', () => {
       window.setTimeout(() => {
         const activeElement = document.activeElement;
-        if (activeElement && !siteHeader.contains(activeElement)) closeMegaMenu();
+
+        if (activeElement && !siteHeader.contains(activeElement)) {
+          closeAllMegaMenus();
+        }
       });
     });
 
-    const setBackgroundInert = (inert: boolean) => {
+    const setBackgroundInert = (inert: boolean): void => {
       pageRegions.forEach((region) => {
         region.inert = inert;
       });
     };
 
-    const closeMobileMenu = (restoreFocus = true) => {
-      if (!mobileTrigger || !mobilePanel || mobilePanel.hidden) return;
+    const closeMobileMenu = (restoreFocus = true): void => {
+      if (!mobileTrigger || !mobilePanel || mobilePanel.hidden) {
+        return;
+      }
+
       mobilePanel.hidden = true;
+      mobilePanel.setAttribute('aria-hidden', 'true');
       mobileTrigger.setAttribute('aria-expanded', 'false');
       document.body.classList.remove('is-menu-open');
       setBackgroundInert(false);
+
       if (restoreFocus) mobileTrigger.focus();
     };
 
-    const openMobileMenu = () => {
+    const openMobileMenu = (): void => {
       if (!mobileTrigger || !mobilePanel) return;
-      closeMegaMenu();
+
+      closeAllMegaMenus();
       mobilePanel.hidden = false;
+      mobilePanel.setAttribute('aria-hidden', 'false');
       mobileTrigger.setAttribute('aria-expanded', 'true');
       document.body.classList.add('is-menu-open');
       setBackgroundInert(true);
-      window.requestAnimationFrame(() => mobileClose?.focus());
+
+      window.requestAnimationFrame(() => {
+        mobileClose?.focus();
+      });
     };
 
     mobileTrigger?.addEventListener('click', openMobileMenu);
     mobileClose?.addEventListener('click', () => closeMobileMenu());
+
     mobilePanel?.addEventListener('click', (event) => {
-      if ((event.target as Element).closest('a')) closeMobileMenu(false);
+      if ((event.target as Element).closest('a')) {
+        closeMobileMenu(false);
+      }
     });
 
     mobilePanel?.addEventListener('keydown', (event) => {
       if (event.key !== 'Tab') return;
+
       const focusable = getFocusableElements(mobilePanel);
       const first = focusable.at(0);
       const last = focusable.at(-1);
+
       if (!first || !last) return;
 
       if (event.shiftKey && document.activeElement === first) {
@@ -139,20 +250,31 @@ const currentPath = Astro.url.pathname;
 
     document.addEventListener('keydown', (event) => {
       if (event.key !== 'Escape') return;
+
       if (mobilePanel && !mobilePanel.hidden) {
         event.preventDefault();
         closeMobileMenu();
         return;
       }
-      if (megaPanel && !megaPanel.hidden) {
+
+      const openedTrigger = megaTriggers.find(
+        (trigger) => trigger.getAttribute('aria-expanded') === 'true',
+      );
+
+      const sectionId = openedTrigger?.dataset.megaTrigger;
+
+      if (sectionId !== undefined) {
         event.preventDefault();
-        closeMegaMenu(true);
+        closeMegaMenu(sectionId, true);
       }
     });
 
     desktopQuery.addEventListener('change', ({ matches }) => {
-      if (matches) closeMobileMenu(false);
-      else closeMegaMenu();
+      if (matches) {
+        closeMobileMenu(false);
+      } else {
+        closeAllMegaMenus();
+      }
     });
   }
 </script>

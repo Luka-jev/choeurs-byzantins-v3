@@ -1,0 +1,75 @@
+---
+import '../styles/liturgical.css';
+
+import EditorialProse from '../components/editorial/EditorialProse.astro';
+import Breadcrumbs from '../components/layout/Breadcrumbs.astro';
+import ChoirProfileHero from '../components/liturgical/ChoirProfileHero.astro';
+import RelatedChoirs from '../components/liturgical/RelatedChoirs.astro';
+import Container from '../components/primitives/Container.astro';
+import type { ChoirProfile } from '../config/liturgical-pages';
+import type { Locale } from '../config/locales';
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  readonly profile: ChoirProfile;
+  readonly pathname: string;
+  readonly locale: Locale;
+  readonly noIndex: boolean;
+  readonly relatedProfiles: readonly ChoirProfile[];
+}
+
+const { profile, pathname, locale, noIndex, relatedProfiles } = Astro.props as Props;
+---
+
+<BaseLayout
+  title={profile.title}
+  description={profile.summary}
+  pathname={pathname}
+  locale={locale}
+  noIndex={noIndex}
+  imagePath={profile.imagePath}
+  imageAlt={profile.imageAlt}
+  bodyClass={`page-choir-profile page-choir-profile--${profile.tone}`}
+  mainClass="choir-profile-main"
+>
+  <div class="choir-profile__breadcrumb">
+    <Breadcrumbs
+      items={[
+        { label: 'Accueil', href: '/' },
+        {
+          label: 'Activités liturgiques',
+          href: '/activites-liturgiques/',
+        },
+        { label: profile.title },
+      ]}
+    />
+  </div>
+
+  <ChoirProfileHero profile={profile} />
+
+  <section class="choir-profile__body" aria-label={`Présentation — ${profile.title}`}>
+    <Container size="content">
+      <div class="choir-profile__body-grid">
+        <aside class="choir-profile__aside">
+          <p>{profile.tradition}</p>
+          <blockquote>{profile.quote}</blockquote>
+
+          <a href="/activites-liturgiques/rejoindre-une-chorale/">
+            Rejoindre une chorale
+            <span aria-hidden="true">→</span>
+          </a>
+        </aside>
+
+        <EditorialProse class="choir-profile__prose">
+          <slot />
+        </EditorialProse>
+      </div>
+    </Container>
+  </section>
+
+  <section class="choir-profile__related">
+    <Container>
+      <RelatedChoirs profiles={relatedProfiles} />
+    </Container>
+  </section>
+</BaseLayout>

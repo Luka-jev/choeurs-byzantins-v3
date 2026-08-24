@@ -1,32 +1,48 @@
 import { describe, expect, it } from 'vitest';
 
-import { getPrimaryNavigation, primaryNavigation } from '../../src/config/navigation';
+import {
+  footerNavigationGroups,
+  primaryNavigation,
+  primaryNavigationSections,
+  utilityNavigation,
+} from '../../src/config/navigation';
 
-describe('primary navigation', () => {
-  it('contains the nine product sections in their specified order', () => {
-    expect(primaryNavigation.map(({ label }) => label)).toEqual([
+describe('navigation', () => {
+  it('exposes the five approved primary sections', () => {
+    expect(primaryNavigation.map((item) => item.label)).toEqual([
       'Nous connaître',
-      'Académie',
-      'Formations',
       'Activités liturgiques',
-      'Festival & événements',
-      'Recherche & publications',
-      'Partenaires',
-      'Soutenir',
-      'Presse & contact professionnel',
+      'Événements',
+      'École des Chœurs Byzantins',
+      'Nous soutenir',
     ]);
   });
 
-  it('uses unique internal section routes', () => {
-    expect(new Set(primaryNavigation.map(({ id }) => id)).size).toBe(9);
-    expect(new Set(primaryNavigation.map(({ href }) => href)).size).toBe(9);
+  it('provides a populated mega-menu for every section', () => {
+    expect(primaryNavigationSections).toHaveLength(5);
 
-    for (const item of primaryNavigation) {
-      expect(item.href).toMatch(/^\/.+\/$/);
+    for (const section of primaryNavigationSections) {
+      expect(section.children.length).toBeGreaterThan(0);
+      expect(section.href.startsWith('/')).toBe(true);
     }
   });
 
-  it('returns no navigation for a disabled locale', () => {
-    expect(getPrimaryNavigation('en')).toEqual([]);
+  it('keeps press and donation in the utility navigation', () => {
+    expect(utilityNavigation).toEqual([
+      {
+        label: 'Ils parlent de nous',
+        href: '/nous-connaitre/ils-parlent-de-nous/',
+      },
+      {
+        label: 'Faire un don',
+        href: '/nous-soutenir/faire-un-don/',
+      },
+    ]);
+  });
+
+  it('does not expose duplicate footer URLs', () => {
+    const hrefs = footerNavigationGroups.flatMap((group) => group.items.map((item) => item.href));
+
+    expect(new Set(hrefs).size).toBe(hrefs.length);
   });
 });

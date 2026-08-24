@@ -14,17 +14,12 @@ export interface SocialLink {
 export const siteConfig = {
   name: 'Chœurs Byzantins',
   shortName: 'Chœurs Byzantins',
-
   tagline: 'Un conservatoire vivant des traditions byzantines',
-
-  defaultTitle:
-    'Chœurs Byzantins — Un conservatoire vivant des traditions byzantines',
-
+  motto: 'La Voix des origines',
+  defaultTitle: 'Chœurs Byzantins — Un conservatoire vivant des traditions byzantines',
   defaultDescription:
     'Nous réunissons, pratiquons et transmettons les grandes traditions vivantes du chant byzantin orthodoxe dans le monde francophone.',
-
   titleSeparator: ' — ',
-
   defaultLocale: DEFAULT_LOCALE,
 
   contact: {

@@ -1,0 +1,50 @@
+---
+import type { LiturgicalLandingCard } from '../../config/liturgical-pages';
+import Icon from '../primitives/Icon.astro';
+
+interface Props {
+  readonly cards: readonly LiturgicalLandingCard[];
+}
+
+const { cards } = Astro.props as Props;
+---
+
+<nav class="liturgical-navigation" aria-label="Découvrir les activités liturgiques">
+  <ol class="liturgical-navigation__grid">
+    {
+      cards.map((card) => (
+        <li class:list={['liturgical-card', `liturgical-card--${card.tone}`]}>
+          <a href={card.href}>
+            {card.imagePath && (
+              <div class="liturgical-card__media" aria-hidden="true">
+                <img
+                  src={card.imagePath}
+                  alt=""
+                  width={card.imageWidth}
+                  height={card.imageHeight}
+                  loading="lazy"
+                  decoding="async"
+                  style={`object-position: ${card.imagePosition ?? 'center'}`}
+                />
+              </div>
+            )}
+
+            <div class="liturgical-card__veil" aria-hidden="true" />
+
+            <div class="liturgical-card__content">
+              <span class="liturgical-card__number">{card.number}</span>
+              <p>{card.eyebrow}</p>
+              <h3>{card.title}</h3>
+              <span class="liturgical-card__description">{card.description}</span>
+
+              <b>
+                Découvrir
+                <Icon name="arrow-right" size={18} />
+              </b>
+            </div>
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+</nav>

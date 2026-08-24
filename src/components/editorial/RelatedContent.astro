@@ -1,0 +1,136 @@
+---
+import Icon from '../primitives/Icon.astro';
+
+export interface RelatedContentItem {
+  readonly title: string;
+  readonly description: string;
+  readonly href: string;
+}
+
+interface Props {
+  readonly title?: string;
+  readonly items: readonly RelatedContentItem[];
+}
+
+const { title = 'Poursuivre la découverte', items } = Astro.props as Props;
+---
+
+{
+  items.length > 0 && (
+    <aside class="related-content" aria-labelledby="related-content-title">
+      <div class="related-content__header">
+        <p class="related-content__eyebrow">À découvrir également</p>
+        <h2 id="related-content-title">{title}</h2>
+      </div>
+
+      <ul class="related-content__list">
+        {items.map((item) => (
+          <li>
+            <a class="related-content__link" href={item.href}>
+              <span>
+                <strong>{item.title}</strong>
+                <span>{item.description}</span>
+              </span>
+
+              <Icon name="arrow-right" size={22} />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </aside>
+  )
+}
+
+<style>
+  .related-content {
+    display: grid;
+    gap: clamp(2rem, 5vw, 4rem);
+    padding: clamp(3rem, 6vw, 5rem) 0;
+    border-top: 1px solid var(--color-border, rgb(29 29 27 / 14%));
+  }
+
+  .related-content__header {
+    max-width: 34rem;
+  }
+
+  .related-content__eyebrow {
+    margin: 0 0 0.85rem;
+    color: var(--color-gold-700, #8f6b28);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .related-content h2 {
+    margin: 0;
+    color: var(--color-midnight-900, #0d2233);
+    font-family: var(--font-serif, 'EB Garamond', serif);
+    font-size: clamp(2rem, 4vw, 3.3rem);
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    line-height: 1;
+  }
+
+  .related-content__list {
+    display: grid;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--color-border, rgb(29 29 27 / 14%));
+  }
+
+  .related-content__list li {
+    border-bottom: 1px solid var(--color-border, rgb(29 29 27 / 14%));
+  }
+
+  .related-content__link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    padding-block: 1.6rem;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .related-content__link > span {
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .related-content__link strong {
+    color: var(--color-midnight-900, #0d2233);
+    font-family: var(--font-serif, 'EB Garamond', serif);
+    font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+    font-weight: 500;
+  }
+
+  .related-content__link span span {
+    color: var(--color-ink-soft, #4c4a45);
+    line-height: 1.55;
+  }
+
+  .related-content__link :global(.icon) {
+    flex: 0 0 auto;
+    color: var(--color-gold-700, #8f6b28);
+    transition: translate 180ms ease;
+  }
+
+  .related-content__link:hover :global(.icon) {
+    translate: 0.35rem 0;
+  }
+
+  @media (min-width: 56rem) {
+    .related-content {
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .related-content__link :global(.icon) {
+      transition: none;
+    }
+  }
+</style>

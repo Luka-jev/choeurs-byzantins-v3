@@ -1,127 +1,491 @@
 ---
+import '../styles/home.css';
+
 import Button from '../components/primitives/Button.astro';
 import Container from '../components/primitives/Container.astro';
+import Icon from '../components/primitives/Icon.astro';
 import { siteConfig } from '../config/site';
 import BaseLayout from '../layouts/BaseLayout.astro';
+
+const entrances = [
+  {
+    number: '01',
+    eyebrow: 'Comprendre',
+    title: 'Nous connaître',
+    href: '/nous-connaitre/',
+  },
+  {
+    number: '02',
+    eyebrow: 'Apprendre',
+    title: 'Découvrir l’École',
+    href: '/ecole/',
+  },
+  {
+    number: '03',
+    eyebrow: 'Pratiquer',
+    title: 'Rejoindre une chorale',
+    href: '/activites-liturgiques/rejoindre-une-chorale/',
+  },
+  {
+    number: '04',
+    eyebrow: 'Transmettre',
+    title: 'Soutenir la mission',
+    href: '/nous-soutenir/',
+  },
+] as const;
+
+const missions = [
+  {
+    number: '01',
+    title: 'Préserver un patrimoine vivant',
+    description:
+      'Faire entendre les grandes traditions du chant byzantin avec rigueur, dignité et fidélité à leurs héritages.',
+    href: '/nous-connaitre/vision-missions/',
+  },
+  {
+    number: '02',
+    title: 'Former en langue française',
+    description:
+      'Construire une transmission exigeante, accessible et enracinée dans la pratique réelle des communautés et des chorales.',
+    href: '/ecole/parcours-de-formation/',
+  },
+  {
+    number: '03',
+    title: 'Faire rayonner les traditions',
+    description:
+      'Créer des concerts, rencontres, publications et collaborations capables de relier patrimoine, recherche et création.',
+    href: '/evenements/',
+  },
+] as const;
+
+const traditions = [
+  {
+    name: 'Chorale grecque',
+    eyebrow: 'Tradition grecque',
+    description: 'Cathédrale Saint-Stéphane · Paris',
+    href: '/activites-liturgiques/chorale-grecque/',
+    image: '/images/basilica-rose-window.webp',
+    position: 'center',
+  },
+  {
+    name: 'Chorale bulgare',
+    eyebrow: 'Tradition bulgare',
+    description: '3 à 4 chantres bénévoles au service de la liturgie',
+    href: '/activites-liturgiques/chorale-bulgare/',
+    image: '/images/basilica-stained-glass.webp',
+    position: 'center',
+  },
+  {
+    name: 'Chorale antiochienne',
+    eyebrow: 'Tradition antiochienne',
+    description: 'Une transmission intergénérationnelle',
+    href: '/activites-liturgiques/chorale-antiochienne/',
+    image: '/images/concert-saint-denis-2026.webp',
+    position: '38% center',
+  },
+  {
+    name: 'Chorale roumaine',
+    eyebrow: 'Tradition roumaine',
+    description: 'Une jeune communauté fraternelle et exigeante',
+    href: '/activites-liturgiques/chorale-roumaine/',
+    image: '/images/basilica-rose-window.webp',
+    position: '70% center',
+  },
+  {
+    name: 'Chorale serbe',
+    eyebrow: 'Tradition serbe',
+    description: 'Bienheureuse Mère Parascève · Bondy',
+    href: '/activites-liturgiques/chorale-serbe/',
+    image: '/images/basilica-stained-glass.webp',
+    position: '60% center',
+  },
+] as const;
 ---
 
-<BaseLayout description={siteConfig.defaultDescription} pathname="/" bodyClass="home-page">
+<BaseLayout
+  description={siteConfig.defaultDescription}
+  pathname="/"
+  bodyClass="home-page"
+  imagePath="/images/concert-saint-denis-2026.webp"
+  imageAlt="Les Chœurs Byzantins réunis dans la Basilique cathédrale Saint-Denis"
+>
   <section class="home-hero" aria-labelledby="home-title">
-    <Container class="home-hero__layout">
+    <div class="home-hero__media">
+      <img
+        src="/images/concert-saint-denis-2026.webp"
+        alt="Les Chœurs Byzantins réunis en concert dans la Basilique cathédrale Saint-Denis"
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+      />
+    </div>
+
+    <div class="home-hero__veil" aria-hidden="true"></div>
+    <div class="home-hero__ornament" aria-hidden="true"></div>
+
+    <Container class="home-hero__inner">
       <div class="home-hero__copy">
-        <p class="eyebrow">Chœurs Byzantins</p>
+        <p class="home-hero__eyebrow">Chœurs Byzantins · Paris</p>
+
+        <p class="home-hero__motto">{siteConfig.motto}</p>
+
         <h1 id="home-title">Un conservatoire vivant des traditions byzantines</h1>
-        <p class="home-hero__lead">{siteConfig.defaultDescription}</p>
-        <Button href="/nous-connaitre/">Découvrir le projet</Button>
+
+        <p class="home-hero__lead">
+          {siteConfig.defaultDescription}
+        </p>
+
+        <div class="home-hero__actions">
+          <Button href="/nous-connaitre/" variant="primary">
+            Découvrir le projet
+            <Icon slot="icon-end" name="arrow-right" size={18} />
+          </Button>
+
+          <Button href="/activites-liturgiques/rejoindre-une-chorale/" variant="inverse">
+            Rejoindre une chorale
+          </Button>
+        </div>
       </div>
 
-      <aside class="home-hero__status" aria-label="Statut éditorial du site">
-        <span aria-hidden="true">Phase 01 — 02</span>
-        <p>Le nouveau site est en préparation.</p>
-        <small>Les contenus seront publiés après validation éditoriale.</small>
-      </aside>
+      <a class="home-hero__event" href="/evenements/concerts/">
+        <small>Le concert fondateur</small>
+        <strong>Une rencontre des voix sous les voûtes de Saint-Denis</strong>
+        <span>9 mai 2026 · Basilique cathédrale Saint-Denis</span>
+        <b>
+          Revivre l’événement
+          <Icon name="arrow-right" size={17} />
+        </b>
+      </a>
     </Container>
-    <div class="home-hero__geometry" aria-hidden="true">
-      <span></span><span></span><span></span>
+  </section>
+
+  <nav class="home-entrances" aria-label="Accès principaux">
+    <Container class="home-entrances__grid">
+      {
+        entrances.map((item) => (
+          <a class="home-entrance" href={item.href}>
+            <span class="home-entrance__number">{item.number}</span>
+
+            <span>
+              <p>{item.eyebrow}</p>
+              <h2>{item.title}</h2>
+            </span>
+
+            <Icon name="external" size={20} />
+          </a>
+        ))
+      }
+    </Container>
+  </nav>
+
+  <section
+    class="home-section home-section--ivory home-manifesto"
+    aria-labelledby="manifesto-title"
+  >
+    <Container class="home-manifesto__grid">
+      <div class="home-manifesto__media">
+        <img
+          src="/images/basilica-stained-glass.webp"
+          alt="Vitraux de la Basilique cathédrale Saint-Denis baignés de lumière"
+          loading="lazy"
+          decoding="async"
+        />
+
+        <p class="home-manifesto__caption">
+          <strong>Lux nova</strong>
+          La lumière comme langage de transmission
+        </p>
+      </div>
+
+      <div class="home-manifesto__copy">
+        <p class="eyebrow">Notre manifeste</p>
+
+        <h2 id="manifesto-title">
+          Des voix héritées du passé. Une transmission tournée vers demain.
+        </h2>
+
+        <p class="home-manifesto__lead">
+          Le chant byzantin est un patrimoine vivant : une mémoire portée par des voix, des langues,
+          des communautés et des maîtres.
+        </p>
+
+        <p>
+          Les Chœurs Byzantins créent un espace où les traditions se rencontrent, où les
+          connaissances se partagent et où l’exigence artistique devient un acte de transmission.
+        </p>
+
+        <blockquote class="home-manifesto__quote">
+          « Faire résonner un chant millénaire sans le figer, et transmettre sa beauté à celles et
+          ceux qui construiront la suite. »
+        </blockquote>
+
+        <a class="home-text-link" href="/nous-connaitre/vision-missions/">
+          Lire notre vision et nos missions
+          <Icon name="arrow-right" size={18} />
+        </a>
+      </div>
+    </Container>
+  </section>
+
+  <section class="home-section" aria-labelledby="stats-title" style="background: radial-gradient(circle at center, rgb(252 250 245 / 100%), rgb(247 243 234 / 100%)); border-top: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border);">
+    <Container>
+      <header class="home-section__heading" style="text-align: center; margin-bottom: 4.5rem;">
+        <p class="eyebrow" style="font-size: var(--step-0); color: var(--color-gold-800); letter-spacing: 0.2em;">En quelques chiffres</p>
+        <h2 id="stats-title">L'impact des Chœurs Byzantins</h2>
+      </header>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 3rem; text-align: center;">
+        <div style="padding: 2rem; border-top: 2px solid var(--color-gold-300); background: var(--color-white); box-shadow: var(--shadow-soft); border-radius: var(--border-radius-large);">
+          <span style="display: block; font-size: clamp(2.5rem, 4vw, 3.5rem); font-weight: 500; color: var(--color-midnight-950); font-family: var(--font-display); line-height: 1;">400 000</span>
+          <p style="color: var(--color-ink-soft); font-size: var(--step--1); font-weight: 500; margin-top: 1rem;">Personnes nous ont regardé<br>sur France TV</p>
+        </div>
+        <div style="padding: 2rem; border-top: 2px solid var(--color-gold-300); background: var(--color-white); box-shadow: var(--shadow-soft); border-radius: var(--border-radius-large);">
+          <span style="display: block; font-size: clamp(2.5rem, 4vw, 3.5rem); font-weight: 500; color: var(--color-midnight-950); font-family: var(--font-display); line-height: 1;">135 000</span>
+          <p style="color: var(--color-ink-soft); font-size: var(--step--1); font-weight: 500; margin-top: 1rem;">Internautes ont cliqué<br>sur notre site web</p>
+        </div>
+        <div style="padding: 2rem; border-top: 2px solid var(--color-gold-300); background: var(--color-white); box-shadow: var(--shadow-soft); border-radius: var(--border-radius-large);">
+          <span style="display: block; font-size: clamp(2.5rem, 4vw, 3.5rem); font-weight: 500; color: var(--color-midnight-950); font-family: var(--font-display); line-height: 1;">5 000</span>
+          <p style="color: var(--color-ink-soft); font-size: var(--step--1); font-weight: 500; margin-top: 1rem;">Followers nous suivent<br>sur nos réseaux</p>
+        </div>
+        <div style="padding: 2rem; border-top: 2px solid var(--color-gold-300); background: var(--color-white); box-shadow: var(--shadow-soft); border-radius: var(--border-radius-large);">
+          <span style="display: block; font-size: clamp(2.5rem, 4vw, 3.5rem); font-weight: 500; color: var(--color-midnight-950); font-family: var(--font-display); line-height: 1;">1 300</span>
+          <p style="color: var(--color-ink-soft); font-size: var(--step--1); font-weight: 500; margin-top: 1rem;">Spectateurs sont venus<br>à notre premier concert</p>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <section class="home-section home-section--ivory" aria-labelledby="missions-title">
+    <Container>
+      <header class="home-section__heading">
+        <div>
+          <p class="eyebrow">Trois missions</p>
+          <h2 id="missions-title">Préserver. Former. Rayonner.</h2>
+        </div>
+
+        <p>
+          Une ambition culturelle et pédagogique claire : présenter cet héritage au plus haut niveau
+          artistique, le transmettre en français et l’inscrire dans un dialogue international.
+        </p>
+      </header>
+
+      <div class="home-missions">
+        {
+          missions.map((mission) => (
+            <article class="home-mission">
+              <span class="home-mission__number">{mission.number}</span>
+              <h3>{mission.title}</h3>
+              <p>{mission.description}</p>
+              <a href={mission.href}>
+                Découvrir
+                <Icon name="arrow-right" size={17} />
+              </a>
+            </article>
+          ))
+        }
+      </div>
+    </Container>
+  </section>
+
+  <section class="home-section home-support" aria-labelledby="support-title">
+    <Container class="home-support__grid">
+      <div class="home-support__copy">
+        <p class="eyebrow">Soutenir</p>
+        <h2 id="support-title">Aider un patrimoine vivant à trouver sa voix de demain</h2>
+
+        <p>
+          Votre soutien contribue aux concerts, à la formation, aux publications et à la
+          transmission entre les générations.
+        </p>
+      </div>
+
+      <div class="home-support__actions">
+        <Button href="/nous-soutenir/" variant="primary"> Soutenir la mission </Button>
+
+        <Button href="/nous-connaitre/comptes-rapports/" variant="secondary">
+          Consulter nos comptes
+        </Button>
+      </div>
+    </Container>
+  </section>
+
+  <section class="home-section home-traditions" aria-labelledby="traditions-title">
+    <Container>
+      <header class="home-section__heading">
+        <div>
+          <p class="eyebrow">Activités liturgiques</p>
+          <h2 id="traditions-title">Cinq traditions, un patrimoine vivant</h2>
+        </div>
+
+        <p>
+          Chaque tradition possède sa langue, sa couleur et sa mémoire. Toutes se rejoignent dans
+          une même exigence : servir le texte, la liturgie et la transmission.
+        </p>
+      </header>
+    </Container>
+
+    <div class="home-traditions-grid">
+      {
+        traditions.map((tradition) => (
+          <a class="home-tradition" href={tradition.href}>
+            <img
+              src={tradition.image}
+              alt=""
+              loading="lazy"
+              decoding="async"
+              style={`object-position: ${tradition.position}`}
+            />
+
+            <span class="home-tradition__content">
+              <p>{tradition.eyebrow}</p>
+              <h3>{tradition.name}</h3>
+              <span>{tradition.description}</span>
+              <b class="home-tradition__action">
+                Découvrir la tradition
+                <Icon name="arrow-right" size={17} />
+              </b>
+            </span>
+          </a>
+        ))
+      }
     </div>
   </section>
+
+  <section class="home-section home-section--ivory home-event" aria-labelledby="event-title">
+    <Container class="home-event__grid">
+      <div class="home-event__media">
+        <img
+          src="/images/concert-saint-denis-2026.webp"
+          alt="Le concert fondateur des Chœurs Byzantins à Saint-Denis"
+          loading="lazy"
+          decoding="async"
+        />
+
+        <div class="home-event__stamp">
+          <small>Événement fondateur</small>
+          <strong>9 mai 2026</strong>
+        </div>
+      </div>
+
+      <div class="home-event__copy">
+        <p class="eyebrow">Événements</p>
+        <h2 id="event-title">Une soirée devenue le point de départ d’une œuvre commune</h2>
+
+        <p>
+          Dans la Basilique cathédrale Saint-Denis, plusieurs traditions orthodoxes byzantines se
+          sont rencontrées autour d’une même passion : celle du chant, de la beauté partagée et du
+          dialogue.
+        </p>
+
+        <dl class="home-event__facts">
+          <div>
+            <dt>Lieu</dt>
+            <dd>Basilique cathédrale Saint-Denis</dd>
+          </div>
+          <div>
+            <dt>Date</dt>
+            <dd>9 mai 2026</dd>
+          </div>
+          <div>
+            <dt>Portée</dt>
+            <dd>Rencontre, transmission et fraternité</dd>
+          </div>
+        </dl>
+
+        <div class="home-hero__actions">
+          <Button href="/evenements/" variant="primary"> Découvrir les événements </Button>
+
+          <Button href="/nous-connaitre/discours-fondateur/" variant="secondary">
+            Lire le discours fondateur
+          </Button>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <section class="home-section home-academy" aria-labelledby="academy-title">
+    <div class="home-academy__media">
+      <img src="/images/basilica-rose-window.webp" alt="" loading="lazy" decoding="async" />
+    </div>
+    <div class="home-academy__veil" aria-hidden="true"></div>
+
+    <Container class="home-academy__grid">
+      <div class="home-academy__copy">
+        <p class="eyebrow">L’École des Chœurs Byzantins</p>
+        <h2 id="academy-title">Apprendre, pratiquer, transmettre.</h2>
+
+        <p>
+          Une école francophone née du concert fondateur, adossée à la pratique réelle des chorales
+          et à une transmission de maître à élève.
+        </p>
+
+        <div class="home-hero__actions">
+          <Button href="/ecole/" variant="primary"> Découvrir l’École </Button>
+          <Button href="/ecole/parcours-de-formation/" variant="inverse">
+            Voir le parcours de formation
+          </Button>
+        </div>
+      </div>
+
+      <ul class="home-academy__list">
+        <li>
+          <strong>Voix</strong>
+          <span>Technique, écoute et pratique collective</span>
+        </li>
+        <li>
+          <strong>Modes</strong>
+          <span>Compréhension du langage musical byzantin</span>
+        </li>
+        <li>
+          <strong>Transmission</strong>
+          <span>Un apprentissage enraciné dans les traditions vivantes</span>
+        </li>
+      </ul>
+    </Container>
+  </section>
+
+  <section class="home-section home-section--white" aria-labelledby="research-title">
+    <Container>
+      <header class="home-section__heading">
+        <div>
+          <p class="eyebrow">Recherche & ouverture</p>
+          <h2 id="research-title">Documenter, publier et créer des ponts</h2>
+        </div>
+
+        <p>
+          Le projet associe pratique musicale, transmission, recherche et ouverture culturelle, sans
+          présenter comme acquises les collaborations encore en construction.
+        </p>
+      </header>
+
+      <div class="home-research-grid">
+        <article class="home-research-card">
+          <p class="home-research-card__kicker">Recherche & publications</p>
+          <h3>Donner des clés pour comprendre le chant byzantin</h3>
+          <p>
+            Articles, ressources pédagogiques et publications permettront d’aborder son histoire,
+            ses formes, ses langues et ses traditions.
+          </p>
+          <a href="/nous-connaitre/le-chant-byzantin/">
+            Explorer les ressources
+            <Icon name="arrow-right" size={17} />
+          </a>
+        </article>
+
+        <article class="home-research-card">
+          <p class="home-research-card__kicker">Partenariats</p>
+          <h3>Préparer de futures collaborations culturelles et académiques</h3>
+          <p>
+            L’association souhaite construire des liens durables avec les institutions capables
+            d’accompagner la recherche, la formation et le rayonnement de ce patrimoine.
+          </p>
+          <a href="/nous-connaitre/nos-partenaires/">
+            Découvrir notre démarche
+            <Icon name="arrow-right" size={17} />
+          </a>
+        </article>
+      </div>
+    </Container>
+  </section>
+
 </BaseLayout>
-
-<style>
-  .home-hero {
-    position: relative;
-    min-height: clamp(42rem, 78svh, 58rem);
-    display: grid;
-    align-items: center;
-    overflow: hidden;
-    padding-block: var(--space-7);
-    background:
-      linear-gradient(115deg, rgb(7 23 35 / 100%) 0 58%, rgb(13 34 51 / 96%) 100%),
-      var(--color-midnight-950);
-    color: var(--color-white);
-  }
-
-  .home-hero__layout {
-    position: relative;
-    z-index: 2;
-    display: grid;
-    gap: var(--space-6);
-  }
-
-  .home-hero__copy {
-    max-width: 62rem;
-  }
-
-  .home-hero .eyebrow {
-    margin-bottom: var(--space-3);
-    color: var(--color-gold-300);
-  }
-
-  .home-hero h1 {
-    max-width: 14ch;
-    color: var(--color-white);
-  }
-
-  .home-hero__lead {
-    max-width: 47rem;
-    margin-block: var(--space-4);
-    color: rgb(255 255 255 / 82%);
-    font-size: var(--step-1);
-  }
-
-  .home-hero__status {
-    max-width: 27rem;
-    padding: var(--space-3) 0 var(--space-3) var(--space-3);
-    border-inline-start: 1px solid var(--color-gold-500);
-  }
-
-  .home-hero__status span {
-    display: block;
-    margin-bottom: var(--space-1);
-    color: var(--color-gold-300);
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
-
-  .home-hero__status p {
-    color: var(--color-white);
-    font-family: var(--font-display);
-    font-size: var(--step-1);
-  }
-
-  .home-hero__status small {
-    color: rgb(255 255 255 / 72%);
-  }
-
-  .home-hero__geometry {
-    position: absolute;
-    width: min(40rem, 65vw);
-    aspect-ratio: 1;
-    opacity: 0.26;
-    inset: auto -18vw -20vw auto;
-  }
-
-  .home-hero__geometry span {
-    position: absolute;
-    border: 1px solid var(--color-gold-300);
-    inset: 0;
-    transform: rotate(45deg);
-  }
-
-  .home-hero__geometry span:nth-child(2) {
-    inset: 18%;
-  }
-
-  .home-hero__geometry span:nth-child(3) {
-    inset: 36%;
-  }
-
-  @media (width >= 60rem) {
-    .home-hero__layout {
-      grid-template-columns: minmax(0, 1.5fr) minmax(18rem, 0.55fr);
-      align-items: end;
-    }
-  }
-</style>

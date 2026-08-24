@@ -1,30 +1,71 @@
 ---
 interface Props {
   readonly href?: string;
-  readonly variant?: 'primary' | 'secondary' | 'inverse';
-  readonly type?: 'button' | 'submit';
+  readonly variant?: 'primary' | 'secondary' | 'inverse' | 'text';
+  readonly size?: 'default' | 'small';
+  readonly type?: 'button' | 'submit' | 'reset';
   readonly disabled?: boolean;
+  readonly target?: '_self' | '_blank';
+  readonly rel?: string;
+  readonly download?: boolean | string;
+  readonly ariaLabel?: string;
+  readonly ariaCurrent?: 'page' | 'step' | 'location' | 'date' | 'time' | 'true';
   readonly class?: string;
 }
 
 const {
   href,
   variant = 'primary',
+  size = 'default',
   type = 'button',
   disabled = false,
+  target,
+  rel,
+  download,
+  ariaLabel,
+  ariaCurrent,
   class: className,
 } = Astro.props;
-const classes = ['button', `button--${variant}`, className];
+
+const isExternal = href?.startsWith('http://') || href?.startsWith('https://');
+const resolvedTarget = target ?? (isExternal ? '_blank' : undefined);
+const resolvedRel = rel ?? (resolvedTarget === '_blank' ? 'noopener noreferrer' : undefined);
+
+const classes = ['button', `button--${variant}`, size === 'small' && 'button--small', className];
 ---
 
 {
-  href ? (
-    <a class:list={classes} href={href}>
-      <slot />
+  href && !disabled ? (
+    <a
+      class:list={classes}
+      href={href}
+      target={resolvedTarget}
+      rel={resolvedRel}
+      download={download}
+      aria-label={ariaLabel}
+      aria-current={ariaCurrent}
+    >
+      <slot name="icon-start" />
+      <span class="button__label">
+        <slot />
+      </span>
+      <slot name="icon-end" />
     </a>
+  ) : href && disabled ? (
+    <span class:list={classes} aria-disabled="true" aria-label={ariaLabel}>
+      <slot name="icon-start" />
+      <span class="button__label">
+        <slot />
+      </span>
+      <slot name="icon-end" />
+    </span>
   ) : (
-    <button class:list={classes} type={type} disabled={disabled}>
-      <slot />
+    <button class:list={classes} type={type} disabled={disabled} aria-label={ariaLabel}>
+      <slot name="icon-start" />
+      <span class="button__label">
+        <slot />
+      </span>
+      <slot name="icon-end" />
     </button>
   )
 }

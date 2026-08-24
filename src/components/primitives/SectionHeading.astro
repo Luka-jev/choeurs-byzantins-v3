@@ -1,0 +1,33 @@
+---
+interface Props {
+  readonly title: string;
+  readonly eyebrow?: string;
+  readonly description?: string;
+  readonly as?: 'h1' | 'h2' | 'h3';
+  readonly align?: 'start' | 'center';
+  readonly class?: string;
+}
+
+const {
+  title,
+  eyebrow,
+  description,
+  as = 'h2',
+  align = 'start',
+  class: className,
+} = Astro.props as Props;
+
+const Heading = as;
+---
+
+<header
+  class:list={['section-heading', align === 'center' && 'section-heading--center', className]}
+>
+  {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+
+  <Heading class="section-heading__title">{title}</Heading>
+
+  {description && <p class="section-heading__description">{description}</p>}
+
+  <slot />
+</header>

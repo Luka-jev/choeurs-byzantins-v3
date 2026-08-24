@@ -6,6 +6,7 @@ interface Props {
 }
 
 const { data } = Astro.props;
+const serializedData = serializeStructuredData(data);
 ---
 
-<script type="application/ld+json" set:html={serializeStructuredData(data)} is:inline />
+<script type="application/ld+json" set:html={serializedData} is:inline />

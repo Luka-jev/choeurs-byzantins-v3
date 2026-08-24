@@ -4,32 +4,54 @@
   :root {
     color-scheme: light;
 
-    --color-ink: #1d1d1b;
-    --color-ink-soft: #4c4a45;
-    --color-midnight-950: #071723;
-    --color-midnight-900: #0d2233;
-    --color-blue-700: #294f73;
-    --color-blue-500: #527ca0;
-    --color-gold-800: #76551a;
-    --color-gold-700: #8f6b28;
+    --color-ink: #171715;
+    --color-ink-soft: #55514a;
+    --color-ink-faint: #777168;
+
+    --color-midnight-950: #061521;
+    --color-midnight-900: #0b2131;
+    --color-midnight-850: #102a3d;
+    --color-midnight-800: #18364d;
+
+    --color-blue-800: #1e4260;
+    --color-blue-700: #2b587b;
+    --color-blue-500: #638bad;
+    --color-blue-300: #a8c3d7;
+
+    --color-gold-900: #654612;
+    --color-gold-800: #78571b;
+    --color-gold-700: #946d25;
     --color-gold-500: #bd9340;
-    --color-gold-300: #ddc17f;
+    --color-gold-400: #cfa95d;
+    --color-gold-300: #e1c98f;
+    --color-gold-200: #edddb7;
+
+    --color-ivory-50: #fcfaf5;
     --color-ivory-100: #f7f3ea;
     --color-parchment-200: #eee6d8;
+    --color-parchment-300: #e3d7c5;
     --color-white: #fff;
-    --color-border: rgb(29 29 27 / 14%);
-    --color-border-dark: rgb(255 255 255 / 18%);
+
+    --color-border: rgb(23 23 21 / 13%);
+    --color-border-strong: rgb(23 23 21 / 22%);
+    --color-border-dark: rgb(255 255 255 / 17%);
     --color-focus: var(--color-blue-700);
 
-    --font-display: 'EB Garamond Variable', 'Iowan Old Style', 'Palatino Linotype', serif;
-    --font-interface: 'Source Sans 3 Variable', 'Segoe UI', sans-serif;
+    --font-display: 'EB Garamond Variable', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+    --font-interface: 'Source Sans 3 Variable', 'Segoe UI', Arial, sans-serif;
 
-    --step--1: clamp(0.875rem, 0.84rem + 0.12vw, 0.9375rem);
+    /* Alias utilisés par les composants éditoriaux. */
+    --font-serif: var(--font-display);
+    --font-sans: var(--font-interface);
+
+    --step--2: clamp(0.75rem, 0.73rem + 0.08vw, 0.8rem);
+    --step--1: clamp(0.875rem, 0.84rem + 0.12vw, 0.95rem);
     --step-0: clamp(1rem, 0.96rem + 0.18vw, 1.125rem);
-    --step-1: clamp(1.25rem, 1.12rem + 0.52vw, 1.625rem);
-    --step-2: clamp(1.75rem, 1.48rem + 1.08vw, 2.5rem);
-    --step-3: clamp(2.5rem, 2rem + 2vw, 4rem);
-    --step-4: clamp(3.5rem, 2.5rem + 4vw, 6.5rem);
+    --step-1: clamp(1.2rem, 1.08rem + 0.48vw, 1.55rem);
+    --step-2: clamp(1.7rem, 1.42rem + 1.1vw, 2.5rem);
+    --step-3: clamp(2.45rem, 1.95rem + 2vw, 4rem);
+    --step-4: clamp(3.35rem, 2.35rem + 4vw, 6.5rem);
+    --step-5: clamp(4.2rem, 2.8rem + 6vw, 8.6rem);
 
     --space-1: 0.5rem;
     --space-2: 1rem;
@@ -37,15 +59,26 @@
     --space-4: 2rem;
     --space-5: 3rem;
     --space-6: 4.5rem;
-    --space-7: clamp(4.5rem, 8vw, 9rem);
+    --space-7: clamp(4.75rem, 8vw, 8rem);
+    --space-8: clamp(6rem, 11vw, 11rem);
 
-    --container-wide: 80rem;
-    --container-reading: 48rem;
-    --gutter: clamp(1.25rem, 4vw, 4rem);
+    --container-wide: 88rem;
+    --container-content: 72rem;
+    --container-reading: 50rem;
+    --gutter: clamp(1.25rem, 4vw, 4.5rem);
+    --page-gutter: var(--gutter);
+
     --border-radius: 0.25rem;
-    --shadow-menu: 0 1.5rem 4rem rgb(7 23 35 / 20%);
+    --border-radius-large: 0.75rem;
+
+    --shadow-soft: 0 1.25rem 4rem rgb(6 21 33 / 10%);
+    --shadow-card: 0 1.5rem 4.5rem rgb(6 21 33 / 13%);
+    --shadow-menu: 0 1.5rem 4rem rgb(6 21 33 / 20%);
+
     --transition-fast: 160ms ease;
-    --transition-default: 240ms cubic-bezier(0.2, 0.75, 0.25, 1);
+    --transition-default: 260ms cubic-bezier(0.2, 0.75, 0.25, 1);
+    --transition-slow: 650ms cubic-bezier(0.16, 1, 0.3, 1);
+
     --z-header: 100;
     --z-overlay: 200;
   }

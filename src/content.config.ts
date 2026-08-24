@@ -8,14 +8,10 @@ const editorialStatusSchema = z.enum(['draft', 'review', 'published']);
 
 const sectionSchema = z.enum([
   'nous-connaitre',
-  'academie',
-  'formations',
   'activites-liturgiques',
   'evenements',
-  'recherche-publications',
-  'partenaires',
-  'soutenir',
-  'presse-contact',
+  'ecole',
+  'nous-soutenir',
   'legal',
 ]);
 

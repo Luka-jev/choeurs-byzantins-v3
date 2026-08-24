@@ -1,0 +1,46 @@
+---
+import type { EventArticleProfile } from '../../config/event-pages';
+
+interface Props {
+  readonly profile: EventArticleProfile;
+}
+
+const { profile } = Astro.props as Props;
+---
+
+<header class:list={['event-article-hero', `event-article-hero--${profile.tone}`]}>
+  <div class="event-article-hero__media">
+    <img
+      src={profile.imagePath}
+      alt={profile.imageAlt}
+      width={profile.imageWidth}
+      height={profile.imageHeight}
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+      style={`object-position: ${profile.imagePosition}`}
+    />
+  </div>
+
+  <div class="event-article-hero__veil" aria-hidden="true"></div>
+  <div class="event-article-hero__ornament" aria-hidden="true"></div>
+
+  <div class="event-article-hero__inner">
+    <div class="event-article-hero__copy">
+      <p class="event-article-hero__eyebrow">{profile.eyebrow}</p>
+      <h1>{profile.title}</h1>
+      <p class="event-article-hero__summary">{profile.summary}</p>
+    </div>
+
+    <dl class="event-article-hero__facts">
+      {
+        profile.facts.map((fact) => (
+          <div>
+            <dt>{fact.label}</dt>
+            <dd>{fact.value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</header>

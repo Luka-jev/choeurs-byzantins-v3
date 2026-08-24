@@ -1,0 +1,58 @@
+@layer utilities {
+  .container {
+    width: min(100% - (2 * var(--gutter)), var(--container-wide));
+    margin-inline: auto;
+  }
+
+  .container--reading {
+    max-width: var(--container-reading);
+  }
+
+  .visually-hidden {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip-path: inset(50%) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+  }
+
+  .eyebrow {
+    color: var(--color-gold-800);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    line-height: 1.3;
+    text-transform: uppercase;
+  }
+
+  .skip-link {
+    position: fixed;
+    z-index: calc(var(--z-overlay) + 1);
+    inset: var(--space-2) auto auto var(--space-2);
+    padding: 0.75rem 1rem;
+    background: var(--color-white);
+    color: var(--color-midnight-950);
+    font-weight: 700;
+    transform: translateY(calc(-100% - var(--space-2)));
+    transition: transform var(--transition-fast);
+  }
+
+  .skip-link:focus {
+    transform: translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      scroll-behavior: auto !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

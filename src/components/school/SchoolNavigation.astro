@@ -1,0 +1,50 @@
+---
+import type { SchoolLandingCard } from '../../config/school-pages';
+import Icon from '../primitives/Icon.astro';
+
+interface Props {
+  readonly cards: readonly SchoolLandingCard[];
+}
+
+const { cards } = Astro.props as Props;
+---
+
+<nav class="school-navigation" aria-label="Découvrir l’école">
+  <ol class="school-navigation__grid">
+    {
+      cards.map((card) => (
+        <li class:list={['school-card', `school-card--${card.tone}`]}>
+          <a href={card.href}>
+            {card.imagePath && (
+              <div class="school-card__media" aria-hidden="true">
+                <img
+                  src={card.imagePath}
+                  alt=""
+                  width={card.imageWidth}
+                  height={card.imageHeight}
+                  loading="lazy"
+                  decoding="async"
+                  style={`object-position: ${card.imagePosition ?? 'center'}`}
+                />
+              </div>
+            )}
+
+            <div class="school-card__veil" aria-hidden="true" />
+
+            <div class="school-card__content">
+              <span class="school-card__number">{card.number}</span>
+              <p>{card.eyebrow}</p>
+              <h3>{card.title}</h3>
+              <span class="school-card__description">{card.description}</span>
+
+              <b>
+                Découvrir
+                <Icon name="arrow-right" size={18} />
+              </b>
+            </div>
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+</nav>

@@ -1,35 +1,53 @@
 ---
+import { DEFAULT_LOCALE, localeConfig, type Locale } from '../../config/locales';
 import { utilityNavigation } from '../../config/navigation';
+import { siteConfig } from '../../config/site';
+import { translate } from '../../i18n/helpers';
 import Container from '../primitives/Container.astro';
 
 interface Props {
   readonly currentPath: string;
+  readonly locale?: Locale;
 }
 
-const { currentPath } = Astro.props;
+const { currentPath, locale = DEFAULT_LOCALE } = Astro.props as Props;
+
+const isActivePath = (href: string): boolean =>
+  currentPath === href || (href !== '/' && currentPath.startsWith(href));
 ---
 
 <div class="utility-bar">
   <Container class="utility-bar__inner">
-    <p class="utility-bar__identity">Patrimoine vivant · Transmission</p>
-    <nav class="utility-bar__nav" aria-label="Navigation secondaire">
+    <p class="utility-bar__identity">
+      Patrimoine vivant
+      <span aria-hidden="true">·</span>
+      Transmission
+    </p>
+
+    <nav class="utility-bar__nav" aria-label={translate(locale, 'navigation.secondary')}>
       <ul class="utility-bar__links">
         {
           utilityNavigation.map((item) => (
             <li>
-              <a
-                href={item.href}
-                aria-current={currentPath.startsWith(item.href) ? 'page' : undefined}
-              >
+              <a href={item.href} aria-current={isActivePath(item.href) ? 'page' : undefined}>
                 {item.label}
               </a>
             </li>
           ))
         }
+
+        <li class="utility-bar__contact">
+          <a href={siteConfig.contact.emailHref}>
+            {siteConfig.contact.email}
+          </a>
+        </li>
       </ul>
-      <span class="utility-bar__locale">
-        <span aria-hidden="true">FR</span>
-        <span class="visually-hidden">Langue actuelle : Français</span>
+
+      <span
+        class="utility-bar__locale"
+        aria-label={`${translate(locale, 'language.current')} : ${localeConfig[locale].label}`}
+      >
+        {locale.toUpperCase()}
       </span>
     </nav>
   </Container>

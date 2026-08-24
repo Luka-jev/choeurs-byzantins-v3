@@ -1,16 +1,8 @@
-import { DEFAULT_LOCALE, isVisibleLocale, type Locale } from './locales';
 import { frenchRoutes } from '../i18n/routes';
+import { isVisibleLocale, type Locale } from './locales';
+import { siteSections, type SiteNavigationSection, type SiteSectionId } from './site-sections';
 
-export type PrimaryNavigationId =
-  | 'about'
-  | 'academy'
-  | 'training'
-  | 'liturgical'
-  | 'events'
-  | 'research'
-  | 'partners'
-  | 'support'
-  | 'press';
+export type PrimaryNavigationId = SiteSectionId;
 
 export interface PrimaryNavigationItem {
   readonly id: PrimaryNavigationId;
@@ -28,56 +20,18 @@ export interface FooterNavigationGroup {
   readonly items: readonly NavigationItem[];
 }
 
-const frenchPrimaryNavigation = [
-  {
-    id: 'about',
-    label: 'Nous connaître',
-    href: frenchRoutes.aboutIndex,
-  },
-  {
-    id: 'academy',
-    label: 'Académie',
-    href: frenchRoutes.academyIndex,
-  },
-  {
-    id: 'training',
-    label: 'Formations',
-    href: frenchRoutes.trainingIndex,
-  },
-  {
-    id: 'liturgical',
-    label: 'Activités liturgiques',
-    href: frenchRoutes.liturgicalIndex,
-  },
-  {
-    id: 'events',
-    label: 'Festival & événements',
-    href: frenchRoutes.eventsIndex,
-  },
-  {
-    id: 'research',
-    label: 'Recherche & publications',
-    href: frenchRoutes.researchIndex,
-  },
-  {
-    id: 'partners',
-    label: 'Partenaires',
-    href: frenchRoutes.partnersIndex,
-  },
-  {
-    id: 'support',
-    label: 'Soutenir',
-    href: frenchRoutes.supportIndex,
-  },
-  {
-    id: 'press',
-    label: 'Presse & contact professionnel',
-    href: frenchRoutes.pressIndex,
-  },
-] as const satisfies readonly PrimaryNavigationItem[];
+export const primaryNavigationSections: readonly SiteNavigationSection[] = siteSections;
+
+export const primaryNavigation = siteSections.map((section) => ({
+  id: section.id,
+  label: section.label,
+  href: section.href,
+})) satisfies readonly PrimaryNavigationItem[];
+
+export const mainNavigation = primaryNavigation;
 
 export const navigationByLocale: Partial<Record<Locale, readonly PrimaryNavigationItem[]>> = {
-  fr: frenchPrimaryNavigation,
+  fr: primaryNavigation,
 };
 
 export function getPrimaryNavigation(locale: Locale): readonly PrimaryNavigationItem[] {
@@ -88,50 +42,123 @@ export function getPrimaryNavigation(locale: Locale): readonly PrimaryNavigation
   return navigationByLocale[locale] ?? [];
 }
 
-export const primaryNavigation = getPrimaryNavigation(DEFAULT_LOCALE);
+const aboutSection = siteSections.find((section) => section.id === 'about');
 
-export const mainNavigation = primaryNavigation.slice(0, 6);
-export const utilityNavigation = primaryNavigation.slice(6);
+if (aboutSection === undefined) {
+  throw new Error('La section « Nous connaître » est introuvable.');
+}
 
 export const aboutNavigation = [
-  { label: 'Vue d’ensemble', href: frenchRoutes.aboutIndex },
-  { label: 'Notre histoire', href: frenchRoutes.aboutHistory },
-  { label: 'Discours fondateur', href: frenchRoutes.aboutFounderSpeech },
-  { label: 'Vision & missions', href: frenchRoutes.aboutVision },
-  { label: 'Organisation', href: frenchRoutes.aboutOrganization },
-  { label: 'Le chant byzantin', href: frenchRoutes.aboutByzantineChant },
-  { label: 'Nos comptes', href: frenchRoutes.aboutAccounts },
+  {
+    label: 'Vue d’ensemble',
+    href: aboutSection.href,
+  },
+  ...aboutSection.children.map((item) => ({
+    label: item.label,
+    href: item.href,
+  })),
+  ...(aboutSection.featuredLink === undefined
+    ? []
+    : [
+        {
+          label: aboutSection.featuredLink.label,
+          href: aboutSection.featuredLink.href,
+        },
+      ]),
+] satisfies readonly NavigationItem[];
+
+export const utilityNavigation = [
+  {
+    label: 'Ils parlent de nous',
+    href: frenchRoutes.aboutPress,
+  },
 ] as const satisfies readonly NavigationItem[];
 
 export const footerNavigationGroups = [
   {
-    title: 'Institution',
-    items: aboutNavigation.slice(1, 6),
-  },
-  {
-    title: 'Transmission',
+    title: 'Nous connaître',
     items: [
-      { label: 'Académie', href: frenchRoutes.academyIndex },
-      { label: 'Formations', href: frenchRoutes.trainingIndex },
-      { label: 'Activités liturgiques', href: frenchRoutes.liturgicalIndex },
-      { label: 'Festival & événements', href: frenchRoutes.eventsIndex },
-      { label: 'Recherche & publications', href: frenchRoutes.researchIndex },
+      { label: 'Notre histoire', href: frenchRoutes.aboutHistory },
+      {
+        label: 'Vision & missions',
+        href: frenchRoutes.aboutVision,
+      },
+      { label: 'Organisation', href: frenchRoutes.aboutOrganization },
+      { label: 'UNESCO', href: frenchRoutes.aboutUnesco },
+      { label: 'Nos partenaires', href: frenchRoutes.aboutPartners },
+      {
+        label: 'Comptes & rapports',
+        href: frenchRoutes.aboutAccounts,
+      },
+      { label: 'Ils parlent de nous', href: frenchRoutes.aboutPress },
     ],
   },
   {
-    title: 'S’engager',
+    title: 'Activités liturgiques',
     items: [
-      { label: 'Partenaires', href: frenchRoutes.partnersIndex },
-      { label: 'Soutenir', href: frenchRoutes.supportIndex },
-      { label: 'Presse & contact', href: frenchRoutes.pressIndex },
+      {
+        label: 'Saint Jean Koukouzèle',
+        href: frenchRoutes.liturgicalPatron,
+      },
+      {
+        label: 'Les chorales',
+        href: frenchRoutes.liturgicalIndex,
+      },
+      {
+        label: 'Rejoindre une chorale',
+        href: frenchRoutes.liturgicalJoin,
+      },
+    ],
+  },
+  {
+    title: 'Événements & école',
+    items: [
+      { label: 'Concerts', href: frenchRoutes.eventsConcerts },
+      {
+        label: 'Festivals byzantins',
+        href: frenchRoutes.eventsFestivals,
+      },
+      {
+        label: 'École des Chœurs Byzantins',
+        href: frenchRoutes.schoolIndex,
+      },
+      {
+        label: 'Parcours de formation',
+        href: frenchRoutes.schoolTrainingPath,
+      },
+      {
+        label: 'Stages & masterclasses',
+        href: frenchRoutes.schoolMasterclasses,
+      },
+    ],
+  },
+  {
+    title: 'Nous soutenir',
+    items: [
+      { label: 'Faire un don', href: frenchRoutes.supportDonate },
+      { label: 'Devenir mécène', href: frenchRoutes.supportPatron },
+      {
+        label: 'Devenir partenaire',
+        href: frenchRoutes.supportPartner,
+      },
+      { label: 'Adhérer', href: frenchRoutes.supportJoin },
+      {
+        label: 'Devenir bénévole',
+        href: frenchRoutes.supportVolunteer,
+      },
     ],
   },
 ] as const satisfies readonly FooterNavigationGroup[];
 
 export const legalNavigation = [
-  { label: 'Mentions légales', href: frenchRoutes.legalNotices },
+  {
+    label: 'Mentions légales',
+    href: frenchRoutes.legalNotices,
+  },
   { label: 'Confidentialité', href: frenchRoutes.privacy },
   { label: 'Cookies', href: frenchRoutes.cookies },
   { label: 'Accessibilité', href: frenchRoutes.accessibility },
   { label: 'Crédits', href: frenchRoutes.credits },
 ] as const satisfies readonly NavigationItem[];
+
+export { siteSections };

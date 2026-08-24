@@ -1,0 +1,14 @@
+---
+interface Props {
+  readonly as?: 'span' | 'p';
+  readonly class?: string;
+}
+
+const { as = 'span', class: className } = Astro.props as Props;
+
+const Tag = as;
+---
+
+<Tag class:list={['visually-hidden', className]}>
+  <slot />
+</Tag>

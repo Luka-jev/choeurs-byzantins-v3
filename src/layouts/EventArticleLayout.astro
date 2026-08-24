@@ -1,0 +1,66 @@
+---
+import '../styles/events.css';
+
+import EditorialProse from '../components/editorial/EditorialProse.astro';
+import EventArticleHero from '../components/events/EventArticleHero.astro';
+import RelatedEvents from '../components/events/RelatedEvents.astro';
+import Breadcrumbs from '../components/layout/Breadcrumbs.astro';
+import Container from '../components/primitives/Container.astro';
+import type { EventArticleProfile } from '../config/event-pages';
+import type { Locale } from '../config/locales';
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  readonly profile: EventArticleProfile;
+  readonly pathname: string;
+  readonly locale: Locale;
+  readonly noIndex: boolean;
+}
+
+const { profile, pathname, locale, noIndex } = Astro.props as Props;
+---
+
+<BaseLayout
+  title={profile.title}
+  description={profile.summary}
+  pathname={pathname}
+  locale={locale}
+  noIndex={noIndex}
+  imagePath={profile.imagePath}
+  imageAlt={profile.imageAlt}
+  bodyClass={`page-event-article page-event-article--${profile.tone}`}
+  mainClass="event-article-main"
+>
+  <div class="event-article__breadcrumb">
+    <Breadcrumbs
+      items={[
+        { label: 'Accueil', href: '/' },
+        { label: 'Événements', href: '/evenements/' },
+        { label: profile.title },
+      ]}
+    />
+  </div>
+
+  <EventArticleHero profile={profile} />
+
+  <section class="event-article__body" aria-label={`Présentation — ${profile.title}`}>
+    <Container size="content">
+      <div class="event-article__body-grid">
+        <aside class="event-article__aside">
+          <p>{profile.eyebrow}</p>
+          <blockquote>{profile.quote}</blockquote>
+        </aside>
+
+        <EditorialProse class="event-article__prose">
+          <slot />
+        </EditorialProse>
+      </div>
+    </Container>
+  </section>
+
+  <section class="event-article__related">
+    <Container>
+      <RelatedEvents items={profile.relatedItems} />
+    </Container>
+  </section>
+</BaseLayout>

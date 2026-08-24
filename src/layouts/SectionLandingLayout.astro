@@ -1,0 +1,153 @@
+---
+import '../styles/section.css';
+
+import EditorialProse from '../components/editorial/EditorialProse.astro';
+import Breadcrumbs from '../components/layout/Breadcrumbs.astro';
+import Container from '../components/primitives/Container.astro';
+import SectionHero from '../components/section/SectionHero.astro';
+import SectionNavigation from '../components/section/SectionNavigation.astro';
+import type { AboutLandingCard, AboutPrinciple } from '../config/about-pages';
+import type { Locale } from '../config/locales';
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  readonly title: string;
+  readonly description: string;
+  readonly eyebrow: string;
+  readonly pathname: string;
+  readonly locale: Locale;
+  readonly imagePath: string;
+  readonly imageAlt: string;
+  readonly imageWidth: number;
+  readonly imageHeight: number;
+  readonly imagePosition: string;
+  readonly cards: readonly AboutLandingCard[];
+  readonly principles: readonly AboutPrinciple[];
+}
+
+const {
+  title,
+  description,
+  eyebrow,
+  pathname,
+  locale,
+  imagePath,
+  imageAlt,
+  imageWidth,
+  imageHeight,
+  imagePosition,
+  cards,
+  principles,
+} = Astro.props as Props;
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  pathname={pathname}
+  locale={locale}
+  imagePath={imagePath}
+  imageAlt={imageAlt}
+  bodyClass="page-section-landing"
+  mainClass="section-landing-main"
+>
+  <div class="section-landing__breadcrumb">
+    <Breadcrumbs items={[{ label: 'Accueil', href: '/' }, { label: title }]} />
+  </div>
+
+  <SectionHero
+    eyebrow={eyebrow}
+    title={title}
+    description={description}
+    imagePath={imagePath}
+    imageAlt={imageAlt}
+    imageWidth={imageWidth}
+    imageHeight={imageHeight}
+    imagePosition={imagePosition}
+  />
+
+  <section class="section-landing__introduction" aria-labelledby="section-introduction-title">
+    <Container size="content">
+      <div class="section-landing__intro-grid">
+        <div class="section-landing__intro-index" aria-hidden="true">
+          <span>01</span>
+          <i></i>
+          <small>Manifeste</small>
+        </div>
+
+        <div>
+          <h2 id="section-introduction-title">
+            Une institution culturelle née de la rencontre des voix
+          </h2>
+
+          <EditorialProse class="section-landing__prose">
+            <slot />
+          </EditorialProse>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <section class="section-landing__principles" aria-labelledby="principles-title">
+    <Container>
+      <header class="section-landing__principles-heading">
+        <p class="eyebrow">Notre manière d’agir</p>
+        <h2 id="principles-title">Communauté, transmission et exigence artistique</h2>
+      </header>
+
+      <ol class="section-landing__principles-grid">
+        {
+          principles.map((principle) => (
+            <li>
+              <span>{principle.number}</span>
+              <h3>{principle.title}</h3>
+              <p>{principle.description}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </Container>
+  </section>
+
+  <section class="section-landing__pages" aria-labelledby="section-pages-title">
+    <Container>
+      <header class="section-landing__pages-heading">
+        <div>
+          <p class="eyebrow">Explorer</p>
+          <h2 id="section-pages-title">Comprendre l’association, son histoire et sa mission</h2>
+        </div>
+
+        <p>
+          Neuf portes d’entrée pour découvrir les origines du projet, sa gouvernance, la
+          reconnaissance de l’UNESCO, ses partenaires, sa transparence, sa présence médiatique et
+          les manières de le soutenir.
+        </p>
+      </header>
+
+      <SectionNavigation cards={cards} />
+    </Container>
+  </section>
+
+  <section class="section-landing__closing" aria-labelledby="section-closing-title">
+    <div class="section-landing__closing-media">
+      <img
+        src="/images/concert-saint-denis-2026.webp"
+        alt=""
+        width="1100"
+        height="1649"
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+    <div class="section-landing__closing-veil" aria-hidden="true"></div>
+
+    <Container class="section-landing__closing-content">
+      <p class="eyebrow">Une œuvre appelée à grandir</p>
+      <h2 id="section-closing-title">Les voix d’hier peuvent encore inspirer celles de demain</h2>
+      <blockquote>
+        « Transmettre cet héritage vivant, faire résonner ce chant millénaire et révéler son
+        universelle portée. »
+      </blockquote>
+    </Container>
+  </section>
+</BaseLayout>

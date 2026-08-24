@@ -1,31 +1,67 @@
 ---
-import { aboutNavigation } from '../../config/navigation';
+import type { SiteNavigationSection } from '../../config/site-sections';
+import Button from '../primitives/Button.astro';
 import Container from '../primitives/Container.astro';
+import Icon from '../primitives/Icon.astro';
 
 interface Props {
+  readonly section: SiteNavigationSection;
   readonly currentPath: string;
 }
 
-const { currentPath } = Astro.props;
+const { section, currentPath } = Astro.props as Props;
+
+const isCurrent = (href: string): boolean =>
+  currentPath === href || (href !== '/' && currentPath.startsWith(href));
+
+const panelId = `mega-menu-${section.id}`;
+const triggerId = `mega-trigger-${section.id}`;
 ---
 
-<div id="mega-menu-about" class="mega-menu" data-mega-panel="about" hidden>
+<div id={panelId} class="mega-menu" data-mega-panel={section.id} aria-labelledby={triggerId} hidden>
   <Container class="mega-menu__inner">
     <div class="mega-menu__intro">
-      <p class="eyebrow">Nous connaître</p>
-      <h2>Une institution au service d’un patrimoine vivant.</h2>
-      <p>Les pages éditoriales seront publiées à mesure de leur validation.</p>
+      <p class="eyebrow">{section.eyebrow}</p>
+      <h2>{section.label}</h2>
+      <p>{section.description}</p>
+
+      <Button href={section.href} variant="text">
+        Vue d’ensemble
+        <Icon slot="icon-end" name="arrow-right" size={18} />
+      </Button>
     </div>
-    <ul class="mega-menu__links">
+
+    <div class="mega-menu__main">
+      <nav aria-label={`Pages — ${section.label}`}>
+        <ul class="mega-menu__links">
+          {
+            section.children.map((item) => (
+              <li>
+                <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+                  <span>
+                    <strong>{item.label}</strong>
+                    <small>{item.description}</small>
+                  </span>
+                  <Icon name="arrow-right" size={18} />
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
       {
-        aboutNavigation.map((item) => (
-          <li>
-            <a href={item.href} aria-current={currentPath === item.href ? 'page' : undefined}>
-              {item.label}
-            </a>
-          </li>
-        ))
+        section.featuredLink && (
+          <a class="mega-menu__featured" href={section.featuredLink.href}>
+            <span>
+              <small>À la une</small>
+              <strong>{section.featuredLink.label}</strong>
+              <span>{section.featuredLink.description}</span>
+            </span>
+            <Icon name="arrow-right" size={20} />
+          </a>
+        )
       }
-    </ul>
+    </div>
   </Container>
 </div>

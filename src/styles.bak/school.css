@@ -1,0 +1,737 @@
+@layer reset, base, components, utilities;
+
+@layer components {
+  .school-landing__breadcrumb,
+  .school-presentation__breadcrumb {
+    padding-block: 1rem;
+    color: var(--color-ink-soft);
+    background: var(--color-ivory-100);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .school-landing__breadcrumb .breadcrumbs__list,
+  .school-presentation__breadcrumb .breadcrumbs__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 0.75rem;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    font-size: 0.9rem;
+    list-style: none;
+  }
+
+  .school-landing__breadcrumb .breadcrumbs__item,
+  .school-presentation__breadcrumb .breadcrumbs__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .school-landing__breadcrumb .breadcrumbs__item:not(:last-child)::after,
+  .school-presentation__breadcrumb .breadcrumbs__item:not(:last-child)::after {
+    color: var(--color-gold-700);
+    content: '/';
+  }
+
+  .school-landing__breadcrumb a,
+  .school-presentation__breadcrumb a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .school-landing__introduction {
+    padding-block: var(--space-8);
+    background:
+      radial-gradient(circle at 10% 8%, rgb(225 201 143 / 12%), transparent 26rem),
+      var(--color-ivory-100);
+  }
+
+  .school-landing__intro-grid {
+    display: grid;
+    gap: clamp(2rem, 7vw, 6rem);
+  }
+
+  .school-landing__index {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    align-self: start;
+    color: var(--color-gold-800);
+    font-size: 0.72rem;
+    font-weight: 760;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .school-landing__index i {
+    width: 3rem;
+    height: 1px;
+    background: var(--color-gold-500);
+  }
+
+  .school-landing__intro-grid h2 {
+    max-width: 14ch;
+    margin: 0 0 clamp(2rem, 4vw, 3rem);
+    font-size: clamp(2.8rem, 6vw, 5.4rem);
+  }
+
+  .school-landing__prose p:first-child {
+    color: var(--color-midnight-900);
+  }
+
+  .school-landing__principles,
+  .school-landing__program {
+    padding-block: var(--space-8);
+    background: var(--color-white);
+  }
+
+  .school-landing__institutions {
+    padding-block: var(--space-8);
+    background: var(--color-parchment-200);
+  }
+
+  .school-landing__program {
+    background: var(--color-ivory-100);
+  }
+
+  .school-landing__section-heading {
+    display: grid;
+    gap: 2rem;
+    margin-bottom: clamp(3rem, 7vw, 6rem);
+  }
+
+  .school-landing__section-heading h2 {
+    max-width: 15ch;
+    margin: 0.8rem 0 0;
+  }
+
+  .school-landing__section-heading > p {
+    max-width: 41rem;
+    margin: 0;
+    color: var(--color-ink-soft);
+    font-size: var(--step-1);
+  }
+
+  .school-landing__principles-grid {
+    display: grid;
+    gap: 1px;
+    margin: 0;
+    padding: 0;
+    background: var(--color-border);
+    border: 1px solid var(--color-border);
+    list-style: none;
+  }
+
+  .school-landing__principles-grid li {
+    min-height: 22rem;
+    display: flex;
+    flex-direction: column;
+    padding: clamp(2rem, 4vw, 3rem);
+    background: var(--color-ivory-50);
+  }
+
+  .school-landing__principles-grid span {
+    color: var(--color-gold-700);
+    font-size: 0.72rem;
+    font-weight: 760;
+    letter-spacing: 0.14em;
+  }
+
+  .school-landing__principles-grid h3 {
+    max-width: 12ch;
+    margin: auto 0 1.4rem;
+    font-size: clamp(2rem, 4vw, 3rem);
+  }
+
+  .school-landing__principles-grid p {
+    margin: 0;
+    color: var(--color-ink-soft);
+    line-height: 1.7;
+  }
+
+  .school-institutions {
+    display: grid;
+    gap: 1px;
+    margin: 0;
+    padding: 0;
+    background: var(--color-border);
+    border: 1px solid var(--color-border);
+    list-style: none;
+  }
+
+  .school-institutions li {
+    min-height: 24rem;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1.4rem;
+    padding: clamp(2rem, 4vw, 3rem);
+    background: var(--color-ivory-50);
+  }
+
+  .school-institutions li > span {
+    color: var(--color-gold-700);
+    font-size: 0.72rem;
+    font-weight: 760;
+    letter-spacing: 0.14em;
+  }
+
+  .school-institutions li > div {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .school-institutions li > div > p:first-child {
+    margin: 0;
+    color: var(--color-gold-800);
+    font-size: 0.72rem;
+    font-weight: 760;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .school-institutions h3 {
+    max-width: 13ch;
+    margin: auto 0 1.3rem;
+    font-size: clamp(2rem, 4vw, 3rem);
+  }
+
+  .school-institutions li > div > p:last-child {
+    margin: 0;
+    color: var(--color-ink-soft);
+    line-height: 1.7;
+  }
+
+  .school-navigation__grid {
+    display: grid;
+    gap: 1px;
+    margin: 0;
+    padding: 0;
+    background: var(--color-border);
+    border: 1px solid var(--color-border);
+    list-style: none;
+  }
+
+  .school-card > a {
+    position: relative;
+    isolation: isolate;
+    min-height: 28rem;
+    display: flex;
+    align-items: end;
+    overflow: hidden;
+    color: var(--color-midnight-950);
+    background: var(--color-ivory-50);
+    text-decoration: none;
+  }
+
+  .school-card__media,
+  .school-card__veil {
+    position: absolute;
+    inset: 0;
+  }
+
+  .school-card__media {
+    z-index: -3;
+  }
+
+  .school-card__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition:
+      scale var(--transition-slow),
+      filter var(--transition-slow);
+  }
+
+  .school-card__veil {
+    z-index: -2;
+    opacity: 0;
+    background:
+      linear-gradient(0deg, rgb(6 21 33 / 95%), rgb(6 21 33 / 15%) 78%),
+      linear-gradient(90deg, rgb(6 21 33 / 32%), transparent);
+  }
+
+  .school-card__content {
+    width: 100%;
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: clamp(1.8rem, 4vw, 3rem);
+  }
+
+  .school-card__number {
+    margin-bottom: auto;
+    color: var(--color-gold-700);
+    font-size: 0.72rem;
+    font-weight: 760;
+    letter-spacing: 0.14em;
+  }
+
+  .school-card__content > p {
+    margin: clamp(3rem, 8vw, 7rem) 0 0.6rem;
+    color: var(--color-gold-800);
+    font-size: 0.72rem;
+    font-weight: 760;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+  }
+
+  .school-card h3 {
+    max-width: 13ch;
+    margin: 0;
+    font-size: clamp(2.15rem, 5vw, 3.7rem);
+    line-height: 0.98;
+  }
+
+  .school-card__description {
+    max-width: 34rem;
+    margin-top: 1.2rem;
+    color: var(--color-ink-soft);
+    line-height: 1.65;
+  }
+
+  .school-card b {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 1.6rem;
+    color: var(--color-gold-800);
+    font-size: 0.82rem;
+    font-weight: 760;
+  }
+
+  .school-card b .icon {
+    transition: translate var(--transition-fast);
+  }
+
+  .school-card > a:hover b .icon {
+    translate: 0.35rem 0;
+  }
+
+  .school-card--image > a {
+    color: var(--color-white);
+    background: var(--color-midnight-950);
+  }
+
+  .school-card--image .school-card__veil {
+    opacity: 1;
+  }
+
+  .school-card--image .school-card__number,
+  .school-card--image .school-card__content > p,
+  .school-card--image b {
+    color: var(--color-gold-300);
+  }
+
+  .school-card--image h3 {
+    color: var(--color-white);
+  }
+
+  .school-card--image .school-card__description {
+    color: rgb(255 255 255 / 72%);
+  }
+
+  .school-card--image > a:hover img {
+    filter: saturate(1.08);
+    scale: 1.045;
+  }
+
+  .school-card--dark > a {
+    color: var(--color-white);
+    background:
+      radial-gradient(circle at 90% 10%, rgb(189 147 64 / 15%), transparent 20rem),
+      var(--color-midnight-950);
+  }
+
+  .school-card--dark h3 {
+    color: var(--color-white);
+  }
+
+  .school-card--dark .school-card__number,
+  .school-card--dark .school-card__content > p,
+  .school-card--dark b {
+    color: var(--color-gold-300);
+  }
+
+  .school-card--dark .school-card__description {
+    color: rgb(255 255 255 / 68%);
+  }
+
+  .school-card--gold > a {
+    background: var(--color-gold-500);
+  }
+
+  .school-card--gold .school-card__number,
+  .school-card--gold .school-card__content > p,
+  .school-card--gold b {
+    color: var(--color-midnight-950);
+  }
+
+  .school-landing__closing {
+    position: relative;
+    isolation: isolate;
+    min-height: 43rem;
+    display: grid;
+    align-items: end;
+    overflow: hidden;
+    color: var(--color-white);
+    background: var(--color-midnight-950);
+  }
+
+  .school-landing__closing-media,
+  .school-landing__closing-veil {
+    position: absolute;
+    inset: 0;
+  }
+
+  .school-landing__closing-media {
+    z-index: -2;
+  }
+
+  .school-landing__closing-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 42%;
+  }
+
+  .school-landing__closing-veil {
+    z-index: -1;
+    background:
+      linear-gradient(90deg, rgb(6 21 33 / 97%), rgb(6 21 33 / 46%)),
+      linear-gradient(0deg, rgb(6 21 33 / 84%), transparent 58%);
+  }
+
+  .school-landing__closing-content {
+    padding-block: clamp(5rem, 10vw, 9rem);
+  }
+
+  .school-landing__closing h2 {
+    max-width: 13ch;
+    margin: 0.9rem 0 1.8rem;
+    color: var(--color-white);
+    font-size: clamp(3rem, 7vw, 6rem);
+  }
+
+  .school-landing__closing p:not(.eyebrow) {
+    max-width: 43rem;
+    color: rgb(255 255 255 / 75%);
+    font-size: var(--step-1);
+  }
+
+  .school-landing__closing a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin-top: 1.5rem;
+    color: var(--color-gold-300);
+    font-weight: 760;
+    text-decoration: none;
+  }
+
+  .school-presentation-hero {
+    position: relative;
+    isolation: isolate;
+    min-height: clamp(38rem, 74svh, 55rem);
+    display: grid;
+    align-items: end;
+    overflow: hidden;
+    color: var(--color-white);
+    background: var(--color-midnight-950);
+  }
+
+  .school-presentation-hero__media,
+  .school-presentation-hero__veil {
+    position: absolute;
+    inset: 0;
+  }
+
+  .school-presentation-hero__media {
+    z-index: -3;
+  }
+
+  .school-presentation-hero__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .school-presentation-hero__veil {
+    z-index: -2;
+    background:
+      linear-gradient(
+        90deg,
+        rgb(6 21 33 / 97%) 0%,
+        rgb(6 21 33 / 88%) 44%,
+        rgb(6 21 33 / 48%) 76%,
+        rgb(6 21 33 / 64%) 100%
+      ),
+      linear-gradient(0deg, rgb(6 21 33 / 88%), transparent 52%);
+  }
+
+  .school-presentation-hero__ornament {
+    position: absolute;
+    z-index: -1;
+    width: min(40rem, 70vw);
+    aspect-ratio: 1;
+    right: -13rem;
+    bottom: -24rem;
+    border: 1px solid rgb(225 201 143 / 23%);
+    border-radius: 50%;
+    box-shadow:
+      0 0 0 4.5rem rgb(225 201 143 / 3%),
+      0 0 0 9rem rgb(225 201 143 / 2%);
+  }
+
+  .school-presentation-hero__inner {
+    width: min(calc(100% - 2 * var(--gutter)), var(--container-wide));
+    display: grid;
+    gap: clamp(3rem, 8vw, 7rem);
+    align-items: end;
+    margin-inline: auto;
+    padding-block: clamp(7rem, 14vw, 12rem) clamp(4rem, 8vw, 6rem);
+  }
+
+  .school-presentation-hero__eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin: 0 0 1.4rem;
+    color: var(--color-gold-300);
+    font-size: 0.78rem;
+    font-weight: 760;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .school-presentation-hero__eyebrow::before {
+    width: 2.7rem;
+    height: 1px;
+    background: currentcolor;
+    content: '';
+  }
+
+  .school-presentation-hero h1 {
+    max-width: 11ch;
+    margin: 0;
+    color: var(--color-white);
+    font-size: clamp(4rem, 9vw, 8.4rem);
+    font-weight: 470;
+    letter-spacing: -0.045em;
+    line-height: 0.87;
+  }
+
+  .school-presentation-hero__summary {
+    max-width: 46rem;
+    margin: clamp(1.8rem, 4vw, 3rem) 0 0;
+    color: rgb(255 255 255 / 80%);
+    font-size: clamp(1.1rem, 2vw, 1.38rem);
+    line-height: 1.7;
+  }
+
+  .school-presentation-hero__facts {
+    display: grid;
+    margin: 0;
+    border-top: 1px solid rgb(255 255 255 / 22%);
+    backdrop-filter: blur(0.35rem);
+  }
+
+  .school-presentation-hero__facts div {
+    display: grid;
+    gap: 0.25rem;
+    padding-block: 1rem;
+    border-bottom: 1px solid rgb(255 255 255 / 22%);
+  }
+
+  .school-presentation-hero__facts dt {
+    color: var(--color-gold-300);
+    font-size: 0.68rem;
+    font-weight: 760;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+  }
+
+  .school-presentation-hero__facts dd {
+    margin: 0;
+    color: var(--color-white);
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    line-height: 1.2;
+  }
+
+  .school-presentation__body {
+    padding-block: var(--space-8);
+    background:
+      radial-gradient(circle at 9% 6%, rgb(225 201 143 / 10%), transparent 27rem),
+      var(--color-ivory-100);
+  }
+
+  .school-presentation__body-grid {
+    display: grid;
+    gap: clamp(3rem, 8vw, 7rem);
+    align-items: start;
+  }
+
+  .school-presentation__aside {
+    padding: 1.5rem 0 1.5rem 1.5rem;
+    border-inline-start: 1px solid var(--color-gold-500);
+  }
+
+  .school-presentation__aside > p {
+    margin: 0 0 1rem;
+    color: var(--color-gold-800);
+    font-size: 0.72rem;
+    font-weight: 760;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+  }
+
+  .school-presentation__aside blockquote {
+    margin: 0;
+    color: var(--color-midnight-900);
+    font-family: var(--font-display);
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    font-style: italic;
+    line-height: 1.38;
+  }
+
+  .school-presentation__related {
+    padding-block: var(--space-8);
+    background: var(--color-white);
+  }
+
+  .related-school__heading {
+    margin-bottom: clamp(2.5rem, 6vw, 4.5rem);
+  }
+
+  .related-school__heading h2 {
+    margin: 0.8rem 0 0;
+  }
+
+  .related-school__grid {
+    display: grid;
+    gap: 1px;
+    background: var(--color-border);
+    border: 1px solid var(--color-border);
+  }
+
+  .related-school__item {
+    min-height: 12rem;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 1.2rem;
+    align-items: center;
+    padding: clamp(1.5rem, 4vw, 2.4rem);
+    background: var(--color-ivory-50);
+    color: var(--color-midnight-950);
+    text-decoration: none;
+  }
+
+  .related-school__number {
+    align-self: start;
+    color: var(--color-gold-700);
+    font-size: 0.72rem;
+    font-weight: 760;
+    letter-spacing: 0.14em;
+  }
+
+  .related-school__copy {
+    display: grid;
+    gap: 0.45rem;
+  }
+
+  .related-school__item strong {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 3vw, 2.35rem);
+    font-weight: 540;
+    line-height: 1;
+  }
+
+  .related-school__item small {
+    color: var(--color-ink-soft);
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  .related-school__item .icon {
+    color: var(--color-gold-700);
+    transition: translate var(--transition-fast);
+  }
+
+  .related-school__item:hover .icon {
+    translate: 0.35rem 0;
+  }
+
+  @media (min-width: 48rem) {
+    .school-navigation__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .school-card:first-child {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (min-width: 62rem) {
+    .school-landing__intro-grid {
+      grid-template-columns: minmax(8rem, 0.32fr) minmax(0, 1fr);
+    }
+
+    .school-landing__section-heading {
+      grid-template-columns: minmax(0, 1.1fr) minmax(18rem, 0.6fr);
+      align-items: end;
+    }
+
+    .school-landing__principles-grid,
+    .school-institutions {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .school-navigation__grid {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+
+    .school-card:first-child {
+      grid-column: span 7;
+      grid-row: span 2;
+    }
+
+    .school-card:nth-child(2),
+    .school-card:nth-child(3) {
+      grid-column: span 5;
+    }
+
+    .school-card:nth-child(n + 4) {
+      grid-column: span 4;
+    }
+
+    .school-card:first-child > a {
+      min-height: 62rem;
+    }
+
+    .school-presentation-hero__inner {
+      grid-template-columns: minmax(0, 1.45fr) minmax(18rem, 0.55fr);
+    }
+
+    .school-presentation__body-grid {
+      grid-template-columns: minmax(16rem, 0.45fr) minmax(0, 1fr);
+    }
+
+    .school-presentation__aside {
+      position: sticky;
+      top: 10rem;
+    }
+
+    .related-school__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .school-card__media img,
+    .school-card b .icon,
+    .related-school__item .icon {
+      transition: none;
+    }
+  }
+}

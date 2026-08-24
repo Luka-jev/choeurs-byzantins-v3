@@ -1,0 +1,69 @@
+---
+import '../styles/school.css';
+
+import EditorialProse from '../components/editorial/EditorialProse.astro';
+import Breadcrumbs from '../components/layout/Breadcrumbs.astro';
+import Container from '../components/primitives/Container.astro';
+import RelatedSchoolContent from '../components/school/RelatedSchoolContent.astro';
+import SchoolPresentationHero from '../components/school/SchoolPresentationHero.astro';
+import type { Locale } from '../config/locales';
+import type { SchoolPageProfile } from '../config/school-pages';
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  readonly profile: SchoolPageProfile;
+  readonly pathname: string;
+  readonly locale: Locale;
+  readonly noIndex: boolean;
+}
+
+const { profile, pathname, locale, noIndex } = Astro.props as Props;
+---
+
+<BaseLayout
+  title={profile.title}
+  description={profile.summary}
+  pathname={pathname}
+  locale={locale}
+  noIndex={noIndex}
+  imagePath={profile.imagePath}
+  imageAlt={profile.imageAlt}
+  bodyClass="page-school-presentation"
+  mainClass="school-presentation-main"
+>
+  <div class="school-presentation__breadcrumb">
+    <Breadcrumbs
+      items={[
+        { label: 'Accueil', href: '/' },
+        {
+          label: 'École des Chœurs Byzantins',
+          href: '/ecole/',
+        },
+        { label: profile.title },
+      ]}
+    />
+  </div>
+
+  <SchoolPresentationHero profile={profile} />
+
+  <section class="school-presentation__body" aria-label={`Contenu — ${profile.title}`}>
+    <Container size="content">
+      <div class="school-presentation__body-grid">
+        <aside class="school-presentation__aside">
+          <p>{profile.eyebrow}</p>
+          <blockquote>{profile.quote}</blockquote>
+        </aside>
+
+        <EditorialProse class="school-presentation__prose">
+          <slot />
+        </EditorialProse>
+      </div>
+    </Container>
+  </section>
+
+  <section class="school-presentation__related">
+    <Container>
+      <RelatedSchoolContent items={profile.relatedItems} />
+    </Container>
+  </section>
+</BaseLayout>

@@ -1,0 +1,25 @@
+---
+import type { SchoolInstitution } from '../../config/school-pages';
+
+interface Props {
+  readonly institutions: readonly SchoolInstitution[];
+}
+
+const { institutions } = Astro.props as Props;
+---
+
+<ol class="school-institutions">
+  {
+    institutions.map((institution) => (
+      <li>
+        <span>{institution.number}</span>
+
+        <div>
+          <p>{institution.role}</p>
+          <h3>{institution.name}</h3>
+          <p>{institution.description}</p>
+        </div>
+      </li>
+    ))
+  }
+</ol>

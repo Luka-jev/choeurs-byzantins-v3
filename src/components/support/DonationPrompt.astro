@@ -1,0 +1,339 @@
+---
+import { siteConfig } from '../../config/site';
+import { supportConfig } from '../../config/support';
+import Icon from '../primitives/Icon.astro';
+---
+
+<dialog
+  class="donation-prompt"
+  data-donation-prompt
+  aria-labelledby="donation-prompt-title"
+  aria-describedby="donation-prompt-description"
+>
+  <article class="donation-prompt__card">
+    <button
+      class="donation-prompt__close"
+      type="button"
+      aria-label="Fermer la fenêtre de soutien"
+      data-donation-prompt-close
+    >
+      <Icon name="close" size={21} />
+    </button>
+
+    <div class="donation-prompt__seal" aria-hidden="true">
+      <img
+        src="/images/logo-512.png"
+        width="84"
+        height="84"
+        alt=""
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+
+    <p class="donation-prompt__eyebrow">Faire vivre la transmission</p>
+
+    <h2 id="donation-prompt-title">Aidez une voix ancienne à trouver son avenir</h2>
+
+    <p id="donation-prompt-description" class="donation-prompt__description">
+      Concerts, école, publications et transmission aux jeunes générations : votre soutien donne à {
+        siteConfig.motto.toLowerCase()
+      } les moyens de résonner demain.
+    </p>
+
+    <div class="donation-prompt__actions">
+      <a
+        class="donation-prompt__primary"
+        href={supportConfig.donationUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-donation-prompt-action
+      >
+        Soutenir sur HelloAsso
+        <Icon name="external" size={17} />
+      </a>
+
+      <a
+        class="donation-prompt__secondary"
+        href={supportConfig.membershipUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-donation-prompt-action
+      >
+        Adhérer à l’association
+      </a>
+    </div>
+
+    <button class="donation-prompt__later" type="button" data-donation-prompt-close>
+      Continuer ma visite
+    </button>
+  </article>
+</dialog>
+
+<script>
+  const donationDialog = document.querySelector<HTMLDialogElement>('[data-donation-prompt]');
+
+  if (donationDialog) {
+    const dismissedKey = 'choeurs-byzantins:donation-prompt-dismissed';
+    const pageViewsKey = 'choeurs-byzantins:session-page-views';
+
+    const isSupportPage = window.location.pathname.startsWith('/nous-soutenir/');
+
+    const closePrompt = (): void => {
+      try {
+        window.sessionStorage.setItem(dismissedKey, '1');
+      } catch {
+        // La fermeture reste possible sans stockage.
+      }
+
+      if (donationDialog.open) {
+        donationDialog.close();
+      }
+    };
+
+    donationDialog
+      .querySelectorAll<HTMLElement>('[data-donation-prompt-close], [data-donation-prompt-action]')
+      .forEach((element) => {
+        element.addEventListener('click', closePrompt);
+      });
+
+    donationDialog.addEventListener('cancel', (event) => {
+      event.preventDefault();
+      closePrompt();
+    });
+
+    donationDialog.addEventListener('click', (event) => {
+      if (event.target === donationDialog) {
+        closePrompt();
+      }
+    });
+
+    if (!isSupportPage) {
+      let dismissed = false;
+      let pageViews = 1;
+
+      try {
+        dismissed = window.sessionStorage.getItem(dismissedKey) === '1';
+
+        const previousPageViews = Number.parseInt(
+          window.sessionStorage.getItem(pageViewsKey) ?? '0',
+          10,
+        );
+
+        pageViews = Number.isFinite(previousPageViews) ? previousPageViews + 1 : 1;
+
+        window.sessionStorage.setItem(pageViewsKey, String(pageViews));
+      } catch {
+        // Le popup fonctionne également lorsque le stockage est bloqué.
+      }
+
+      if (!dismissed) {
+        const openingDelay = pageViews >= 2 ? 1400 : 8500;
+
+        window.setTimeout(() => {
+          if (!donationDialog.open && !document.body.classList.contains('is-menu-open')) {
+            donationDialog.showModal();
+          }
+        }, openingDelay);
+      }
+    }
+  }
+</script>
+
+<style>
+  .donation-prompt {
+    width: min(calc(100% - 2rem), 39rem);
+    max-width: none;
+    max-height: calc(100dvh - 2rem);
+    overflow: visible;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--color-midnight-950);
+  }
+
+  .donation-prompt::backdrop {
+    background: rgb(2 13 21 / 76%);
+    backdrop-filter: blur(0.35rem);
+  }
+
+  .donation-prompt[open] {
+    animation: donation-dialog-in 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .donation-prompt__card {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(2rem, 6vw, 3.6rem);
+    border: 1px solid rgb(189 147 64 / 38%);
+    background:
+      radial-gradient(circle at 100% 0%, rgb(225 201 143 / 24%), transparent 18rem),
+      var(--color-ivory-50);
+    box-shadow: 0 2rem 6rem rgb(0 0 0 / 34%);
+  }
+
+  .donation-prompt__card::after {
+    position: absolute;
+    width: 18rem;
+    aspect-ratio: 1;
+    right: -9rem;
+    bottom: -12rem;
+    border: 1px solid rgb(189 147 64 / 22%);
+    border-radius: 50%;
+    box-shadow:
+      0 0 0 3rem rgb(189 147 64 / 4%),
+      0 0 0 6rem rgb(189 147 64 / 3%);
+    content: '';
+    pointer-events: none;
+  }
+
+  .donation-prompt__close {
+    position: absolute;
+    z-index: 2;
+    top: 1rem;
+    right: 1rem;
+    width: 2.7rem;
+    height: 2.7rem;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 1px solid var(--color-border-strong);
+    background: rgb(255 255 255 / 58%);
+    color: var(--color-midnight-950);
+    cursor: pointer;
+  }
+
+  .donation-prompt__seal {
+    width: 4.8rem;
+    margin-bottom: 1.8rem;
+  }
+
+  .donation-prompt__seal img {
+    width: 100%;
+  }
+
+  .donation-prompt__eyebrow {
+    margin: 0 0 0.8rem;
+    color: var(--color-gold-800);
+    font-size: 0.7rem;
+    font-weight: 780;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .donation-prompt h2 {
+    max-width: 12ch;
+    margin: 0;
+    color: var(--color-midnight-950);
+    font-size: clamp(2.35rem, 7vw, 4rem);
+    line-height: 0.98;
+    text-wrap: balance;
+  }
+
+  .donation-prompt__description {
+    max-width: 34rem;
+    margin: 1.35rem 0 0;
+    color: var(--color-ink-soft);
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  .donation-prompt__actions {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: 0.7rem;
+    margin-top: 2rem;
+  }
+
+  .donation-prompt__primary,
+  .donation-prompt__secondary {
+    min-height: 3.2rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    padding: 0.85rem 1.1rem;
+    font-size: 0.82rem;
+    font-weight: 760;
+    text-align: center;
+    text-decoration: none;
+  }
+
+  .donation-prompt__primary {
+    background: var(--color-midnight-950);
+    color: var(--color-white);
+  }
+
+  .donation-prompt__secondary {
+    border: 1px solid var(--color-midnight-950);
+    color: var(--color-midnight-950);
+  }
+
+  .donation-prompt__later {
+    position: relative;
+    z-index: 1;
+    display: block;
+    margin: 1rem auto 0;
+    padding: 0.4rem;
+    border: 0;
+    background: transparent;
+    color: var(--color-ink-soft);
+    font-size: 0.78rem;
+    text-decoration: underline;
+    text-underline-offset: 0.2rem;
+    cursor: pointer;
+  }
+
+  @keyframes donation-dialog-in {
+    from {
+      opacity: 0;
+      translate: 0 1.5rem;
+      scale: 0.97;
+    }
+
+    to {
+      opacity: 1;
+      translate: 0;
+      scale: 1;
+    }
+  }
+
+  @media (max-width: 40rem) {
+    .donation-prompt {
+      width: 100%;
+      max-height: calc(100dvh - env(safe-area-inset-top));
+      margin: auto 0 0;
+    }
+
+    .donation-prompt__card {
+      max-height: calc(100dvh - env(safe-area-inset-top));
+      overflow-y: auto;
+      padding: 2rem max(1.25rem, env(safe-area-inset-right))
+        max(1.6rem, env(safe-area-inset-bottom)) max(1.25rem, env(safe-area-inset-left));
+      border-inline: 0;
+      border-bottom: 0;
+    }
+
+    .donation-prompt__seal {
+      width: 4rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .donation-prompt__actions {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (min-width: 34rem) {
+    .donation-prompt__actions {
+      grid-template-columns: 1.2fr 0.8fr;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .donation-prompt[open] {
+      animation: none;
+    }
+  }
+</style>

@@ -1,0 +1,143 @@
+---
+interface Props {
+  readonly class?: string;
+}
+
+const { class: className } = Astro.props as Props;
+---
+
+<div class:list={['editorial-prose', className]}>
+  <slot />
+</div>
+
+<style>
+  .editorial-prose {
+    color: var(--color-ink, #1d1d1b);
+    font-family: var(--font-sans, 'Source Sans 3', sans-serif);
+    font-size: clamp(1.05rem, 1.4vw, 1.18rem);
+    line-height: 1.85;
+  }
+
+  .editorial-prose :global(> :first-child) {
+    margin-top: 0;
+  }
+
+  .editorial-prose :global(> :last-child) {
+    margin-bottom: 0;
+  }
+
+  .editorial-prose :global(p) {
+    margin-block: 0 1.55em;
+    text-wrap: pretty;
+  }
+
+  .editorial-prose :global(p:first-child) {
+    color: var(--color-midnight-900, #0d2233);
+    font-family: var(--font-serif, 'EB Garamond', serif);
+    font-size: clamp(1.55rem, 3vw, 2.15rem);
+    line-height: 1.45;
+  }
+
+  .editorial-prose :global(h2) {
+    max-width: 19ch;
+    margin-block: clamp(3.75rem, 7vw, 6rem) clamp(1.15rem, 2vw, 1.6rem);
+    color: var(--color-midnight-900, #0d2233);
+    font-family: var(--font-serif, 'EB Garamond', serif);
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    line-height: 1.03;
+    text-wrap: balance;
+  }
+
+  .editorial-prose :global(h2::before) {
+    display: block;
+    width: 3.25rem;
+    height: 1px;
+    margin-bottom: 1.25rem;
+    background: var(--color-gold-500, #bd9340);
+    content: '';
+  }
+
+  .editorial-prose :global(h3) {
+    margin-block: 2.5rem 1rem;
+    color: var(--color-midnight-900, #0d2233);
+    font-family: var(--font-serif, 'EB Garamond', serif);
+    font-size: clamp(1.55rem, 3vw, 2.1rem);
+    font-weight: 500;
+    line-height: 1.15;
+  }
+
+  .editorial-prose :global(strong) {
+    color: var(--color-midnight-900, #0d2233);
+    font-weight: 700;
+  }
+
+  .editorial-prose :global(em) {
+    color: var(--color-ink-soft, #4c4a45);
+  }
+
+  .editorial-prose :global(a) {
+    color: var(--color-blue-700, #294f73);
+    text-decoration-color: var(--color-gold-500, #bd9340);
+    text-decoration-thickness: 0.08em;
+    text-underline-offset: 0.18em;
+  }
+
+  .editorial-prose :global(a:hover) {
+    color: var(--color-gold-700, #8f6b28);
+  }
+
+  .editorial-prose :global(blockquote) {
+    position: relative;
+    margin: clamp(3rem, 6vw, 5rem) clamp(-1rem, -2vw, -3rem);
+    padding: clamp(2rem, 4vw, 3.5rem) clamp(1.5rem, 5vw, 4rem);
+    color: var(--color-midnight-900, #0d2233);
+    background: linear-gradient(135deg, rgb(189 147 64 / 12%), rgb(247 243 234 / 85%));
+    border-inline-start: 2px solid var(--color-gold-500, #bd9340);
+  }
+
+  .editorial-prose :global(blockquote::before) {
+    position: absolute;
+    top: 0.55rem;
+    left: 1.1rem;
+    color: rgb(189 147 64 / 24%);
+    content: '“';
+    font-family: var(--font-serif, 'EB Garamond', serif);
+    font-size: 6rem;
+    line-height: 1;
+  }
+
+  .editorial-prose :global(blockquote p) {
+    position: relative;
+    margin: 0;
+    font-family: var(--font-serif, 'EB Garamond', serif);
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    font-style: italic;
+    line-height: 1.35;
+  }
+
+  .editorial-prose :global(ul),
+  .editorial-prose :global(ol) {
+    margin-block: 0 1.75rem;
+    padding-inline-start: 1.4rem;
+  }
+
+  .editorial-prose :global(li + li) {
+    margin-top: 0.6rem;
+  }
+
+  .editorial-prose :global(hr) {
+    width: 4rem;
+    height: 1px;
+    margin-block: 4rem;
+    border: 0;
+    background: var(--color-gold-500, #bd9340);
+  }
+
+  @media (max-width: 40rem) {
+    .editorial-prose :global(blockquote) {
+      margin-inline: 0;
+    }
+  }
+</style>

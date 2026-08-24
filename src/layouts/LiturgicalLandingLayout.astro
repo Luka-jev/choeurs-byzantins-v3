@@ -1,0 +1,149 @@
+---
+import '../styles/liturgical.css';
+
+import EditorialProse from '../components/editorial/EditorialProse.astro';
+import Breadcrumbs from '../components/layout/Breadcrumbs.astro';
+import LiturgicalNavigation from '../components/liturgical/LiturgicalNavigation.astro';
+import Container from '../components/primitives/Container.astro';
+import SectionHero from '../components/section/SectionHero.astro';
+import type { LiturgicalLandingCard, LiturgicalPrinciple } from '../config/liturgical-pages';
+import type { Locale } from '../config/locales';
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  readonly title: string;
+  readonly description: string;
+  readonly eyebrow: string;
+  readonly pathname: string;
+  readonly locale: Locale;
+  readonly cards: readonly LiturgicalLandingCard[];
+  readonly principles: readonly LiturgicalPrinciple[];
+}
+
+const { title, description, eyebrow, pathname, locale, cards, principles } = Astro.props as Props;
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  pathname={pathname}
+  locale={locale}
+  imagePath="/images/concert-saint-denis-2026.webp"
+  imageAlt="Concert fondateur des Chœurs Byzantins à Saint-Denis"
+  bodyClass="page-liturgical-landing"
+  mainClass="liturgical-main"
+>
+  <div class="liturgical-landing__breadcrumb">
+    <Breadcrumbs items={[{ label: 'Accueil', href: '/' }, { label: title }]} />
+  </div>
+
+  <SectionHero
+    eyebrow={eyebrow}
+    title={title}
+    description={description}
+    imagePath="/images/concert-saint-denis-2026.webp"
+    imageAlt="Concert fondateur des Chœurs Byzantins à Saint-Denis"
+    imageWidth={1100}
+    imageHeight={1649}
+    imagePosition="center 31%"
+  />
+
+  <section class="liturgical-landing__introduction" aria-labelledby="liturgical-introduction-title">
+    <Container size="content">
+      <div class="liturgical-landing__intro-grid">
+        <div class="liturgical-landing__index" aria-hidden="true">
+          <span>01</span>
+          <i></i>
+          <small>La pratique</small>
+        </div>
+
+        <div>
+          <h2 id="liturgical-introduction-title">
+            Des traditions singulières réunies par une même prière
+          </h2>
+
+          <EditorialProse class="liturgical-landing__prose">
+            <slot />
+          </EditorialProse>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <section class="liturgical-landing__principles" aria-labelledby="liturgical-principles-title">
+    <Container>
+      <header class="liturgical-landing__section-heading">
+        <div>
+          <p class="eyebrow">Une tradition vécue</p>
+          <h2 id="liturgical-principles-title">Servir, transmettre et réunir</h2>
+        </div>
+
+        <p>
+          La pratique liturgique est le lieu où le répertoire devient expérience : la voix
+          accompagne le texte, la communauté prie et la tradition se transmet d’une génération à
+          l’autre.
+        </p>
+      </header>
+
+      <ol class="liturgical-landing__principles-grid">
+        {
+          principles.map((principle) => (
+            <li>
+              <span>{principle.number}</span>
+              <h3>{principle.title}</h3>
+              <p>{principle.description}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </Container>
+  </section>
+
+  <section class="liturgical-landing__traditions" aria-labelledby="liturgical-traditions-title">
+    <Container>
+      <header class="liturgical-landing__section-heading">
+        <div>
+          <p class="eyebrow">Les voix de l’association</p>
+          <h2 id="liturgical-traditions-title">Cinq chorales et un saint patron</h2>
+        </div>
+
+        <p>
+          Chaque ensemble conserve son ancrage, sa langue et sa sensibilité. Le rassemblement ne
+          gomme pas les différences : il leur offre un espace de rencontre.
+        </p>
+      </header>
+
+      <LiturgicalNavigation cards={cards} />
+    </Container>
+  </section>
+
+  <section class="liturgical-landing__patron" aria-labelledby="liturgical-patron-title">
+    <div class="liturgical-landing__patron-media">
+      <img
+        src="/images/basilica-rose-window.webp"
+        alt=""
+        width="1600"
+        height="1200"
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+    <div class="liturgical-landing__patron-veil" aria-hidden="true"></div>
+
+    <Container class="liturgical-landing__patron-content">
+      <p class="eyebrow">Saint patron de l’association</p>
+      <h2 id="liturgical-patron-title">
+        Saint Jean Koukouzèle, une mémoire de chant et de transmission
+      </h2>
+      <p>
+        L’association célèbre sa fête autour du 1er octobre. La Divine Liturgie réunit les chorales
+        et la communauté présidente transmet l’icône de l’association à celle qui exercera la
+        présidence suivante.
+      </p>
+      <a href="/activites-liturgiques/saint-jean-koukouzele/">
+        Découvrir sa vie et la fête annuelle
+        <span aria-hidden="true">→</span>
+      </a>
+    </Container>
+  </section>
+</BaseLayout>

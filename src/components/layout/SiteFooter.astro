@@ -2,42 +2,98 @@
 import { footerNavigationGroups, legalNavigation } from '../../config/navigation';
 import { siteConfig } from '../../config/site';
 import Container from '../primitives/Container.astro';
+import Icon, { type IconName } from '../primitives/Icon.astro';
 import Brand from './Brand.astro';
+
+const currentYear = new Date().getFullYear();
+
+const socialIconById = {
+  instagram: 'instagram',
+  tiktok: 'tiktok',
+  facebook: 'facebook',
+} as const satisfies Record<string, IconName>;
+
+const makeId = (value: string): string =>
+  value
+    .normalize('NFD')
+    .replaceAll(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replaceAll(/[^a-z0-9]+/g, '-')
+    .replaceAll(/(^-|-$)/g, '');
 ---
 
 <footer class="site-footer" data-page-region>
   <Container>
+    <div class="site-footer__topline" aria-hidden="true">
+      <span>Tradition</span>
+      <i></i>
+      <span>Transmission</span>
+      <i></i>
+      <span>Rencontre</span>
+    </div>
+
     <div class="site-footer__grid">
-      <div>
+      <div class="site-footer__identity">
         <Brand inverse />
-        <p class="site-footer__brand-copy">{siteConfig.defaultDescription}</p>
+
+        <p class="site-footer__brand-copy">
+          {siteConfig.defaultDescription}
+        </p>
+
+        <address class="site-footer__contact">
+          <span>Contact officiel</span>
+          <a href={siteConfig.contact.emailHref}>
+            {siteConfig.contact.email}
+          </a>
+        </address>
+
+        <ul class="site-footer__social" aria-label="Réseaux sociaux officiels">
+          {
+            siteConfig.socialLinks.map((social) => (
+              <li>
+                <a
+                  href={social.href}
+                  target="_blank"
+                  rel="me noopener noreferrer"
+                  aria-label={`${social.label} — ouvre un site externe`}
+                >
+                  <Icon name={socialIconById[social.id]} size={20} />
+                  <span>{social.label}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
       </div>
+
       <div class="site-footer__navigation">
         {
-          footerNavigationGroups.map((group) => (
-            <nav
-              aria-labelledby={`footer-${group.title.toLowerCase().replaceAll(/[^a-z]+/g, '-')}`}
-            >
-              <h2
-                class="site-footer__heading"
-                id={`footer-${group.title.toLowerCase().replaceAll(/[^a-z]+/g, '-')}`}
-              >
-                {group.title}
-              </h2>
-              <ul class="site-footer__links">
-                {group.items.map((item) => (
-                  <li>
-                    <a href={item.href}>{item.label}</a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          ))
+          footerNavigationGroups.map((group) => {
+            const headingId = `footer-${makeId(group.title)}`;
+
+            return (
+              <nav aria-labelledby={headingId}>
+                <h2 class="site-footer__heading" id={headingId}>
+                  {group.title}
+                </h2>
+
+                <ul class="site-footer__links">
+                  {group.items.map((item) => (
+                    <li>
+                      <a href={item.href}>{item.label}</a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            );
+          })
         }
       </div>
     </div>
+
     <div class="site-footer__bottom">
-      <p>© {new Date().getFullYear()} {siteConfig.name}</p>
+      <p>© {currentYear} {siteConfig.name}</p>
+
       <nav aria-label="Informations légales">
         <ul class="site-footer__legal">
           {

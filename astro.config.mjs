@@ -14,16 +14,35 @@ function getSiteUrl(value) {
   return url.toString();
 }
 
+const sitemapPaths = new Set([
+  '/',
+  '/nous-connaitre/',
+  '/nous-connaitre/notre-histoire/',
+  '/nous-connaitre/discours-fondateur/',
+  '/nous-connaitre/vision-missions/',
+  '/nous-connaitre/organisation/',
+  '/nous-connaitre/unesco/',
+  '/nous-connaitre/le-chant-byzantin/',
+]);
+
 export default defineConfig({
   site: getSiteUrl(configuredSiteUrl),
   output: 'static',
   trailingSlash: 'always',
   compressHTML: true,
+
+  redirects: {
+    '/academie': '/ecole/',
+    '/formations': '/ecole/parcours-de-formation/',
+    '/partenaires': '/nous-connaitre/nos-partenaires/',
+    '/soutenir': '/nous-soutenir/',
+    '/presse-contact': '/nous-connaitre/ils-parlent-de-nous/',
+    '/nous-connaitre/nos-comptes': '/nous-connaitre/comptes-rapports/',
+  },
+
   integrations: [
     sitemap({
-      // Pendant les phases 0–2, seule la page d'accueil est publiable. Les
-      // routes de structure sont volontairement `noindex` et hors sitemap.
-      filter: (page) => new URL(page).pathname === '/',
+      filter: (page) => sitemapPaths.has(new URL(page).pathname),
     }),
   ],
 });

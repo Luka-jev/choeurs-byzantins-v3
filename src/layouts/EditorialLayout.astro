@@ -1,0 +1,213 @@
+---
+import EditorialHero from '../components/editorial/EditorialHero.astro';
+import EditorialProse from '../components/editorial/EditorialProse.astro';
+import RelatedContent, {
+  type RelatedContentItem,
+} from '../components/editorial/RelatedContent.astro';
+import Breadcrumbs, { type BreadcrumbItem } from '../components/layout/Breadcrumbs.astro';
+import Container from '../components/primitives/Container.astro';
+import type { EditorialVariant } from '../config/about-pages';
+import type { Locale } from '../config/locales';
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  readonly title: string;
+  readonly description?: string;
+  readonly eyebrow?: string;
+  readonly pathname: string;
+  readonly locale: Locale;
+  readonly breadcrumbs: readonly BreadcrumbItem[];
+  readonly relatedItems?: readonly RelatedContentItem[];
+  readonly noIndex?: boolean;
+  readonly variant?: EditorialVariant;
+  readonly imagePath?: string;
+  readonly imageAlt?: string;
+  readonly imageWidth?: number;
+  readonly imageHeight?: number;
+  readonly imagePosition?: string;
+}
+
+const {
+  title,
+  description,
+  eyebrow,
+  pathname,
+  locale,
+  breadcrumbs,
+  relatedItems = [],
+  noIndex = false,
+  variant = 'default',
+  imagePath,
+  imageAlt,
+  imageWidth,
+  imageHeight,
+  imagePosition,
+} = Astro.props as Props;
+
+const baseLayoutProps = {
+  title,
+  pathname,
+  locale,
+  noIndex,
+  bodyClass: `page-editorial page-editorial--${variant}`,
+  mainClass: 'editorial-main',
+  ...(description === undefined ? {} : { description }),
+  ...(imagePath === undefined ? {} : { imagePath }),
+  ...(imageAlt === undefined ? {} : { imageAlt }),
+};
+
+const editorialHeroProps = {
+  title,
+  ...(description === undefined ? {} : { description }),
+  ...(eyebrow === undefined ? {} : { eyebrow }),
+  ...(imagePath === undefined ? {} : { imagePath }),
+  ...(imageAlt === undefined ? {} : { imageAlt }),
+  ...(imageWidth === undefined ? {} : { imageWidth }),
+  ...(imageHeight === undefined ? {} : { imageHeight }),
+  ...(imagePosition === undefined ? {} : { imagePosition }),
+};
+---
+
+<BaseLayout {...baseLayoutProps}>
+  <div class="editorial-layout__breadcrumb">
+    <Breadcrumbs items={breadcrumbs} />
+  </div>
+
+  <EditorialHero {...editorialHeroProps} />
+
+  <section class="editorial-layout__body" aria-label={`Contenu — ${title}`}>
+    <Container size="reading">
+      <EditorialProse>
+        <slot />
+      </EditorialProse>
+    </Container>
+  </section>
+
+  {
+    relatedItems.length > 0 && (
+      <section class="editorial-layout__related">
+        <Container size="content">
+          <RelatedContent items={relatedItems} />
+        </Container>
+      </section>
+    )
+  }
+</BaseLayout>
+
+<style>
+  .editorial-layout__breadcrumb {
+    padding-block: 1rem;
+    color: var(--color-ink-soft);
+    background: var(--color-ivory-100);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .editorial-layout__body {
+    padding-block: clamp(4.5rem, 9vw, 8rem) clamp(5rem, 10vw, 9rem);
+    background:
+      radial-gradient(circle at 12% 8%, rgb(225 201 143 / 9%), transparent 28rem),
+      var(--color-ivory-100);
+  }
+
+  .editorial-layout__related {
+    background: var(--color-white);
+  }
+
+  :global(.breadcrumbs__list) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 0.75rem;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    font-size: 0.9rem;
+    list-style: none;
+  }
+
+  :global(.breadcrumbs__item) {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  :global(.breadcrumbs__item:not(:last-child)::after) {
+    color: var(--color-gold-700);
+    content: '/';
+  }
+
+  :global(.breadcrumbs a) {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  :global(.breadcrumbs a:hover) {
+    color: var(--color-gold-700);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  :global(.breadcrumbs [aria-current='page']) {
+    color: var(--color-midnight-900);
+    font-weight: 650;
+  }
+
+  :global(.page-editorial--speech .editorial-prose blockquote) {
+    margin-inline: 0;
+    padding: clamp(2rem, 5vw, 4rem) clamp(1.5rem, 5vw, 4rem);
+    border-inline-start: 1px solid var(--color-gold-500);
+    background: linear-gradient(135deg, rgb(189 147 64 / 10%), rgb(252 250 245 / 94%));
+  }
+
+  :global(.page-editorial--speech .editorial-prose blockquote::before) {
+    display: none;
+  }
+
+  :global(.page-editorial--speech .editorial-prose blockquote p) {
+    margin-bottom: 1.45em;
+    font-family: var(--font-interface);
+    font-size: clamp(1.02rem, 1.3vw, 1.14rem);
+    font-style: normal;
+    line-height: 1.85;
+  }
+
+  :global(.page-editorial--speech .editorial-prose blockquote p:last-child) {
+    margin-bottom: 0;
+    color: var(--color-gold-800);
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    font-weight: 600;
+  }
+
+  :global(.page-editorial--academic .editorial-prose h2) {
+    max-width: 24ch;
+  }
+
+  :global(.page-editorial--academic .editorial-prose h3) {
+    margin-top: 3.2rem;
+  }
+
+  :global(.page-editorial--governance .editorial-prose ul) {
+    display: grid;
+    gap: 0.6rem;
+    padding: 1.5rem 1.5rem 1.5rem 3rem;
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+  }
+
+  :global(.page-editorial--transparency .editorial-prose blockquote) {
+    border-inline-start-color: var(--color-midnight-950);
+    background: var(--color-gold-500);
+  }
+
+  :global(.page-editorial--transparency .editorial-prose blockquote::before) {
+    display: none;
+  }
+
+  :global(.page-editorial--transparency .editorial-prose blockquote p) {
+    color: var(--color-midnight-950);
+    font-family: var(--font-interface);
+    font-size: 1.15rem;
+    font-style: normal;
+    line-height: 1.7;
+  }
+</style>

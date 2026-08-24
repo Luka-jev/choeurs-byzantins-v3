@@ -5,8 +5,8 @@
   "type": "module",
   "packageManager": "pnpm@11.11.0",
   "engines": {
-    "node": ">=24.17.0 <25",
-    "pnpm": ">=11.11.0 <12"
+    "node": ">=24.13.0 <25",
+    "pnpm": ">=11 <12"
   },
   "scripts": {
     "dev": "astro dev",
@@ -14,7 +14,9 @@
     "preview": "astro preview",
     "check": "astro check",
     "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
     "stylelint": "stylelint \"src/**/*.{css,astro}\"",
+    "stylelint:fix": "stylelint \"src/**/*.{css,astro}\" --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "vitest run",
@@ -24,6 +26,7 @@
     "content:import": "tsx scripts/import-docx.ts",
     "content:audit": "tsx scripts/audit-content.ts",
     "links:audit": "tsx scripts/audit-links.ts",
+    "clean": "rm -rf dist .astro coverage playwright-report test-results",
     "ci": "pnpm format:check && pnpm lint && pnpm stylelint && pnpm check && pnpm test && pnpm build"
   },
   "dependencies": {

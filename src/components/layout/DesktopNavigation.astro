@@ -1,44 +1,37 @@
 ---
-import { mainNavigation } from '../../config/navigation';
+import { primaryNavigationSections } from '../../config/navigation';
+import Icon from '../primitives/Icon.astro';
 import MegaMenu from './MegaMenu.astro';
 
 interface Props {
   readonly currentPath: string;
 }
 
-const { currentPath } = Astro.props;
-const [aboutItem, ...directItems] = mainNavigation;
+const { currentPath } = Astro.props as Props;
 
-if (aboutItem === undefined) {
-  throw new Error('La navigation principale française est incomplète.');
-}
+const isActivePath = (href: string): boolean =>
+  currentPath === href || (href !== '/' && currentPath.startsWith(href));
 ---
 
 <nav class="desktop-navigation" aria-label="Navigation principale">
   <ul class="desktop-navigation__list">
-    <li class="desktop-navigation__item">
-      <button
-        class="desktop-navigation__trigger"
-        type="button"
-        aria-expanded="false"
-        aria-controls="mega-menu-about"
-        data-mega-trigger="about"
-      >
-        {aboutItem.label}
-        <svg aria-hidden="true" viewBox="0 0 12 8"><path d="m1 1 5 5 5-5"></path></svg>
-      </button>
-      <MegaMenu currentPath={currentPath} />
-    </li>
     {
-      directItems.map((item) => (
+      primaryNavigationSections.map((section) => (
         <li class="desktop-navigation__item">
-          <a
-            class="desktop-navigation__link"
-            href={item.href}
-            aria-current={currentPath.startsWith(item.href) ? 'page' : undefined}
+          <button
+            id={`mega-trigger-${section.id}`}
+            class="desktop-navigation__trigger"
+            type="button"
+            aria-expanded="false"
+            aria-controls={`mega-menu-${section.id}`}
+            data-mega-trigger={section.id}
+            data-active={isActivePath(section.href) ? 'true' : undefined}
           >
-            {item.label}
-          </a>
+            <span>{section.label}</span>
+            <Icon name="chevron-down" size={15} />
+          </button>
+
+          <MegaMenu section={section} currentPath={currentPath} />
         </li>
       ))
     }

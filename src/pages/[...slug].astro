@@ -1,38 +1,347 @@
 ---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+
+import type { RelatedContentItem } from '../components/editorial/RelatedContent.astro';
+import type { BreadcrumbItem } from '../components/layout/Breadcrumbs.astro';
 import Button from '../components/primitives/Button.astro';
 import Container from '../components/primitives/Container.astro';
+import {
+  aboutLandingCards,
+  aboutPrinciples,
+  getAboutPagePresentation,
+  getRelatedAboutItems,
+  type EditorialVariant,
+} from '../config/about-pages';
+import {
+  eventsLandingCards,
+  eventsPrinciples,
+  getEventArticleProfile,
+} from '../config/event-pages';
+import {
+  getChoirProfile,
+  getLiturgicalPagePresentation,
+  getRelatedChoirProfiles,
+  liturgicalLandingCards,
+  liturgicalPrinciples,
+} from '../config/liturgical-pages';
 import { placeholderPages, type PlaceholderPage } from '../config/placeholder-pages';
+import {
+  getSchoolPageProfile,
+  schoolInstitutions,
+  schoolLandingCards,
+  schoolPrinciples,
+} from '../config/school-pages';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ChoirProfileLayout from '../layouts/ChoirProfileLayout.astro';
+import EditorialLayout from '../layouts/EditorialLayout.astro';
+import EventArticleLayout from '../layouts/EventArticleLayout.astro';
+import EventsLandingLayout from '../layouts/EventsLandingLayout.astro';
+import LiturgicalLandingLayout from '../layouts/LiturgicalLandingLayout.astro';
+import SchoolLandingLayout from '../layouts/SchoolLandingLayout.astro';
+import SchoolPresentationLayout from '../layouts/SchoolPresentationLayout.astro';
+import SectionLandingLayout from '../layouts/SectionLandingLayout.astro';
 
-interface Props {
+interface PublishedPageProps {
+  readonly kind: 'published';
+  readonly entry: CollectionEntry<'pages'>;
+}
+
+interface PlaceholderPageProps {
+  readonly kind: 'placeholder';
   readonly page: PlaceholderPage;
 }
 
-export function getStaticPaths() {
-  return placeholderPages.map((page) => ({
-    params: { slug: page.pathname.replace(/^\//, '').replace(/\/$/, '') },
-    props: { page },
+type Props = PublishedPageProps | PlaceholderPageProps;
+
+export async function getStaticPaths() {
+  const normalizeRoutePathname = (value: string): string => {
+    const normalized = value.replace(/^\/+|\/+$/g, '');
+
+    return normalized.length === 0 ? '/' : `/${normalized}/`;
+  };
+
+  const publishedEntries = await getCollection('pages', ({ data }) => data.status === 'published');
+
+  const publishedPaths = new Set(
+    publishedEntries.map((entry) => normalizeRoutePathname(entry.data.slug)),
+  );
+
+  const publishedRoutes = publishedEntries.map((entry) => ({
+    params: {
+      slug: entry.data.slug.replace(/^\/+|\/+$/g, ''),
+    },
+    props: {
+      kind: 'published',
+      entry,
+    } satisfies PublishedPageProps,
   }));
+
+  const placeholderRoutes = placeholderPages
+    .filter((page) => !publishedPaths.has(normalizeRoutePathname(page.pathname)))
+    .map((page) => ({
+      params: {
+        slug: page.pathname.replace(/^\/+|\/+$/g, ''),
+      },
+      props: {
+        kind: 'placeholder',
+        page,
+      } satisfies PlaceholderPageProps,
+    }));
+
+  return [...publishedRoutes, ...placeholderRoutes];
 }
 
-const { page } = Astro.props;
+const normalizePagePathname = (value: string): string => {
+  const normalized = value.replace(/^\/+|\/+$/g, '');
+
+  return normalized.length === 0 ? '/' : `/${normalized}/`;
+};
+
+const props = Astro.props as Props;
+
+const renderedEntry = props.kind === 'published' ? await render(props.entry) : undefined;
+
+const Content = renderedEntry?.Content;
+
+const sectionDetails = {
+  'nous-connaitre': {
+    label: 'Nous connaître',
+    href: '/nous-connaitre/',
+  },
+  'activites-liturgiques': {
+    label: 'Activités liturgiques',
+    href: '/activites-liturgiques/',
+  },
+  evenements: {
+    label: 'Événements',
+    href: '/evenements/',
+  },
+  ecole: {
+    label: 'École des Chœurs Byzantins',
+    href: '/ecole/',
+  },
+  'nous-soutenir': {
+    label: 'Nous soutenir',
+    href: '/nous-soutenir/',
+  },
+  legal: {
+    label: 'Informations légales',
+    href: '/',
+  },
+} as const;
+
+const isAboutLanding = props.kind === 'published' && props.entry.data.slug === 'nous-connaitre';
+
+const isLiturgicalLanding =
+  props.kind === 'published' && props.entry.data.slug === 'activites-liturgiques';
+
+const isEventsLanding = props.kind === 'published' && props.entry.data.slug === 'evenements';
+
+const isSchoolLanding = props.kind === 'published' && props.entry.data.slug === 'ecole';
+
+const schoolPageProfile =
+  props.kind === 'published' ? getSchoolPageProfile(props.entry.data.slug) : undefined;
+
+const eventArticleProfile =
+  props.kind === 'published' ? getEventArticleProfile(props.entry.data.slug) : undefined;
+
+const choirProfile =
+  props.kind === 'published' ? getChoirProfile(props.entry.data.slug) : undefined;
+
+let editorialLayoutProps:
+  | {
+      readonly title: string;
+      readonly description?: string;
+      readonly eyebrow?: string;
+      readonly pathname: string;
+      readonly locale: CollectionEntry<'pages'>['data']['locale'];
+      readonly breadcrumbs: readonly BreadcrumbItem[];
+      readonly relatedItems: readonly RelatedContentItem[];
+      readonly noIndex: boolean;
+      readonly variant: EditorialVariant;
+      readonly imagePath?: string;
+      readonly imageAlt?: string;
+      readonly imageWidth?: number;
+      readonly imageHeight?: number;
+      readonly imagePosition?: string;
+    }
+  | undefined;
+
+if (
+  props.kind === 'published' &&
+  !isAboutLanding &&
+  !isLiturgicalLanding &&
+  !isEventsLanding &&
+  !isSchoolLanding &&
+  schoolPageProfile === undefined &&
+  eventArticleProfile === undefined &&
+  choirProfile === undefined
+) {
+  const section = sectionDetails[props.entry.data.section];
+  const aboutPresentation = getAboutPagePresentation(props.entry.data.slug);
+  const liturgicalPresentation = getLiturgicalPagePresentation(props.entry.data.slug);
+  const presentation = aboutPresentation ?? liturgicalPresentation;
+
+  editorialLayoutProps = {
+    title: props.entry.data.title,
+    pathname: normalizePagePathname(props.entry.data.slug),
+    locale: props.entry.data.locale,
+    breadcrumbs: [
+      { label: 'Accueil', href: '/' },
+      {
+        label: section.label,
+        href: section.href,
+      },
+      { label: props.entry.data.title },
+    ],
+    relatedItems:
+      aboutPresentation !== undefined
+        ? getRelatedAboutItems(props.entry.data.slug)
+        : (liturgicalPresentation?.relatedItems ?? []),
+    noIndex: props.entry.data.seo?.noIndex ?? false,
+    variant: presentation?.variant ?? 'default',
+    ...(props.entry.data.description === undefined
+      ? {}
+      : { description: props.entry.data.description }),
+    ...(props.entry.data.eyebrow === undefined ? {} : { eyebrow: props.entry.data.eyebrow }),
+    ...(presentation === undefined
+      ? {}
+      : {
+          imagePath: presentation.heroImagePath,
+          imageAlt: presentation.heroImageAlt,
+          imageWidth: presentation.heroImageWidth,
+          imageHeight: presentation.heroImageHeight,
+          imagePosition: presentation.heroImagePosition,
+        }),
+  };
+}
 ---
 
-<BaseLayout title={page.title} description={page.description} pathname={page.pathname} noIndex>
-  <article class="placeholder-page" aria-labelledby="placeholder-title">
-    <Container size="reading">
-      <p class="eyebrow">{page.sectionLabel}</p>
-      <h1 id="placeholder-title">{page.title}</h1>
-      <p>{page.description}</p>
-      <Button href="/" variant="secondary">Revenir à l’accueil</Button>
-    </Container>
-  </article>
-</BaseLayout>
+{
+  props.kind === 'published' && Content && isAboutLanding ? (
+    <SectionLandingLayout
+      title={props.entry.data.title}
+      description={
+        props.entry.data.description ??
+        'Découvrir l’histoire, la vision, la gouvernance et les engagements des Chœurs Byzantins.'
+      }
+      eyebrow={props.entry.data.eyebrow ?? 'Nous connaître'}
+      pathname={normalizePagePathname(props.entry.data.slug)}
+      locale={props.entry.data.locale}
+      imagePath="/images/basilica-hero.webp"
+      imageAlt="Architecture intérieure de la Basilique cathédrale Saint-Denis"
+      imageWidth={2200}
+      imageHeight={1650}
+      imagePosition="center 38%"
+      cards={aboutLandingCards}
+      principles={aboutPrinciples}
+    >
+      <Content />
+    </SectionLandingLayout>
+  ) : props.kind === 'published' && Content && isLiturgicalLanding ? (
+    <LiturgicalLandingLayout
+      title={props.entry.data.title}
+      description={
+        props.entry.data.description ??
+        'Découvrir les chorales, leurs traditions et la vie liturgique des Chœurs Byzantins.'
+      }
+      eyebrow={props.entry.data.eyebrow ?? 'Chorales · Liturgie · Transmission'}
+      pathname={normalizePagePathname(props.entry.data.slug)}
+      locale={props.entry.data.locale}
+      cards={liturgicalLandingCards}
+      principles={liturgicalPrinciples}
+    >
+      <Content />
+    </LiturgicalLandingLayout>
+  ) : props.kind === 'published' && Content && isEventsLanding ? (
+    <EventsLandingLayout
+      title={props.entry.data.title}
+      description={
+        props.entry.data.description ??
+        'Concerts, festivals, résidences artistiques, conférences et rencontres.'
+      }
+      eyebrow={props.entry.data.eyebrow ?? 'Concerts · Festivals · Rencontres'}
+      pathname={normalizePagePathname(props.entry.data.slug)}
+      locale={props.entry.data.locale}
+      cards={eventsLandingCards}
+      principles={eventsPrinciples}
+    >
+      <Content />
+    </EventsLandingLayout>
+  ) : props.kind === 'published' && Content && isSchoolLanding ? (
+    <SchoolLandingLayout
+      title={props.entry.data.title}
+      description={
+        props.entry.data.description ??
+        'Une école francophone consacrée à la connaissance, à la pratique et à la transmission du chant byzantin.'
+      }
+      eyebrow={props.entry.data.eyebrow ?? 'La voix des origines · Formation francophone'}
+      pathname={normalizePagePathname(props.entry.data.slug)}
+      locale={props.entry.data.locale}
+      cards={schoolLandingCards}
+      principles={schoolPrinciples}
+      institutions={schoolInstitutions}
+    >
+      <Content />
+    </SchoolLandingLayout>
+  ) : props.kind === 'published' && Content && schoolPageProfile ? (
+    <SchoolPresentationLayout
+      profile={schoolPageProfile}
+      pathname={normalizePagePathname(props.entry.data.slug)}
+      locale={props.entry.data.locale}
+      noIndex={props.entry.data.seo?.noIndex ?? false}
+    >
+      <Content />
+    </SchoolPresentationLayout>
+  ) : props.kind === 'published' && Content && eventArticleProfile ? (
+    <EventArticleLayout
+      profile={eventArticleProfile}
+      pathname={normalizePagePathname(props.entry.data.slug)}
+      locale={props.entry.data.locale}
+      noIndex={props.entry.data.seo?.noIndex ?? false}
+    >
+      <Content />
+    </EventArticleLayout>
+  ) : props.kind === 'published' && Content && choirProfile ? (
+    <ChoirProfileLayout
+      profile={choirProfile}
+      pathname={normalizePagePathname(props.entry.data.slug)}
+      locale={props.entry.data.locale}
+      noIndex={props.entry.data.seo?.noIndex ?? false}
+      relatedProfiles={getRelatedChoirProfiles(choirProfile.slug)}
+    >
+      <Content />
+    </ChoirProfileLayout>
+  ) : props.kind === 'published' && Content && editorialLayoutProps ? (
+    <EditorialLayout {...editorialLayoutProps}>
+      <Content />
+    </EditorialLayout>
+  ) : props.kind === 'placeholder' ? (
+    <BaseLayout
+      title={props.page.title}
+      description={props.page.description}
+      pathname={props.page.pathname}
+      noIndex
+    >
+      <article class="placeholder-page" aria-labelledby="placeholder-title">
+        <Container size="reading">
+          <p class="eyebrow">{props.page.sectionLabel}</p>
+          <h1 id="placeholder-title">{props.page.title}</h1>
+          <p>{props.page.description}</p>
+
+          <Button href="/" variant="secondary">
+            Revenir à l’accueil
+          </Button>
+        </Container>
+      </article>
+    </BaseLayout>
+  ) : null
+}
 
 <style>
   .placeholder-page {
-    min-height: 60vh;
     display: grid;
+    min-height: 60vh;
     align-items: center;
     padding-block: var(--space-7);
   }

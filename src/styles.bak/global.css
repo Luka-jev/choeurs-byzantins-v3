@@ -1,0 +1,123 @@
+@layer reset, base, components, utilities;
+
+@import url('./tokens.css');
+@import url('./reset.css');
+@import url('./typography.css');
+@import url('./shell.css');
+@import url('./utilities.css');
+@import url('./print.css');
+
+@layer base {
+  html {
+    background: var(--color-ivory-100);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100vh;
+    overflow-x: clip;
+    background: var(--color-ivory-100);
+  }
+
+  body.is-menu-open {
+    overflow: hidden;
+  }
+
+  main {
+    min-height: 55vh;
+  }
+
+  section[id] {
+    scroll-margin-top: 8rem;
+  }
+
+  img,
+  picture {
+    display: block;
+    max-width: 100%;
+  }
+
+  address {
+    font-style: normal;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  a {
+    color: inherit;
+    text-decoration-color: currentcolor;
+    text-decoration-thickness: 0.08em;
+    text-underline-offset: 0.18em;
+  }
+
+  :focus-visible {
+    border-radius: 0.125rem;
+    outline: 0.1875rem solid var(--color-focus);
+    outline-offset: 0.1875rem;
+  }
+
+  ::selection {
+    background: var(--color-gold-300);
+    color: var(--color-midnight-950);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer components {
+  .helloasso-action {
+    width: fit-content;
+    min-height: 3.2rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-block: 0.8rem 1.4rem;
+    padding: 0.85rem 1.15rem;
+    border: 1px solid var(--color-midnight-950);
+    background: var(--color-midnight-950);
+    color: var(--color-white);
+    font-size: 0.84rem;
+    font-weight: 760;
+    text-decoration: none;
+  }
+
+  .helloasso-action--secondary {
+    background: transparent;
+    color: var(--color-midnight-950);
+  }
+
+  /*
+   * Demande éditoriale : les paragraphes de contenu sont justifiés sur
+   * ordinateur comme sur mobile. Les petits labels, légendes, titres,
+   * boutons et éléments de navigation restent alignés normalement afin de
+   * conserver leur lisibilité.
+   */
+  main
+    p:not(.eyebrow):not(.home-entrance p):not(.home-manifesto__caption):not(
+      .home-tradition__action
+    ),
+  main .editorial-prose li {
+    overflow-wrap: anywhere;
+    text-align: justify;
+    text-align-last: left;
+    text-justify: inter-word;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+  }
+
+  @media (max-width: 47.99rem) {
+    .helloasso-action {
+      width: 100%;
+      text-align: center;
+    }
+  }
+}

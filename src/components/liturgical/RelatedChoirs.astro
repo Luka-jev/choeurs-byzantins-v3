@@ -1,0 +1,48 @@
+---
+import type { ChoirProfile } from '../../config/liturgical-pages';
+import Icon from '../primitives/Icon.astro';
+
+interface Props {
+  readonly profiles: readonly ChoirProfile[];
+}
+
+const { profiles } = Astro.props as Props;
+---
+
+<div class="related-choirs">
+  <header class="related-choirs__heading">
+    <p class="eyebrow">Poursuivre la découverte</p>
+    <h2>Les autres traditions</h2>
+  </header>
+
+  <div class="related-choirs__grid">
+    {
+      profiles.map((profile) => (
+        <a
+          class:list={['related-choir', `related-choir--${profile.tone}`]}
+          href={`/${profile.slug}/`}
+        >
+          <div class="related-choir__media" aria-hidden="true">
+            <img
+              src={profile.imagePath}
+              alt=""
+              width={profile.imageWidth}
+              height={profile.imageHeight}
+              loading="lazy"
+              decoding="async"
+              style={`object-position: ${profile.imagePosition}`}
+            />
+          </div>
+          <div class="related-choir__veil" aria-hidden="true" />
+
+          <span>
+            <small>{profile.tradition}</small>
+            <strong>{profile.title}</strong>
+          </span>
+
+          <Icon name="arrow-right" size={19} />
+        </a>
+      ))
+    }
+  </div>
+</div>

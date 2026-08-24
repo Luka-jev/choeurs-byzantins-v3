@@ -1,103 +1,82 @@
-import { DEFAULT_LOCALE, isEnabledLocale, type Locale } from '../config/locales';
+import type { Locale } from '../config/locales';
 
 export const frenchRoutes = {
   home: '/',
+
   aboutIndex: '/nous-connaitre/',
   aboutHistory: '/nous-connaitre/notre-histoire/',
   aboutFounderSpeech: '/nous-connaitre/discours-fondateur/',
   aboutVision: '/nous-connaitre/vision-missions/',
   aboutOrganization: '/nous-connaitre/organisation/',
+  aboutUnesco: '/nous-connaitre/unesco/',
+  aboutPartners: '/nous-connaitre/nos-partenaires/',
+  aboutAccounts: '/nous-connaitre/comptes-rapports/',
+  aboutPress: '/nous-connaitre/ils-parlent-de-nous/',
+  aboutContactPro: '/nous-connaitre/contact-pro/',
+  aboutResearch: '/nous-connaitre/recherche/',
+  aboutPublications: '/nous-connaitre/publications/',
   aboutByzantineChant: '/nous-connaitre/le-chant-byzantin/',
-  aboutAccounts: '/nous-connaitre/nos-comptes/',
-  academyIndex: '/academie/',
-  academyProject: '/academie/projet-academique/',
-  academyTraditions: '/academie/cinq-traditions/',
-  academyProgression: '/academie/parcours-progression/',
-  academyTeachers: '/academie/enseignants-chefs-de-choeur/',
-  academyJoin: '/academie/rejoindre/',
-  trainingIndex: '/formations/',
-  trainingDiscover: '/formations/decouvrir/',
-  trainingBeginner: '/formations/debutant/',
-  trainingIntermediate: '/formations/intermediaire/',
-  trainingAdvanced: '/formations/avance/',
-  trainingWorkshops: '/formations/ateliers-masterclasses/',
-  trainingChoirLeaders: '/formations/chefs-de-choeur/',
-  trainingCalendar: '/formations/calendrier-inscriptions/',
+
   liturgicalIndex: '/activites-liturgiques/',
-  liturgicalSaintJean: '/activites-liturgiques/saint-jean-koukouzele/',
-  liturgicalBulgarian: '/activites-liturgiques/chorale-bulgare/',
-  liturgicalGreek: '/activites-liturgiques/chorale-grecque/',
-  liturgicalAntiochian: '/activites-liturgiques/chorale-antiochienne/',
-  liturgicalRomanian: '/activites-liturgiques/chorale-roumaine/',
-  liturgicalSerbian: '/activites-liturgiques/chorale-serbe/',
+  liturgicalPatron: '/activites-liturgiques/saint-jean-koukouzele/',
+  liturgicalGreekChoir: '/activites-liturgiques/chorale-grecque/',
+  liturgicalBulgarianChoir: '/activites-liturgiques/chorale-bulgare/',
+  liturgicalAntiochianChoir: '/activites-liturgiques/chorale-antiochienne/',
+  liturgicalRomanianChoir: '/activites-liturgiques/chorale-roumaine/',
+  liturgicalSerbianChoir: '/activites-liturgiques/chorale-serbe/',
+  liturgicalJoin: '/activites-liturgiques/rejoindre-une-chorale/',
+
   eventsIndex: '/evenements/',
-  eventsConcerts: '/evenements/les-concerts/',
-  eventsAgenda: '/evenements/agenda/',
-  eventsArchives: '/evenements/archives/',
-  eventsPropose: '/evenements/proposer-un-concert/',
-  researchIndex: '/recherche-publications/',
-  researchAxes: '/recherche-publications/axes-de-recherche/',
-  researchArchives: '/recherche-publications/archives/',
-  researchScores: '/recherche-publications/partitions-manuscrits/',
-  researchPublications: '/recherche-publications/publications/',
-  researchResources: '/recherche-publications/ressources-pedagogiques/',
-  researchConferences: '/recherche-publications/conferences-colloques/',
-  researchMedia: '/recherche-publications/mediatheque/',
-  partnersIndex: '/partenaires/',
-  partnersAcademic: '/partenaires/universitaires/',
-  partnersCultural: '/partenaires/culturels/',
-  partnersInstitutions: '/partenaires/institutions/',
-  partnersParishes: '/partenaires/paroisses-communautes/',
-  partnersPatrons: '/partenaires/mecenes/',
-  partnersBecome: '/partenaires/devenir-partenaire/',
-  supportIndex: '/soutenir/',
-  supportDonate: '/soutenir/faire-un-don/',
-  supportJoin: '/soutenir/adherer/',
-  supportPatron: '/soutenir/devenir-mecene/',
-  supportVolunteer: '/soutenir/devenir-benevole/',
-  supportConcert: '/soutenir/soutenir-un-concert/',
-  supportAcademy: '/soutenir/soutenir-academie/',
-  supportUse: '/soutenir/utilisation-des-dons/',
-  pressIndex: '/presse-contact/',
-  pressSpace: '/presse-contact/espace-presse/',
-  pressReleases: '/presse-contact/communiques/',
-  pressDossier: '/presse-contact/dossier-de-presse/',
-  pressPhotos: '/presse-contact/photographies-officielles/',
-  pressMediaKit: '/presse-contact/kit-media/',
-  pressInterview: '/presse-contact/interview/',
-  pressProgrammeConcert: '/presse-contact/programmer-un-concert/',
-  pressProfessionalContact: '/presse-contact/contact-professionnel/',
+  eventsConcerts: '/evenements/concerts/',
+  eventsFestivals: '/evenements/festivals-byzantins/',
+  eventsResidencies: '/evenements/residences-artistiques/',
+  eventsConferences: '/evenements/conferences-rencontres/',
+
+  schoolIndex: '/ecole/',
+  schoolPresentation: '/ecole/presentation/',
+  schoolTrainingPath: '/ecole/parcours-de-formation/',
+  schoolCommonCore: '/ecole/socle-commun/',
+  schoolSpecializations: '/ecole/specialisations/',
+  schoolCycles: '/ecole/cycles-pedagogiques/',
+  schoolCertifications: '/ecole/certifications/',
+  schoolMasterclasses: '/ecole/stages-masterclasses/',
+  schoolYouth: '/ecole/pole-jeunesse/',
+  schoolTestimonials: '/ecole/temoignages/',
+
+  supportIndex: '/nous-soutenir/',
+  supportDonate: '/nous-soutenir/faire-un-don/',
+  supportPatron: '/nous-soutenir/devenir-mecene/',
+  supportPartner: '/nous-soutenir/devenir-partenaire/',
+  supportJoin: '/nous-soutenir/adherer/',
+  supportVolunteer: '/nous-soutenir/devenir-benevole/',
+
   legalNotices: '/mentions-legales/',
   privacy: '/confidentialite/',
   cookies: '/cookies/',
   accessibility: '/accessibilite/',
   credits: '/credits/',
+
+  /*
+   * Alias temporaires conservés pour ne pas casser brutalement le code qui
+   * utilisait l’ancienne arborescence. Les URL produites sont déjà les nouvelles.
+   */
+  academyIndex: '/ecole/',
+  trainingIndex: '/ecole/parcours-de-formation/',
+  partnersIndex: '/nous-connaitre/nos-partenaires/',
+  pressIndex: '/nous-connaitre/ils-parlent-de-nous/',
+  researchIndex: '/nous-connaitre/le-chant-byzantin/',
 } as const;
 
 export type RouteKey = keyof typeof frenchRoutes;
-export type RouteTable = Readonly<Record<RouteKey, string>>;
 
-export const routesByLocale: Partial<Record<Locale, RouteTable>> = {
+const routesByLocale: Partial<Record<Locale, Readonly<Record<RouteKey, string>>>> = {
   fr: frenchRoutes,
 };
 
-function prefixPathForLocale(pathname: string, locale: Locale): string {
-  if (locale === DEFAULT_LOCALE) {
-    return pathname;
-  }
-
-  return pathname === '/' ? `/${locale}/` : `/${locale}${pathname}`;
+export function getRoutePath(locale: Locale, route: RouteKey): string | null {
+  return routesByLocale[locale]?.[route] ?? null;
 }
 
 export function hasRouteTranslation(locale: Locale, route: RouteKey): boolean {
-  return routesByLocale[locale]?.[route] !== undefined;
-}
-
-export function getRoutePath(locale: Locale, route: RouteKey): string | null {
-  if (!isEnabledLocale(locale)) {
-    return null;
-  }
-
-  const pathname = routesByLocale[locale]?.[route];
-  return pathname === undefined ? null : prefixPathForLocale(pathname, locale);
+  return getRoutePath(locale, route) !== null;
 }
