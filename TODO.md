@@ -1,6 +1,6 @@
 # 📋 Tâches restantes - Chœurs Byzantins (v3)
 
-*Fichier de suivi généré suite à nos conversations pour ne rien oublier lors des prochaines sessions. Ce fichier fait office de "mémoire" (il n'y a pas de Git).*
+*Fichier de suivi généré suite à nos conversations pour ne rien oublier lors des prochaines sessions. Ce fichier fait office de "mémoire".*
 
 ## ✅ Ce qui a été fait
 
@@ -25,10 +25,15 @@
 - [x] **Faire un don (`/nous-soutenir/faire-un-don`)** : Concept de l'impact et cadre fiscal.
 - [x] **Partenaires (`/nous-connaitre/nos-partenaires`)** : Liste classée par ordre alphabétique.
 
+### 5. Hébergement & Dépôt
+- [x] Initialisation du dépôt Git local et premier commit de préparation.
+- [x] Connexion et envoi du code sur le dépôt distant : `https://github.com/Luka-jev/choeurs-byzantins-v3.git`.
+- [x] Déploiement automatisé (CI/CD) mis en place sur Vercel à partir du dépôt GitHub.
+
 ## ⏳ Ce qu'il reste à faire / Repoussé
 
 ### 1. Intégration des retours de l'équipe (À FAIRE)
-- [ ] **Événements (Agenda)** : Ajouter le "Forum des associations" (samedi 6 septembre) et la "Fête de l'association" (samedi 3 octobre). Attente de la date du prochain concert.
+- [x] **Événements (Agenda)** : Ajout du "Forum des associations" (samedi 6 septembre) et de la "Fête de l'association" (samedi 3 octobre). Attente de la date du prochain concert.
 - [ ] **HelloAsso (Dons & Adhésions)** : En octobre, lorsque l'association "Amis des chœurs Byzantins" aura son HelloAsso, il faudra mettre à jour la page des dons pour intégrer le lien.
 - [ ] **Configuration du Menu** : Dans `src/config/site-sections.ts`, passer le statut de la page "Devenir mécène" de `placeholder` à `published`.
 
