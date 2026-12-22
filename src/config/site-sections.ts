@@ -175,7 +175,7 @@ export const siteSections = [
         label: 'Rejoindre une chorale',
         href: frenchRoutes.liturgicalJoin,
         description: 'Pratiquer, apprendre et transmettre avec une chorale.',
-        status: 'placeholder',
+        status: 'published',
       },
     ],
   },

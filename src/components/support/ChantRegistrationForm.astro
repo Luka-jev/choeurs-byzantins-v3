@@ -1,0 +1,1245 @@
+---
+const formEndpoint = '/api/inscription/';
+const maxFiles = 5;
+const maxFileSizeMb = 10;
+const maxFileSizeBytes = maxFileSizeMb * 1024 * 1024;
+const recommendedTotalMb = 4;
+const recommendedTotalBytes = recommendedTotalMb * 1024 * 1024;
+---
+
+<section
+  class="registration-section"
+  aria-labelledby="registration-form-title"
+  data-registration-form-root
+>
+  <form
+    class="registration-form"
+    action={formEndpoint}
+    method="POST"
+    enctype="multipart/form-data"
+    novalidate
+    data-registration-form
+    data-max-files={maxFiles}
+    data-max-file-bytes={maxFileSizeBytes}
+    data-recommended-total-bytes={recommendedTotalBytes}
+  >
+    <input
+      type="text"
+      name="_honey"
+      class="registration-form__honeypot"
+      tabindex="-1"
+      autocomplete="off"
+      aria-hidden="true"
+    />
+
+    <header class="registration-form__header">
+      <p class="eyebrow">Formulaire d’inscription</p>
+      <h2 id="registration-form-title">Initiation au chant byzantin — formulaire d’inscription</h2>
+      <p class="registration-form__intro">
+        Ce formulaire est utilisé pour regrouper des informations essentielles sur les élèves, et
+        aide l’enseignant à gérer leurs dossiers de manière efficace et organisée.
+      </p>
+      <p class="registration-form__required-note">
+        <span class="registration-form__asterisk" aria-hidden="true">*</span> Indique une question obligatoire
+      </p>
+    </header>
+
+    <div class="registration-form__alert" role="alert" aria-live="polite" hidden data-form-alert>
+    </div>
+
+    <div class="registration-form__step" data-form-step="1">
+      <div class="registration-form__grid">
+        <div class="registration-field">
+          <label class="registration-field__label" for="reg-nom">
+            NOM <span class="registration-form__asterisk" aria-hidden="true">*</span>
+          </label>
+          <input
+            id="reg-nom"
+            name="NOM"
+            type="text"
+            class="registration-field__input"
+            autocomplete="family-name"
+            placeholder="Votre réponse"
+            required
+          />
+          <p class="registration-field__error" data-error-for="reg-nom" hidden></p>
+        </div>
+
+        <div class="registration-field">
+          <label class="registration-field__label" for="reg-prenom">
+            Prénom <span class="registration-form__asterisk" aria-hidden="true">*</span>
+          </label>
+          <input
+            id="reg-prenom"
+            name="Prénom"
+            type="text"
+            class="registration-field__input"
+            autocomplete="given-name"
+            placeholder="Votre réponse"
+            required
+          />
+          <p class="registration-field__error" data-error-for="reg-prenom" hidden></p>
+        </div>
+      </div>
+
+      <fieldset class="registration-field registration-field--group">
+        <legend class="registration-field__label">
+          Sexe <span class="registration-form__asterisk" aria-hidden="true">*</span>
+        </legend>
+        <div class="registration-options">
+          <label class="registration-option">
+            <input type="radio" name="Sexe" value="Masculin" required />
+            <span>Masculin</span>
+          </label>
+          <label class="registration-option">
+            <input type="radio" name="Sexe" value="Féminin" required />
+            <span>Féminin</span>
+          </label>
+        </div>
+        <p class="registration-field__error" data-error-for="Sexe" hidden></p>
+      </fieldset>
+
+      <div class="registration-form__grid">
+        <div class="registration-field">
+          <label class="registration-field__label" for="reg-naissance">
+            Date de naissance
+            <span class="registration-form__asterisk" aria-hidden="true">*</span>
+          </label>
+          <input
+            id="reg-naissance"
+            name="Date de naissance"
+            type="date"
+            class="registration-field__input"
+            autocomplete="bday"
+            required
+          />
+          <p class="registration-field__error" data-error-for="reg-naissance" hidden></p>
+        </div>
+
+        <div class="registration-field">
+          <label class="registration-field__label" for="reg-telephone">
+            Numéro de téléphone
+            <span class="registration-form__asterisk" aria-hidden="true">*</span>
+          </label>
+          <input
+            id="reg-telephone"
+            name="Téléphone"
+            type="tel"
+            class="registration-field__input"
+            autocomplete="tel"
+            placeholder="Votre réponse"
+            required
+          />
+          <p class="registration-field__error" data-error-for="reg-telephone" hidden></p>
+        </div>
+      </div>
+
+      <div class="registration-field">
+        <label class="registration-field__label" for="reg-adresse">
+          Adresse (Code postal &amp; nom de rue)
+          <span class="registration-form__asterisk" aria-hidden="true">*</span>
+        </label>
+        <input
+          id="reg-adresse"
+          name="Adresse"
+          type="text"
+          class="registration-field__input"
+          autocomplete="street-address"
+          placeholder="Votre réponse"
+          required
+        />
+        <p class="registration-field__error" data-error-for="reg-adresse" hidden></p>
+      </div>
+
+      <div class="registration-field">
+        <label class="registration-field__label" for="reg-email">
+          Adresse e-mail <span class="registration-form__asterisk" aria-hidden="true">*</span>
+        </label>
+        <input
+          id="reg-email"
+          name="email"
+          type="email"
+          class="registration-field__input"
+          autocomplete="email"
+          placeholder="Votre réponse"
+          required
+        />
+        <p class="registration-field__error" data-error-for="reg-email" hidden></p>
+      </div>
+
+      <div class="registration-field">
+        <label class="registration-field__label" for="reg-paroisse">
+          Nom et lieu de votre paroisse
+          <span class="registration-form__asterisk" aria-hidden="true">*</span>
+        </label>
+        <input
+          id="reg-paroisse"
+          name="Paroisse"
+          type="text"
+          class="registration-field__input"
+          placeholder="Votre réponse"
+          required
+        />
+        <p class="registration-field__error" data-error-for="reg-paroisse" hidden></p>
+      </div>
+
+      <fieldset class="registration-field registration-field--conditions">
+        <legend class="registration-field__label">
+          Conditions d’inscription
+          <span class="registration-form__asterisk" aria-hidden="true">*</span>
+        </legend>
+        <div class="registration-conditions__text">
+          <p>
+            La première séance d’essai a lieu le 9&nbsp;janvier&nbsp;2027 à 9h30 sans condition
+            d’engagement.
+          </p>
+          <p>L’horaire reste à confirmer.</p>
+          <p>
+            Le tarif d’inscription devra être acquitté partiellement ou totalement via la plateforme
+            qui sera communiquée aux adhérents.
+          </p>
+        </div>
+        <label class="registration-option registration-option--checkbox">
+          <input
+            type="checkbox"
+            id="reg-conditions"
+            name="Conditions d'inscription"
+            value="Confirmé"
+            required
+          />
+          <span>Je confirme avoir pris connaissance des conditions d’inscription</span>
+        </label>
+        <p class="registration-field__error" data-error-for="reg-conditions" hidden></p>
+      </fieldset>
+
+      <fieldset class="registration-field registration-field--group">
+        <legend class="registration-field__label">
+          Choisissez votre tarif d’inscription correspondant
+          <span class="registration-form__asterisk" aria-hidden="true">*</span>
+        </legend>
+        <div class="registration-options">
+          <label class="registration-option">
+            <input type="radio" name="Tarif" value="Adulte - 320 €" required data-tariff-input />
+            <span>Adulte - 320&nbsp;€</span>
+          </label>
+          <label class="registration-option">
+            <input
+              type="radio"
+              name="Tarif"
+              value="Étudiant / 18 ans ou moins - 220 € (Preuve requise)"
+              required
+              data-tariff-input
+              data-requires-proof="true"
+            />
+            <span>Étudiant / 18&nbsp;ans ou moins - 220&nbsp;€ (Preuve requise)</span>
+          </label>
+        </div>
+        <p class="registration-field__error" data-error-for="Tarif" hidden></p>
+      </fieldset>
+    </div>
+
+    <div class="registration-form__step" data-form-step="2" hidden>
+      <div class="registration-section-banner">
+        <h3>Certificat d’inscription ou pièce d’identité</h3>
+        <p>Veuillez télécharger votre certificat d’inscription</p>
+      </div>
+
+      <div class="registration-field">
+        <label class="registration-field__label" for="reg-justificatif">
+          Justificatif requis
+          <span class="registration-form__asterisk" aria-hidden="true">*</span>
+        </label>
+        <p class="registration-field__hint">
+          Importez jusqu’à {maxFiles}&nbsp;fichiers compatibles. {maxFileSizeMb}&nbsp;Mo max. par
+          fichier.
+        </p>
+
+        <div class="registration-upload">
+          <input
+            id="reg-justificatif"
+            name="attachment"
+            type="file"
+            class="registration-upload__input"
+            multiple
+            accept=".pdf,.jpg,.jpeg,.png,.webp,.doc,.docx"
+            data-file-input
+          />
+          <label for="reg-justificatif" class="registration-upload__trigger">
+            <span aria-hidden="true">↑</span>
+            <span>Ajouter un fichier</span>
+          </label>
+          <span class="registration-upload__count" data-file-count>Aucun fichier sélectionné</span>
+        </div>
+
+        <ul class="registration-upload__list" data-file-list hidden></ul>
+        <p class="registration-field__warning" data-file-warning hidden></p>
+        <p class="registration-field__error" data-error-for="reg-justificatif" hidden></p>
+      </div>
+    </div>
+
+    <footer class="registration-form__footer">
+      <div class="registration-form__actions">
+        <button
+          type="button"
+          class="registration-btn registration-btn--secondary"
+          data-prev-step
+          hidden
+        >
+          Retour
+        </button>
+
+        <button type="button" class="registration-btn registration-btn--primary" data-next-step>
+          Suivant
+        </button>
+
+        <button
+          type="submit"
+          class="registration-btn registration-btn--primary"
+          data-submit-button
+          hidden
+        >
+          Envoyer
+        </button>
+      </div>
+
+      <div class="registration-form__progress" aria-live="polite">
+        <div class="registration-progress-bar" aria-hidden="true">
+          <span class="registration-progress-bar__fill" data-progress-fill></span>
+        </div>
+        <span class="registration-form__progress-label" data-progress-label>Page 1 sur 2</span>
+      </div>
+
+      <button type="button" class="registration-form__reset" data-reset-form>
+        Effacer le formulaire
+      </button>
+    </footer>
+  </form>
+</section>
+
+<script>
+  const forms = document.querySelectorAll<HTMLFormElement>('[data-registration-form]');
+
+  function formatFileSize(bytes: number): string {
+    if (bytes < 1024) {
+      return `${bytes} o`;
+    }
+
+    if (bytes < 1024 * 1024) {
+      return `${(bytes / 1024).toFixed(0)} Ko`;
+    }
+
+    return `${(bytes / (1024 * 1024)).toFixed(2).replace('.', ',')} Mo`;
+  }
+
+  for (const form of forms) {
+    const stepOne = form.querySelector<HTMLElement>('[data-form-step="1"]');
+    const stepTwo = form.querySelector<HTMLElement>('[data-form-step="2"]');
+    const prevButton = form.querySelector<HTMLButtonElement>('[data-prev-step]');
+    const nextButton = form.querySelector<HTMLButtonElement>('[data-next-step]');
+    const submitButton = form.querySelector<HTMLButtonElement>('[data-submit-button]');
+    const resetButton = form.querySelector<HTMLButtonElement>('[data-reset-form]');
+    const progressFill = form.querySelector<HTMLElement>('[data-progress-fill]');
+    const progressLabel = form.querySelector<HTMLElement>('[data-progress-label]');
+    const alertBox = form.querySelector<HTMLElement>('[data-form-alert]');
+    const fileInput = form.querySelector<HTMLInputElement>('[data-file-input]');
+    const fileCount = form.querySelector<HTMLElement>('[data-file-count]');
+    const fileList = form.querySelector<HTMLUListElement>('[data-file-list]');
+    const fileWarning = form.querySelector<HTMLElement>('[data-file-warning]');
+    const tariffInputs = form.querySelectorAll<HTMLInputElement>('[data-tariff-input]');
+
+    if (
+      !stepOne ||
+      !stepTwo ||
+      !prevButton ||
+      !nextButton ||
+      !submitButton ||
+      !resetButton ||
+      !progressFill ||
+      !progressLabel ||
+      !alertBox ||
+      !fileInput ||
+      !fileCount ||
+      !fileList ||
+      !fileWarning
+    ) {
+      continue;
+    }
+
+    const maxFiles = Number(form.dataset.maxFiles ?? '5');
+    const maxFileBytes = Number(form.dataset.maxFileBytes ?? String(10 * 1024 * 1024));
+    const recommendedTotalBytes = Number(
+      form.dataset.recommendedTotalBytes ?? String(5 * 1024 * 1024),
+    );
+
+    let currentStep: 1 | 2 = 1;
+    let selectedFiles: File[] = [];
+
+    const setAlert = (message: string | null, tone: 'error' | 'success' = 'error') => {
+      if (!message) {
+        alertBox.textContent = '';
+        alertBox.hidden = true;
+        alertBox.removeAttribute('data-tone');
+        return;
+      }
+
+      alertBox.dataset.tone = tone;
+      alertBox.textContent = message;
+      alertBox.hidden = false;
+    };
+
+    const setFieldError = (key: string, message: string | null) => {
+      const errorEl = form.querySelector<HTMLElement>(`[data-error-for="${key}"]`);
+      if (errorEl) {
+        errorEl.textContent = message ?? '';
+        errorEl.hidden = message === null;
+      }
+
+      const byId = form.querySelector<HTMLInputElement>(`#${CSS.escape(key)}`);
+      if (byId) {
+        byId.setAttribute('aria-invalid', message ? 'true' : 'false');
+        return;
+      }
+
+      const groupInputs = form.querySelectorAll<HTMLInputElement>(
+        `input[name="${CSS.escape(key)}"]`,
+      );
+      for (const input of groupInputs) {
+        input.setAttribute('aria-invalid', message ? 'true' : 'false');
+      }
+    };
+
+    const clearAllErrors = () => {
+      setAlert(null);
+      const errors = form.querySelectorAll<HTMLElement>('[data-error-for]');
+      for (const errorEl of errors) {
+        errorEl.textContent = '';
+        errorEl.hidden = true;
+      }
+
+      const invalidInputs = form.querySelectorAll<HTMLElement>('[aria-invalid="true"]');
+      for (const input of invalidInputs) {
+        input.setAttribute('aria-invalid', 'false');
+      }
+    };
+
+    const requiresProofStep = (): boolean => {
+      const checked = form.querySelector<HTMLInputElement>('[data-tariff-input]:checked');
+      return checked?.dataset.requiresProof === 'true';
+    };
+
+    const syncControls = () => {
+      const needsProof = requiresProofStep();
+
+      stepOne.hidden = currentStep !== 1;
+      stepTwo.hidden = currentStep !== 2;
+
+      if (currentStep === 1) {
+        prevButton.hidden = true;
+        if (needsProof) {
+          nextButton.hidden = false;
+          submitButton.hidden = true;
+          progressFill.style.width = '50%';
+          progressLabel.textContent = 'Page 1 sur 2';
+        } else {
+          const hasTariff =
+            form.querySelector<HTMLInputElement>('[data-tariff-input]:checked') !== null;
+          nextButton.hidden = hasTariff;
+          submitButton.hidden = !hasTariff;
+          progressFill.style.width = hasTariff ? '100%' : '50%';
+          progressLabel.textContent = hasTariff ? 'Page 1 sur 1' : 'Page 1 sur 2';
+        }
+      } else {
+        prevButton.hidden = false;
+        nextButton.hidden = true;
+        submitButton.hidden = false;
+        progressFill.style.width = '100%';
+        progressLabel.textContent = 'Page 2 sur 2';
+      }
+
+      fileInput.required = currentStep === 2 && needsProof;
+    };
+
+    const syncInputFiles = () => {
+      const transfer = new DataTransfer();
+      for (const file of selectedFiles) {
+        transfer.items.add(file);
+      }
+
+      fileInput.files = transfer.files;
+    };
+
+    const renderFileList = () => {
+      fileList.replaceChildren();
+
+      if (selectedFiles.length === 0) {
+        fileList.hidden = true;
+        fileCount.textContent = 'Aucun fichier sélectionné';
+        fileWarning.hidden = true;
+        fileWarning.textContent = '';
+        return;
+      }
+
+      fileCount.textContent =
+        selectedFiles.length === 1
+          ? '1 fichier sélectionné'
+          : `${selectedFiles.length} fichiers sélectionnés`;
+      fileList.hidden = false;
+
+      let totalSize = 0;
+
+      selectedFiles.forEach((file, index) => {
+        totalSize += file.size;
+
+        const item = document.createElement('li');
+        item.className = 'registration-upload__item';
+
+        const info = document.createElement('span');
+        info.className = 'registration-upload__file-info';
+        info.textContent = `${file.name} (${formatFileSize(file.size)})`;
+
+        const removeBtn = document.createElement('button');
+        removeBtn.type = 'button';
+        removeBtn.className = 'registration-upload__remove';
+        removeBtn.setAttribute('aria-label', `Retirer ${file.name}`);
+        removeBtn.textContent = 'Retirer';
+        removeBtn.addEventListener('click', () => {
+          selectedFiles = selectedFiles.filter((_, fileIndex) => fileIndex !== index);
+          syncInputFiles();
+          renderFileList();
+        });
+
+        item.append(info, removeBtn);
+        fileList.append(item);
+      });
+
+      if (totalSize > recommendedTotalBytes) {
+        fileWarning.textContent = `Volume total élevé (${formatFileSize(totalSize)}). Sur l’hébergement Vercel, essayez de rester sous 4 Mo au total pour un envoi garanti.`;
+        fileWarning.hidden = false;
+      } else {
+        fileWarning.hidden = true;
+        fileWarning.textContent = '';
+      }
+    };
+
+    const validateStepOne = (): boolean => {
+      clearAllErrors();
+      let firstInvalid: HTMLElement | null = null;
+
+      const textFieldIds = [
+        { id: 'reg-nom', label: 'Veuillez renseigner votre nom.' },
+        { id: 'reg-prenom', label: 'Veuillez renseigner votre prénom.' },
+        { id: 'reg-naissance', label: 'Veuillez indiquer votre date de naissance.' },
+        { id: 'reg-adresse', label: 'Veuillez indiquer votre adresse (code postal et rue).' },
+        { id: 'reg-telephone', label: 'Veuillez renseigner votre numéro de téléphone.' },
+        { id: 'reg-paroisse', label: 'Veuillez préciser le nom et le lieu de votre paroisse.' },
+      ];
+
+      for (const field of textFieldIds) {
+        const input = form.querySelector<HTMLInputElement>(`#${field.id}`);
+        if (!input || input.value.trim().length === 0) {
+          setFieldError(field.id, field.label);
+          firstInvalid ??= input;
+        }
+      }
+
+      const emailInput = form.querySelector<HTMLInputElement>('#reg-email');
+      if (!emailInput || emailInput.value.trim().length === 0 || !emailInput.checkValidity()) {
+        setFieldError('reg-email', 'Veuillez saisir une adresse e-mail valide.');
+        firstInvalid ??= emailInput;
+      }
+
+      const sexeChecked = form.querySelector<HTMLInputElement>('input[name="Sexe"]:checked');
+      if (!sexeChecked) {
+        setFieldError('Sexe', 'Veuillez sélectionner une option.');
+        firstInvalid ??= form.querySelector<HTMLInputElement>('input[name="Sexe"]');
+      }
+
+      const conditions = form.querySelector<HTMLInputElement>('#reg-conditions');
+      if (!conditions || !conditions.checked) {
+        setFieldError(
+          'reg-conditions',
+          'Veuillez confirmer avoir pris connaissance des conditions d’inscription.',
+        );
+        firstInvalid ??= conditions;
+      }
+
+      const tariffChecked = form.querySelector<HTMLInputElement>('input[name="Tarif"]:checked');
+      if (!tariffChecked) {
+        setFieldError('Tarif', 'Veuillez choisir votre tarif d’inscription.');
+        firstInvalid ??= form.querySelector<HTMLInputElement>('input[name="Tarif"]');
+      }
+
+      if (firstInvalid) {
+        setAlert('Merci de compléter les champs obligatoires signalés ci-dessous.');
+        firstInvalid.focus();
+        return false;
+      }
+
+      return true;
+    };
+
+    const validateStepTwo = (): boolean => {
+      setFieldError('reg-justificatif', null);
+      setAlert(null);
+
+      if (requiresProofStep() && selectedFiles.length === 0) {
+        setFieldError(
+          'reg-justificatif',
+          'Veuillez ajouter votre certificat d’inscription ou une pièce d’identité.',
+        );
+        setAlert('Un justificatif est obligatoire pour le tarif réduit.');
+        fileInput.focus();
+        return false;
+      }
+
+      return true;
+    };
+
+    fileInput.addEventListener('change', () => {
+      setFieldError('reg-justificatif', null);
+      const incoming = Array.from(fileInput.files ?? []);
+      const errors: string[] = [];
+
+      for (const file of incoming) {
+        if (selectedFiles.length >= maxFiles) {
+          errors.push(`Vous ne pouvez importer que ${maxFiles} fichiers au maximum.`);
+          break;
+        }
+
+        if (file.size > maxFileBytes) {
+          errors.push(`« ${file.name} » dépasse la limite de 10 Mo par fichier.`);
+          continue;
+        }
+
+        const alreadyAdded = selectedFiles.some(
+          (existing) =>
+            existing.name === file.name &&
+            existing.size === file.size &&
+            existing.lastModified === file.lastModified,
+        );
+
+        if (!alreadyAdded) {
+          selectedFiles.push(file);
+        }
+      }
+
+      syncInputFiles();
+      renderFileList();
+
+      if (errors.length > 0) {
+        setFieldError('reg-justificatif', errors.join(' '));
+      }
+    });
+
+    for (const tariff of tariffInputs) {
+      tariff.addEventListener('change', () => {
+        setFieldError('Tarif', null);
+        syncControls();
+      });
+    }
+
+    nextButton.addEventListener('click', () => {
+      if (!validateStepOne()) {
+        return;
+      }
+
+      if (requiresProofStep()) {
+        currentStep = 2;
+        syncControls();
+        form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+
+    prevButton.addEventListener('click', () => {
+      clearAllErrors();
+      currentStep = 1;
+      syncControls();
+      form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    resetButton.addEventListener('click', () => {
+      form.reset();
+      selectedFiles = [];
+      syncInputFiles();
+      renderFileList();
+      clearAllErrors();
+      currentStep = 1;
+      syncControls();
+    });
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+
+      if (!validateStepOne()) {
+        currentStep = 1;
+        syncControls();
+        return;
+      }
+
+      if (currentStep === 1 && requiresProofStep()) {
+        currentStep = 2;
+        syncControls();
+        form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+
+      if (requiresProofStep() && !validateStepTwo()) {
+        currentStep = 2;
+        syncControls();
+        return;
+      }
+
+      const endpoint = form.action;
+      const formData = new FormData(form);
+      const controller = new AbortController();
+      const timeoutId = window.setTimeout(() => controller.abort(), 15_000);
+
+      setAlert(null);
+      submitButton.disabled = true;
+      submitButton.textContent = 'Envoi en cours…';
+
+      try {
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          headers: {
+            Accept: 'application/json',
+          },
+          body: formData,
+          signal: controller.signal,
+        });
+
+        interface RegistrationResponse {
+          success?: boolean;
+          message?: string;
+        }
+
+        let payload: RegistrationResponse | null = null;
+        try {
+          payload = (await response.json()) as RegistrationResponse;
+        } catch {
+          payload = null;
+        }
+
+        const ok = response.ok && payload?.success === true;
+
+        if (!ok) {
+          const detail =
+            payload?.message && payload.message.trim().length > 0
+              ? payload.message.trim()
+              : 'L’envoi n’a pas abouti. Merci de réessayer dans quelques instants.';
+          setAlert(detail, 'error');
+          form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          return;
+        }
+
+        const successMessage =
+          payload?.message?.trim() || 'Merci, votre inscription a bien été envoyée.';
+
+        form.reset();
+        selectedFiles = [];
+        syncInputFiles();
+        renderFileList();
+        currentStep = 1;
+        syncControls();
+        setAlert(successMessage, 'success');
+        form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } catch (error) {
+        const isTimeout = error instanceof DOMException && error.name === 'AbortError';
+        setAlert(
+          isTimeout
+            ? 'Le serveur n’a pas répondu dans le délai imparti. Merci de réessayer.'
+            : 'Impossible de joindre le serveur d’inscription. Vérifiez que le site est bien accessible.',
+          'error',
+        );
+        form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } finally {
+        window.clearTimeout(timeoutId);
+        submitButton.disabled = false;
+        submitButton.textContent = 'Envoyer';
+      }
+    });
+
+    syncControls();
+  }
+</script>
+
+<style>
+  .registration-section {
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .registration-form {
+    position: relative;
+    padding: clamp(1.75rem, 4vw, 3rem);
+    background: var(--color-white);
+    border: 1px solid var(--color-border-strong);
+    border-top: 3px solid var(--color-gold-500);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .registration-form__honeypot {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .registration-form__header {
+    margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .registration-form__header .eyebrow {
+    margin: 0 0 0.65rem;
+    color: var(--color-gold-700);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .registration-form__header h2 {
+    margin: 0 0 0.85rem;
+    color: var(--color-midnight-900);
+    font-family: var(--font-display);
+    font-size: clamp(1.65rem, 3vw, 2.3rem);
+    font-weight: 500;
+    line-height: 1.15;
+    text-align: left;
+  }
+
+  .registration-form__header p {
+    margin: 0;
+    color: var(--color-ink-soft);
+    font-size: 1rem;
+    line-height: 1.65;
+    text-align: left;
+    hyphens: none;
+  }
+
+  .registration-form__header .registration-form__required-note {
+    margin-top: 0.85rem;
+    color: var(--color-ink-faint);
+    font-size: 0.88rem;
+  }
+
+  .registration-form__asterisk {
+    color: #9e2a2b;
+    font-weight: 700;
+  }
+
+  .registration-form__alert {
+    margin-bottom: 1.5rem;
+    padding: 0.9rem 1.1rem;
+    color: #7d1d1e;
+    background: rgb(158 42 43 / 7%);
+    border: 1px solid rgb(158 42 43 / 28%);
+    border-inline-start: 3px solid #9e2a2b;
+    font-size: 0.94rem;
+    line-height: 1.5;
+  }
+
+  .registration-form__alert[data-tone='success'] {
+    color: var(--color-midnight-900);
+    background: rgb(189 147 64 / 12%);
+    border-color: rgb(189 147 64 / 45%);
+    border-inline-start-color: var(--color-gold-700);
+  }
+
+  .registration-form__step {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .registration-form__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.35rem;
+  }
+
+  .registration-field {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .registration-field--group {
+    padding: 1.15rem 1.25rem;
+    background: var(--color-ivory-50);
+    border: 1px solid var(--color-border);
+  }
+
+  .registration-field--conditions {
+    padding: 1.25rem;
+    background: linear-gradient(135deg, rgb(189 147 64 / 9%), var(--color-ivory-50));
+    border: 1px solid rgb(189 147 64 / 32%);
+    border-inline-start: 3px solid var(--color-gold-500);
+  }
+
+  .registration-field__label {
+    display: block;
+    color: var(--color-midnight-900);
+    font-size: 0.95rem;
+    font-weight: 650;
+    line-height: 1.4;
+    text-align: left;
+  }
+
+  .registration-field--group .registration-field__label,
+  .registration-field--conditions .registration-field__label {
+    margin-bottom: 0.5rem;
+  }
+
+  .registration-field__hint {
+    margin: 0;
+    color: var(--color-ink-soft);
+    font-size: 0.9rem;
+    line-height: 1.5;
+    text-align: left;
+    hyphens: none;
+  }
+
+  .registration-field__input {
+    width: 100%;
+    min-height: 2.9rem;
+    padding: 0.65rem 0.9rem;
+    color: var(--color-ink);
+    background: var(--color-ivory-50);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--border-radius);
+    font-size: 0.98rem;
+    transition:
+      border-color var(--transition-fast),
+      background-color var(--transition-fast),
+      box-shadow var(--transition-fast);
+  }
+
+  .registration-field__input:hover {
+    border-color: var(--color-blue-500);
+  }
+
+  .registration-field__input:focus {
+    background: var(--color-white);
+    border-color: var(--color-blue-700);
+    outline: none;
+    box-shadow: 0 0 0 3px rgb(43 88 123 / 16%);
+  }
+
+  .registration-field__input[aria-invalid='true'] {
+    border-color: #9e2a2b;
+  }
+
+  .registration-conditions__text {
+    display: grid;
+    gap: 0.35rem;
+    margin-bottom: 0.9rem;
+    color: var(--color-ink-soft);
+    font-size: 0.94rem;
+    line-height: 1.55;
+  }
+
+  .registration-conditions__text p {
+    margin: 0;
+    text-align: left;
+    hyphens: none;
+  }
+
+  .registration-options {
+    display: grid;
+    gap: 0.65rem;
+  }
+
+  .registration-option {
+    display: flex;
+    gap: 0.7rem;
+    align-items: flex-start;
+    color: var(--color-ink);
+    font-size: 0.96rem;
+    line-height: 1.45;
+    cursor: pointer;
+  }
+
+  .registration-option input {
+    width: 1.1rem;
+    height: 1.1rem;
+    margin-top: 0.15rem;
+    accent-color: var(--color-midnight-900);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .registration-option--checkbox {
+    font-weight: 600;
+  }
+
+  .registration-section-banner {
+    padding: 1.35rem 1.5rem;
+    color: var(--color-white);
+    background: var(--color-midnight-900);
+    border-bottom: 2px solid var(--color-gold-500);
+  }
+
+  .registration-section-banner h3 {
+    margin: 0 0 0.35rem;
+    color: var(--color-white);
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+    font-weight: 500;
+    line-height: 1.2;
+  }
+
+  .registration-section-banner p {
+    margin: 0;
+    color: var(--color-gold-200);
+    font-size: 0.96rem;
+    text-align: left;
+    hyphens: none;
+  }
+
+  .registration-upload {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
+    padding: 1.25rem;
+    background: var(--color-ivory-50);
+    border: 1px dashed var(--color-border-strong);
+    border-radius: var(--border-radius);
+  }
+
+  .registration-upload__input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .registration-upload__trigger {
+    display: inline-flex;
+    gap: 0.55rem;
+    align-items: center;
+    padding: 0.7rem 1.15rem;
+    color: var(--color-midnight-950);
+    background: var(--color-white);
+    border: 1px solid var(--color-midnight-900);
+    border-radius: var(--border-radius);
+    font-size: 0.92rem;
+    font-weight: 650;
+    cursor: pointer;
+    transition:
+      background-color var(--transition-fast),
+      color var(--transition-fast);
+  }
+
+  .registration-upload__trigger:hover {
+    color: var(--color-white);
+    background: var(--color-midnight-900);
+  }
+
+  .registration-upload__input:focus-visible + .registration-upload__trigger {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  .registration-upload__count {
+    color: var(--color-ink-soft);
+    font-size: 0.9rem;
+  }
+
+  .registration-upload__list {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .registration-field__warning {
+    margin: 0.25rem 0 0;
+    color: var(--color-gold-900);
+    font-size: 0.88rem;
+    line-height: 1.45;
+    text-align: left;
+    hyphens: none;
+  }
+
+  .registration-field__error {
+    margin: 0;
+    color: #9e2a2b;
+    font-size: 0.88rem;
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: left;
+    hyphens: none;
+  }
+
+  .registration-form__footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .registration-form__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .registration-btn {
+    min-height: 2.95rem;
+    padding: 0.7rem 1.5rem;
+    border: 1px solid var(--color-midnight-950);
+    border-radius: var(--border-radius);
+    font-size: 0.94rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition:
+      background-color var(--transition-fast),
+      color var(--transition-fast),
+      border-color var(--transition-fast);
+  }
+
+  .registration-btn--primary {
+    color: var(--color-white);
+    background: var(--color-midnight-950);
+  }
+
+  .registration-btn--primary:hover:not(:disabled) {
+    background: var(--color-blue-800);
+    border-color: var(--color-blue-800);
+  }
+
+  .registration-btn--primary:disabled {
+    opacity: 0.65;
+    cursor: wait;
+  }
+
+  .registration-btn--secondary {
+    color: var(--color-midnight-950);
+    background: transparent;
+  }
+
+  .registration-btn--secondary:hover {
+    background: var(--color-ivory-100);
+  }
+
+  .registration-form__progress {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+  }
+
+  .registration-progress-bar {
+    width: 8rem;
+    height: 0.45rem;
+    overflow: hidden;
+    background: var(--color-parchment-200);
+    border-radius: 999px;
+  }
+
+  .registration-progress-bar__fill {
+    display: block;
+    width: 50%;
+    height: 100%;
+    background: var(--color-gold-500);
+    transition: width var(--transition-default);
+  }
+
+  .registration-form__progress-label {
+    color: var(--color-ink-soft);
+    font-size: 0.86rem;
+    white-space: nowrap;
+  }
+
+  .registration-form__reset {
+    padding: 0.35rem 0;
+    color: var(--color-blue-700);
+    background: transparent;
+    border: 0;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+  }
+
+  .registration-form__reset:hover {
+    color: var(--color-gold-700);
+  }
+
+  @media (width <= 44rem) {
+    .registration-form__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .registration-form__footer {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .registration-form__actions {
+      flex-direction: column;
+    }
+
+    .registration-btn {
+      width: 100%;
+    }
+
+    .registration-form__progress {
+      justify-content: space-between;
+    }
+
+    .registration-progress-bar {
+      flex: 1;
+    }
+
+    .registration-form__reset {
+      align-self: flex-end;
+    }
+  }
+</style>
+
+<style is:global>
+  .registration-upload__item {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.6rem 0.9rem;
+    background: var(--color-ivory-50);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+    font-size: 0.9rem;
+  }
+
+  .registration-upload__file-info {
+    overflow-wrap: anywhere;
+  }
+
+  .registration-upload__remove {
+    padding: 0.25rem 0.6rem;
+    color: #7d1d1e;
+    background: transparent;
+    border: 1px solid rgb(158 42 43 / 35%);
+    border-radius: var(--border-radius);
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .registration-upload__remove:hover {
+    background: rgb(158 42 43 / 8%);
+  }
+</style>

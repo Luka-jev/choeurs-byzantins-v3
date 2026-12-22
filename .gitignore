@@ -12,6 +12,7 @@ dist/
 coverage/
 playwright-report/
 test-results/
+.local-inscriptions/
 
 # Tooling and operating systems
 .DS_Store

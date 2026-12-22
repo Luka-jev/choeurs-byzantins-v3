@@ -72,6 +72,10 @@ export const utilityNavigation = [
     label: 'Ils parlent de nous',
     href: frenchRoutes.aboutPress,
   },
+  {
+    label: 'Faire un don',
+    href: frenchRoutes.supportDonate,
+  },
 ] as const satisfies readonly NavigationItem[];
 
 export const footerNavigationGroups = [
