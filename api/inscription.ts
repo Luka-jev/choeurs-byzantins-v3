@@ -4,7 +4,7 @@ import {
   type EmailAttachmentInput,
   type GeneratedRegistrationEmail,
   type ValidatedRegistrationData,
-} from './email-template';
+} from './email-template.ts';
 
 const MAX_FILES = 5;
 const MAX_FILE_BYTES = 10 * 1024 * 1024;
@@ -186,24 +186,37 @@ async function sendViaResend(
 
   const from = process.env.REGISTRATION_FROM_EMAIL?.trim() || DEFAULT_FROM_EMAIL;
 
+  const payload: {
+    from: string;
+    to: string[];
+    reply_to: string;
+    subject: string;
+    text: string;
+    html: string;
+    attachments?: { filename: string; content: string }[];
+  } = {
+    from,
+    to: [email.to],
+    reply_to: email.replyTo,
+    subject: email.subject,
+    text: email.text,
+    html: email.html,
+  };
+
+  if (attachments.length > 0) {
+    payload.attachments = attachments.map((item) => ({
+      filename: item.filename,
+      content: item.base64,
+    }));
+  }
+
   const response = await fetch(RESEND_ENDPOINT, {
     method: 'POST',
     headers: {
       Authorization: `Bearer ${apiKey}`,
       'Content-Type': 'application/json',
     },
-    body: JSON.stringify({
-      from,
-      to: [email.to],
-      reply_to: email.replyTo,
-      subject: email.subject,
-      text: email.text,
-      html: email.html,
-      attachments: attachments.map((item) => ({
-        filename: item.filename,
-        content: item.base64,
-      })),
-    }),
+    body: JSON.stringify(payload),
   });
 
   if (!response.ok) {
@@ -220,60 +233,71 @@ async function sendViaResend(
 }
 
 export async function POST(request: Request): Promise<Response> {
-  let formData: FormData;
-
   try {
-    formData = await request.formData();
-  } catch {
+    let formData: FormData;
+
+    try {
+      formData = await request.formData();
+    } catch {
+      return Response.json(
+        {
+          success: false,
+          message: 'Format de requête invalide.',
+        } satisfies RegistrationResponsePayload,
+        { status: 400 },
+      );
+    }
+
+    const validation = validateRegistration(formData);
+    if (!validation.ok) {
+      return Response.json(
+        { success: false, message: validation.error } satisfies RegistrationResponsePayload,
+        { status: validation.status },
+      );
+    }
+
+    if (validation.isBot || !validation.data) {
+      return Response.json(
+        { success: true, message: 'Le formulaire a bien été envoyé.' } satisfies RegistrationResponsePayload,
+        { status: 200 },
+      );
+    }
+
+    const attachments: EmailAttachmentInput[] = await Promise.all(
+      validation.files.map(async (file) => ({
+        filename: file.name,
+        contentType: file.type || 'application/octet-stream',
+        base64: Buffer.from(await file.arrayBuffer()).toString('base64'),
+        size: file.size,
+      })),
+    );
+
+    const toEmail = process.env.REGISTRATION_TO_EMAIL?.trim() || DEFAULT_TO_EMAIL;
+    const email = buildRegistrationEmail(validation.data, attachments, toEmail);
+
+    const delivery = await sendViaResend(email, attachments);
+    if (!delivery.ok) {
+      return Response.json(
+        { success: false, message: delivery.error } satisfies RegistrationResponsePayload,
+        { status: 502 },
+      );
+    }
+
+    return Response.json(
+      {
+        success: true,
+        message: 'Le formulaire a bien été envoyé.',
+      } satisfies RegistrationResponsePayload,
+      { status: 200 },
+    );
+  } catch (error) {
+    console.error('[api/inscription] unhandled error:', error);
     return Response.json(
       {
         success: false,
-        message: 'Format de requête invalide.',
+        message: 'Erreur interne lors du traitement de l’inscription.',
       } satisfies RegistrationResponsePayload,
-      { status: 400 },
+      { status: 500 },
     );
   }
-
-  const validation = validateRegistration(formData);
-  if (!validation.ok) {
-    return Response.json(
-      { success: false, message: validation.error } satisfies RegistrationResponsePayload,
-      { status: validation.status },
-    );
-  }
-
-  if (validation.isBot || !validation.data) {
-    return Response.json(
-      { success: true, message: 'Le formulaire a bien été envoyé.' } satisfies RegistrationResponsePayload,
-      { status: 200 },
-    );
-  }
-
-  const attachments: EmailAttachmentInput[] = await Promise.all(
-    validation.files.map(async (file) => ({
-      filename: file.name,
-      contentType: file.type || 'application/octet-stream',
-      base64: Buffer.from(await file.arrayBuffer()).toString('base64'),
-      size: file.size,
-    })),
-  );
-
-  const toEmail = process.env.REGISTRATION_TO_EMAIL?.trim() || DEFAULT_TO_EMAIL;
-  const email = buildRegistrationEmail(validation.data, attachments, toEmail);
-
-  const delivery = await sendViaResend(email, attachments);
-  if (!delivery.ok) {
-    return Response.json(
-      { success: false, message: delivery.error } satisfies RegistrationResponsePayload,
-      { status: 502 },
-    );
-  }
-
-  return Response.json(
-    {
-      success: true,
-      message: 'Le formulaire a bien été envoyé.',
-    } satisfies RegistrationResponsePayload,
-    { status: 200 },
-  );
 }
