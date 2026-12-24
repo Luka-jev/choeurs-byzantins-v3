@@ -1,4 +1,4 @@
-export const DEFAULT_TO_EMAIL = 'unemailnormal23@gmail.com';
+export const DEFAULT_TO_EMAIL = 'ison@choeursbyzantins.fr';
 
 const ALLOWED_ORIGINS = new Set([
   'https://choeursbyzantins.fr',
