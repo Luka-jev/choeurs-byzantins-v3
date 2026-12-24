@@ -1,5 +1,43 @@
 export const DEFAULT_TO_EMAIL = 'unemailnormal23@gmail.com';
 
+const ALLOWED_ORIGINS = new Set([
+  'https://choeursbyzantins.fr',
+  'https://www.choeursbyzantins.fr',
+  'https://choeurs-byzantins-v3.vercel.app',
+]);
+
+function getCorsHeaders(request?: Request): Record<string, string> {
+  const origin = request?.headers.get('origin')?.trim() ?? '';
+  const allowOrigin = ALLOWED_ORIGINS.has(origin)
+    ? origin
+    : 'https://choeursbyzantins.fr';
+
+  return {
+    'Access-Control-Allow-Origin': allowOrigin,
+    'Access-Control-Allow-Methods': 'POST, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type, Accept',
+    Vary: 'Origin',
+  };
+}
+
+function jsonWithCors(
+  payload: RegistrationResponsePayload,
+  status: number,
+  request?: Request,
+): Response {
+  return Response.json(payload, {
+    status,
+    headers: getCorsHeaders(request),
+  });
+}
+
+export async function OPTIONS(request: Request): Promise<Response> {
+  return new Response(null, {
+    status: 204,
+    headers: getCorsHeaders(request),
+  });
+}
+
 export interface ValidatedRegistrationData {
   readonly nom: string;
   readonly prenom: string;
@@ -432,27 +470,30 @@ export async function POST(request: Request): Promise<Response> {
     try {
       formData = await request.formData();
     } catch {
-      return Response.json(
+      return jsonWithCors(
         {
           success: false,
           message: 'Format de requête invalide.',
-        } satisfies RegistrationResponsePayload,
-        { status: 400 },
+        },
+        400,
+        request,
       );
     }
 
     const validation = validateRegistration(formData);
     if (!validation.ok) {
-      return Response.json(
-        { success: false, message: validation.error } satisfies RegistrationResponsePayload,
-        { status: validation.status },
+      return jsonWithCors(
+        { success: false, message: validation.error },
+        validation.status,
+        request,
       );
     }
 
     if (validation.isBot || !validation.data) {
-      return Response.json(
-        { success: true, message: 'Le formulaire a bien été envoyé.' } satisfies RegistrationResponsePayload,
-        { status: 200 },
+      return jsonWithCors(
+        { success: true, message: 'Le formulaire a bien été envoyé.' },
+        200,
+        request,
       );
     }
 
@@ -470,27 +511,26 @@ export async function POST(request: Request): Promise<Response> {
 
     const delivery = await sendViaResend(email, attachments);
     if (!delivery.ok) {
-      return Response.json(
-        { success: false, message: delivery.error } satisfies RegistrationResponsePayload,
-        { status: 502 },
-      );
+      return jsonWithCors({ success: false, message: delivery.error }, 502, request);
     }
 
-    return Response.json(
+    return jsonWithCors(
       {
         success: true,
         message: 'Le formulaire a bien été envoyé.',
-      } satisfies RegistrationResponsePayload,
-      { status: 200 },
+      },
+      200,
+      request,
     );
   } catch (error) {
     console.error('[api/inscription] unhandled error:', error);
-    return Response.json(
+    return jsonWithCors(
       {
         success: false,
         message: 'Erreur interne lors du traitement de l’inscription.',
-      } satisfies RegistrationResponsePayload,
-      { status: 500 },
+      },
+      500,
+      request,
     );
   }
 }
